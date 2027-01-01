@@ -6,21 +6,22 @@
     <title>ALESSSIN — Competitive FACEIT CS2 Extension &amp; Live OBS ELO Widgets</title>
     <meta
       name="description"
-      content="Official ALESSSIN hub: Free FACEIT CS2 Chrome Extension (Premade Party Detector, Real Stats, Smart Map Veto) and 6 Live Transparent OBS ELO Widgets for Kick & Twitch."
+      content="alesssin.com — Official hub for the ALESSSIN FACEIT CS2 Chrome Extension and 6 Live Transparent OBS ELO Widgets for Kick & Twitch. 100% Free, Real FACEIT Data."
     />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       :root {
-        --bg: #0E0E10;
-        --surface: #151518;
-        --surface-2: #1B1B20;
-        --border: #26262C;
-        --border-hover: #3A3A44;
+        --bg: #0B0B0D;
+        --bg-2: #101014;
+        --surface: #141418;
+        --surface-2: #1B1B21;
+        --border: #24242C;
+        --border-hi: #343440;
         --text: #FFFFFF;
-        --muted: #9A9AA4;
+        --muted: #9898A6;
         --orange: #FF5500;
-        --orange-hover: #FF6A1F;
+        --orange-2: #FF7326;
         --green: #32D35A;
         --gold: #F5A623;
       }
@@ -34,56 +35,70 @@
         line-height: 1.55;
         font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
       a { color: inherit; text-decoration: none; }
 
-      .container {
-        max-width: 1140px;
+      .wrap {
+        max-width: 1180px;
         margin: 0 auto;
         padding: 0 24px;
       }
 
-      /* Navigation */
-      .nav {
+      /* Floating Obsidian Navbar */
+      .topbar-outer {
         position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(14, 14, 16, 0.88);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
+        top: 14px;
+        z-index: 60;
+        padding: 0 20px;
       }
-      .nav-inner {
-        height: 68px;
+      .topbar {
+        max-width: 1140px;
+        margin: 0 auto;
+        height: 62px;
+        padding: 0 18px;
+        border-radius: 14px;
+        background: rgba(15, 15, 19, 0.84);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
+        gap: 16px;
       }
       .brand {
         display: inline-flex;
         align-items: center;
         gap: 11px;
         font-weight: 800;
-        font-size: 17px;
-        letter-spacing: 0.06em;
+        font-size: 16px;
+        letter-spacing: 0.08em;
       }
       .brand img {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 8px;
       }
-      .brand span { color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; opacity: 0.9; }
+      .brand em {
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: 0.06em;
+        margin-left: -4px;
+      }
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 26px;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--muted);
       }
       .nav-links a:hover { color: #FFFFFF; }
-      @media (max-width: 760px) { .nav-links { display: none; } }
+      @media (max-width: 820px) { .nav-links { display: none; } }
 
       .btn {
         display: inline-flex;
@@ -94,214 +109,392 @@
         font-size: 13px;
         font-weight: 700;
         padding: 10px 18px;
-        border-radius: 8px;
+        border-radius: 9px;
         border: 1px solid transparent;
         cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        transition: all 0.16s ease;
         white-space: nowrap;
       }
       .btn:active { transform: translateY(1px); }
-      .btn-primary { background: var(--orange); color: #FFFFFF; }
-      .btn-primary:hover { background: var(--orange-hover); }
-      .btn-secondary { background: var(--surface-2); color: #FFFFFF; border-color: var(--border); }
-      .btn-secondary:hover { border-color: var(--border-hover); background: #222228; }
+      .btn-orange {
+        background: var(--orange);
+        color: #FFFFFF;
+        box-shadow: 0 6px 20px rgba(255, 85, 0, 0.25);
+      }
+      .btn-orange:hover { background: var(--orange-2); }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.04);
+        color: #FFFFFF;
+        border-color: var(--border-hi);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: #4A4A58; }
 
-      /* Hero */
+      /* Cinematic Tactical Hero */
       .hero {
-        padding: 72px 0 56px;
+        position: relative;
+        margin-top: -62px;
+        padding: 132px 0 76px;
         border-bottom: 1px solid var(--border);
-        background: radial-gradient(720px 320px at 80% 0%, rgba(255, 85, 0, 0.11), transparent 70%);
+        background:
+          linear-gradient(90deg, rgba(11, 11, 13, 0.96) 0%, rgba(11, 11, 13, 0.84) 55%, rgba(11, 11, 13, 0.65) 100%),
+          linear-gradient(180deg, rgba(11, 11, 13, 0.5) 0%, rgba(11, 11, 13, 0.98) 100%),
+          url("assets/hero-bg.png") center/cover no-repeat;
       }
       .hero-grid {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 40px;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 44px;
         align-items: center;
       }
-      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
 
-      .eyebrow {
+      .hero-pill {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        color: #FF8A4C;
-        background: rgba(255, 85, 0, 0.1);
-        border: 1px solid rgba(255, 85, 0, 0.25);
         padding: 5px 12px;
         border-radius: 999px;
+        background: rgba(255, 85, 0, 0.12);
+        border: 1px solid rgba(255, 85, 0, 0.3);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #FF8E52;
         margin-bottom: 18px;
-        letter-spacing: 0.03em;
       }
-      .eyebrow i {
+      .hero-pill i {
         width: 7px;
         height: 7px;
         border-radius: 50%;
         background: var(--green);
-        display: inline-block;
+        box-shadow: 0 0 8px var(--green);
       }
+
       .hero h1 {
-        font-size: clamp(32px, 4.4vw, 48px);
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        margin-bottom: 16px;
+        font-size: clamp(36px, 4.8vw, 56px);
+        font-weight: 900;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin-bottom: 14px;
       }
-      .hero h1 em {
-        font-style: normal;
-        color: var(--orange);
+      .hero h1 span { color: var(--orange); }
+
+      .hero-subline {
+        font-size: 18px;
+        font-weight: 700;
+        color: #E4E4EC;
+        margin-bottom: 12px;
       }
-      .hero p {
-        font-size: 16px;
+      .hero-subline b { color: var(--orange); }
+
+      .hero-desc {
+        font-size: 15px;
         color: var(--muted);
-        max-width: 540px;
-        margin-bottom: 26px;
+        max-width: 560px;
+        margin-bottom: 28px;
       }
-      .hero-actions {
+
+      .hero-ctas {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
         margin-bottom: 26px;
       }
-      .hero-trust {
+
+      .hero-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 8px;
+      }
+      .hero-tags span {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #C8C8D4;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 5px 11px;
+        border-radius: 6px;
+      }
+
+      /* Right Hero Bento Metrics (100% Honest Real Platform Specs) */
+      .hero-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .spec-card {
+        background: rgba(20, 20, 26, 0.86);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .spec-card.wide {
+        grid-column: 1 / -1;
+        border-left: 3px solid var(--orange);
+      }
+      .spec-val {
+        font-size: 26px;
+        font-weight: 900;
+        color: #FFFFFF;
+        line-height: 1.1;
+      }
+      .spec-val em { font-style: normal; color: var(--orange); }
+      .spec-lbl {
         font-size: 12px;
         color: var(--muted);
         font-weight: 600;
       }
-      .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
-      .hero-trust b { color: #FFFFFF; }
 
-      .hero-showcase {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 22px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
+      /* Live FACEIT Player Spotlight Strip (Real Live Data) */
+      .spotlight-strip {
+        padding: 28px 0;
+        background: var(--bg-2);
+        border-bottom: 1px solid var(--border);
       }
-      .hero-showcase-head {
+      .spotlight-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
       }
-      .hero-showcase-head span:last-child { color: var(--green); }
-      .hero-widget-slot {
-        display: flex;
-        justify-content: center;
-        padding: 16px 8px;
+      .spotlight-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #E4E4EC;
+      }
+      .spotlight-title i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .spotlight-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 920px) { .spotlight-cards { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .spotlight-cards { grid-template-columns: 1fr; } }
+
+      .spot-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 10px;
-        background: #101012;
-        border: 1px dashed #2A2A32;
-        overflow-x: auto;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .spot-card:hover { border-color: var(--orange); background: #191920; }
+      .spot-card img { width: 38px; height: 38px; flex-shrink: 0; }
+      .spot-info { min-width: 0; flex: 1; }
+      .spot-name {
+        font-size: 13px;
+        font-weight: 800;
+        color: #FFFFFF;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .spot-elo { font-size: 12px; color: var(--orange); font-weight: 800; }
+      .spot-act {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 3px 7px;
+        border-radius: 5px;
       }
 
-      /* Section Headers */
-      section { padding: 68px 0; }
+      /* Section Utility */
+      section { padding: 76px 0; }
       .sec-head {
+        margin-bottom: 34px;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
         flex-wrap: wrap;
-        margin-bottom: 28px;
+        gap: 18px;
       }
       .sec-kicker {
         font-size: 11px;
         font-weight: 800;
-        color: var(--orange);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.12em;
+        color: var(--orange);
         margin-bottom: 6px;
       }
       .sec-head h2 {
-        font-size: clamp(24px, 3vw, 32px);
-        font-weight: 800;
-        letter-spacing: -0.015em;
+        font-size: clamp(26px, 3.2vw, 36px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
       }
-      .sec-head p {
-        font-size: 14px;
-        color: var(--muted);
-        max-width: 520px;
+      .sec-head p { font-size: 14px; color: var(--muted); max-width: 520px; }
+
+      /* Asymmetric Bento Tools Showcase */
+      .bento {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 18px;
+      }
+      @media (max-width: 960px) { .bento { grid-template-columns: 1fr; } }
+
+      .bento-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .bento-card.primary {
+        border-color: rgba(255, 85, 0, 0.35);
+        background: linear-gradient(160deg, rgba(255, 85, 0, 0.07) 0%, var(--surface) 45%);
+      }
+      .bento-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(255, 85, 0, 0.14);
+        color: #FF8E52;
+      }
+      .badge.green { background: rgba(50, 211, 90, 0.14); color: var(--green); }
+      .badge.muted { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+
+      .bento-card h3 { font-size: 22px; font-weight: 900; }
+      .bento-card p { font-size: 14px; color: var(--muted); }
+
+      .ext-preview-frame {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border-hi);
+        background: #0D0D10;
+      }
+      .ext-preview-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
-      /* Widget Studio */
-      .studio-shell {
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip-list span {
+        font-size: 12px;
+        font-weight: 700;
+        color: #D6D6E0;
+        background: #101015;
+        border: 1px solid var(--border);
+        padding: 5px 10px;
+        border-radius: 7px;
+      }
+
+      .roadmap-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .mini-tool {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 24px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .mini-tool h4 { font-size: 17px; font-weight: 800; }
+      .mini-tool p { font-size: 13px; color: var(--muted); }
+
+      /* Interactive 6-Model OBS Widget Studio */
+      .studio-shell {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
         display: flex;
         flex-direction: column;
         gap: 22px;
       }
-
-      .studio-top {
+      .studio-controls {
         display: grid;
-        grid-template-columns: 1.2fr 1.8fr;
+        grid-template-columns: 1.1fr 1.9fr;
         gap: 18px;
         align-items: end;
       }
-      @media (max-width: 820px) { .studio-top { grid-template-columns: 1fr; } }
+      @media (max-width: 860px) { .studio-controls { grid-template-columns: 1fr; } }
 
       .field label {
         display: block;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 800;
         color: var(--muted);
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.07em;
         margin-bottom: 7px;
       }
-      .nick-bar {
-        display: flex;
-        gap: 8px;
-      }
+      .nick-bar { display: flex; gap: 8px; }
       .nick-bar input {
         flex: 1;
-        background: #0F0F12;
+        background: #0D0D11;
         border: 1px solid var(--border);
         color: #FFFFFF;
         font-family: inherit;
         font-size: 14px;
-        font-weight: 600;
-        padding: 10px 13px;
+        font-weight: 700;
+        padding: 10px 14px;
         border-radius: 8px;
         outline: none;
       }
       .nick-bar input:focus { border-color: var(--orange); }
 
-      .toggles-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
+      .toggles-row { display: flex; flex-wrap: wrap; gap: 9px; }
       .toggle-chip {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 8px 12px;
+        padding: 9px 12px;
         border-radius: 8px;
-        background: #101013;
+        background: #0E0E12;
         border: 1px solid var(--border);
         font-size: 12px;
-        font-weight: 600;
-        color: #D4D4D8;
+        font-weight: 700;
+        color: #D4D4DC;
         cursor: pointer;
-        user-select: none;
       }
-      .toggle-chip input { accent-color: var(--orange); cursor: pointer; }
+      .toggle-chip input { accent-color: var(--orange); }
 
-      /* 6-Model Selector Grid */
       .models-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -312,82 +505,64 @@
 
       .model-btn {
         text-align: left;
-        background: #111114;
+        background: #0F0F13;
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 13px 14px;
+        padding: 13px 15px;
         color: #FFFFFF;
         font-family: inherit;
         cursor: pointer;
-        transition: border-color 0.15s ease, background 0.15s ease;
+        transition: all 0.15s ease;
         display: flex;
         flex-direction: column;
         gap: 5px;
       }
-      .model-btn:hover { border-color: var(--border-hover); background: #17171C; }
-      .model-btn.active {
-        border-color: var(--orange);
-        background: rgba(255, 85, 0, 0.08);
-      }
-      .model-btn-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
+      .model-btn:hover { border-color: var(--border-hi); background: #16161C; }
+      .model-btn.active { border-color: var(--orange); background: rgba(255, 85, 0, 0.09); }
+      .model-btn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .model-btn strong { font-size: 14px; font-weight: 800; }
       .model-tag {
         font-size: 10px;
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
         padding: 2px 7px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.07);
-        color: #D4D4D8;
+        color: #D4D4DC;
       }
-      .model-btn.active .model-tag {
-        background: rgba(255, 85, 0, 0.2);
-        color: #FF8A4C;
-      }
-      .model-btn p { font-size: 12px; color: var(--muted); line-height: 1.4; }
-      .model-dim { font-size: 11px; color: #71717A; font-weight: 700; margin-top: 2px; }
+      .model-btn.active .model-tag { background: rgba(255, 85, 0, 0.22); color: #FF8E52; }
+      .model-btn p { font-size: 12px; color: var(--muted); }
+      .model-dim { font-size: 11px; color: #787886; font-weight: 700; }
 
-      /* Live Stage */
       .stage {
-        min-height: 180px;
+        min-height: 190px;
         border-radius: 12px;
-        border: 1px dashed #32323A;
+        border: 1px dashed #32323D;
         background:
-          linear-gradient(45deg, #141418 25%, transparent 25%),
-          linear-gradient(-45deg, #141418 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #141418 75%),
-          linear-gradient(-45deg, transparent 75%, #141418 75%);
+          linear-gradient(45deg, #131318 25%, transparent 25%),
+          linear-gradient(-45deg, #131318 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #131318 75%),
+          linear-gradient(-45deg, transparent 75%, #131318 75%);
         background-size: 22px 22px;
         background-position: 0 0, 0 11px, 11px -11px, -11px 0;
-        background-color: #0C0C0F;
+        background-color: #0B0B0E;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 26px 16px;
+        padding: 28px 16px;
         overflow-x: auto;
       }
 
-      .url-box {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-      }
+      .url-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
       .url-box input {
         flex: 1;
         min-width: 240px;
-        background: #0F0F12;
+        background: #0D0D11;
         border: 1px solid var(--border);
-        color: #E4E4E7;
+        color: #E4E4EC;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 12px;
-        padding: 11px 13px;
+        padding: 11px 14px;
         border-radius: 8px;
       }
       .obs-hint {
@@ -400,12 +575,11 @@
       }
       .obs-hint strong { color: #FFFFFF; }
 
-      /* All 6 Live Gallery */
       .gallery-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
-        margin-top: 22px;
+        margin-top: 24px;
       }
       @media (max-width: 960px) { .gallery-grid { grid-template-columns: 1fr; } }
       .gallery-item {
@@ -422,17 +596,13 @@
         align-items: center;
         justify-content: space-between;
         font-size: 13px;
-        font-weight: 700;
-      }
-      .gallery-item-head button {
-        font-size: 11px;
-        padding: 5px 10px;
+        font-weight: 800;
       }
       .gallery-preview {
         min-height: 110px;
         border-radius: 8px;
-        background: #0C0C0F;
-        border: 1px dashed #282830;
+        background: #0B0B0E;
+        border: 1px dashed #282832;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -440,66 +610,95 @@
         overflow-x: auto;
       }
 
-      /* Products Hub Grid */
-      .products-grid {
+      /* Interactive Releases / Changelog Tabs */
+      .news-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 0.9fr 1.4fr;
         gap: 18px;
       }
-      @media (max-width: 920px) { .products-grid { grid-template-columns: 1fr; } }
-      .prod-card {
+      @media (max-width: 820px) { .news-grid { grid-template-columns: 1fr; } }
+      .news-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .news-tab {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+        color: #D4D4DC;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: all 0.15s ease;
+      }
+      .news-tab:hover { border-color: var(--border-hi); color: #FFFFFF; }
+      .news-tab.active {
+        border-color: var(--orange);
+        background: rgba(255, 85, 0, 0.1);
+        color: #FFFFFF;
+      }
+      .news-tab strong { font-size: 13px; font-weight: 800; }
+      .news-tab span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+      .news-detail {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 24px;
+        padding: 26px;
         display: flex;
         flex-direction: column;
         gap: 14px;
       }
-      .prod-card.featured {
-        border-color: rgba(255, 85, 0, 0.45);
-        background: linear-gradient(180deg, rgba(255, 85, 0, 0.06) 0%, var(--surface) 45%);
-      }
-      .prod-badge {
-        align-self: flex-start;
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: rgba(255, 85, 0, 0.14);
-        color: #FF8A4C;
-      }
-      .prod-badge.green { background: rgba(50, 211, 90, 0.14); color: var(--green); }
-      .prod-badge.muted { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
-      .prod-card h3 { font-size: 20px; font-weight: 800; }
-      .prod-card p { font-size: 14px; color: var(--muted); }
-      .prod-list {
-        list-style: none;
+      .news-detail h3 { font-size: 21px; font-weight: 900; }
+      .news-detail p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+      .news-detail ul {
+        padding-left: 18px;
+        color: #D6D6E0;
+        font-size: 13px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        font-size: 13px;
-        color: #D4D4D8;
-        margin-bottom: 6px;
+        gap: 6px;
       }
-      .prod-list li::before {
-        content: "•";
-        color: var(--orange);
-        font-weight: 900;
-        margin-right: 8px;
+
+      /* About Block */
+      .about-card {
+        background: linear-gradient(135deg, #15151B 0%, #111115 100%);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--orange);
+        border-radius: 14px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 30px;
+        align-items: center;
       }
-      .prod-footer {
-        margin-top: auto;
-        display: flex;
+      @media (max-width: 820px) { .about-card { grid-template-columns: 1fr; } }
+      .about-card p { font-size: 15px; color: #C4C4D0; margin-bottom: 12px; }
+      .about-card p:last-child { margin-bottom: 0; }
+      .about-pillars {
+        display: grid;
+        grid-template-columns: 1fr;
         gap: 10px;
-        flex-wrap: wrap;
       }
+      .pillar {
+        background: #0D0D11;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+      }
+      .pillar strong { display: block; font-size: 13px; color: #FFFFFF; margin-bottom: 2px; }
+      .pillar span { font-size: 12px; color: var(--muted); }
 
       /* Footer */
       footer {
         border-top: 1px solid var(--border);
+        background: #09090B;
         padding: 36px 0;
         font-size: 13px;
         color: var(--muted);
@@ -511,100 +710,207 @@
         justify-content: space-between;
         gap: 16px;
       }
-      .footer-links { display: flex; gap: 18px; }
+      .footer-links { display: flex; gap: 20px; font-weight: 600; }
       .footer-links a:hover { color: #FFFFFF; }
     </style>
   </head>
   <body>
-    <!-- Top Nav -->
-    <header class="nav">
-      <div class="container nav-inner">
+    <!-- Floating Navbar -->
+    <div class="topbar-outer">
+      <header class="topbar">
         <a href="#" class="brand">
           <img src="assets/icon128.png" alt="ALESSSIN" />
-          ALESSSIN <span>.COM</span>
+          ALESSSIN <em>.COM</em>
         </a>
         <nav class="nav-links">
-          <a href="#widgets">OBS ELO Studio</a>
-          <a href="#gallery">All 6 Models</a>
-          <a href="#products">Products</a>
-          <a href="/privacy">Privacy</a>
+          <a href="#tools">Tools</a>
+          <a href="#widgets">OBS Widget Studio</a>
+          <a href="#updates">Releases</a>
+          <a href="#about">About</a>
         </nav>
         <a
-          class="btn btn-primary"
+          class="btn btn-orange"
           href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Add to Chrome — Free
+          Add to Chrome
         </a>
-      </div>
-    </header>
+      </header>
+    </div>
 
-    <!-- Hero -->
+    <!-- Cinematic Tactical Hero -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow"><i></i> FACEIT CS2 Ecosystem · 100% Free Forever</div>
-          <h1>Competitive Tools for <em>FACEIT</em> Players &amp; Streamers.</h1>
-          <p>
-            Everything we build lives on <strong>alesssin.com</strong> — starting with our native FACEIT Chrome Extension and 6 live transparent OBS ELO Widgets powered by 100% real FACEIT data.
+          <div class="hero-pill"><i></i> FACEIT CS2 Competitive Platform</div>
+          <h1>ALESSSIN <span>FACEIT</span><br />Tools &amp; Stream Widgets.</h1>
+          <div class="hero-subline">
+            Upgrade every Match Room &amp; Stream with <b id="rotating-feat">Real Premade Stack Detection</b>
+          </div>
+          <p class="hero-desc">
+            One unified home for everything we build: our native FACEIT Chrome Extension and 6 transparent OBS ELO Widgets for Kick &amp; Twitch. Powered by 100% real FACEIT data — zero ads, zero paywalls, zero tracking.
           </p>
-          <div class="hero-actions">
+          <div class="hero-ctas">
             <a
-              class="btn btn-primary"
+              class="btn btn-orange"
               href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Install Chrome Extension
+              Install Chrome Extension — Free
             </a>
-            <a class="btn btn-secondary" href="#widgets">Build OBS ELO Widget</a>
+            <a class="btn btn-ghost" href="#widgets">Build OBS ELO Widget</a>
           </div>
-          <div class="hero-trust">
-            <span><b>100%</b> Real FACEIT Data</span>
-            <span><b>6</b> Live OBS Widget Styles</span>
-            <span><b>0 EUR</b> No Ads · No Paywalls</span>
+          <div class="hero-tags">
+            <span>Chrome Extension</span>
+            <span>6 OBS ELO Models</span>
+            <span>Kick &amp; Twitch Ready</span>
+            <span>0 EUR Forever</span>
           </div>
         </div>
 
-        <div class="hero-showcase">
-          <div class="hero-showcase-head">
-            <span>Live Preview · FACEIT Native Model</span>
-            <span>● LIVE DATA</span>
+        <div class="hero-stack">
+          <div class="spec-card">
+            <div class="spec-val">6 <em>Models</em></div>
+            <div class="spec-lbl">Transparent OBS ELO Widgets</div>
           </div>
-          <div class="hero-widget-slot" id="hero-live-widget">Loading live FACEIT ELO...</div>
-          <div style="font-size:12px;color:#8E8E93;text-align:center">
-            Real-time ELO fetched directly from FACEIT · Auto-refreshes every 30s in OBS.
+          <div class="spec-card">
+            <div class="spec-val">100<em>%</em></div>
+            <div class="spec-lbl">Real FACEIT CS2 API Data</div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-val">0 <em>EUR</em></div>
+            <div class="spec-lbl">No Subscriptions · No Ads</div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-val">v1.0<em>.0</em></div>
+            <div class="spec-lbl">Chrome Web Store Release</div>
+          </div>
+          <div class="spec-card wide">
+            <div style="font-size:11px;font-weight:800;color:#FF8E52;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">
+              Built for Competitive CS2
+            </div>
+            <div class="spec-lbl" style="color:#D6D6E0">
+              Premade 2/3/4/5-Stack Detector · Smart 7-Map Veto · 1-Click Launch CS2 · Private Local Player Notes · Live 30s OBS ELO Sync
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive OBS ELO Widget Studio -->
-    <section id="widgets">
-      <div class="container">
+    <!-- Live FACEIT Quick Scout Strip (Real Live API Data) -->
+    <div class="spotlight-strip">
+      <div class="wrap">
+        <div class="spotlight-head">
+          <div class="spotlight-title"><i></i> Live FACEIT ELO Pulse — Click any player to preview in all 6 OBS Widgets</div>
+          <span style="font-size:12px;color:#8E8E98">100% live from FACEIT API</span>
+        </div>
+        <div class="spotlight-cards" id="spotlight-cards">
+          <div class="spot-card">Loading live FACEIT players...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Tools Ecosystem -->
+    <section id="tools">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">ALESSSIN Ecosystem</div>
+            <h2>Everything We Build on alesssin.com</h2>
+          </div>
+          <p>Focused, zero-bloat competitive utilities engineered to look native inside FACEIT and clean on stream.</p>
+        </div>
+
+        <div class="bento">
+          <div class="bento-card primary">
+            <div class="bento-top">
+              <span class="badge">Chrome Extension · v1.0.0</span>
+              <a
+                class="btn btn-orange"
+                href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Chrome Store
+              </a>
+            </div>
+            <div>
+              <h3>ALESSSIN — FACEIT Stats &amp; Party Detector</h3>
+              <p style="margin-top:6px">
+                Blends cleanly into FACEIT's dark Match Room with real Last-30 stats, premade stacks, 7-map veto odds, private player notes, and 1-click CS2 launch.
+              </p>
+            </div>
+            <div class="ext-preview-frame">
+              <img src="assets/matchroom-preview.png" alt="ALESSSIN FACEIT Match Room Extension Preview" />
+            </div>
+            <div class="chip-list">
+              <span>Premade Party Detector</span>
+              <span>Real Last-30 Stats</span>
+              <span>Smart 7-Map Veto</span>
+              <span>1-Click Launch CS2</span>
+              <span>Private Player Notes</span>
+              <span>Auto-Accept &amp; Auto-Copy IP</span>
+              <span>3 Match Room Themes</span>
+            </div>
+          </div>
+
+          <div class="roadmap-col">
+            <div class="mini-tool">
+              <span class="badge green" style="align-self:flex-start">Live Now · 6 Styles</span>
+              <h4>OBS / Kick / Twitch ELO Widgets</h4>
+              <p>
+                Transparent Browser Source overlays with 6 distinct designs, official FACEIT CS2 level badges, session ELO delta, and 30s auto-refresh.
+              </p>
+              <div style="margin-top:auto">
+                <a class="btn btn-ghost" href="#widgets" style="width:100%">Open Widget Studio</a>
+              </div>
+            </div>
+
+            <div class="mini-tool">
+              <span class="badge muted" style="align-self:flex-start">Roadmap · Next Releases</span>
+              <h4>Expanding the CS2 Suite</h4>
+              <p>
+                Every new tool we create will ship directly under <strong>alesssin.com</strong>:
+              </p>
+              <div class="chip-list" style="margin-top:4px">
+                <span>Session ELO Graph</span>
+                <span>CS2 Config Hub</span>
+                <span>Discord ELO Bot</span>
+                <span>Extension v1.1 Sync</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Model OBS Widget Studio -->
+    <section id="widgets" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="wrap">
         <div class="sec-head">
           <div>
             <div class="sec-kicker">OBS · Streamlabs · Kick · Twitch</div>
             <h2>Live FACEIT ELO Widget Studio</h2>
           </div>
           <p>
-            Enter any FACEIT nickname, choose from <strong>6 transparent models</strong>, customize what appears on stream, and copy your instant OBS Browser Source link.
+            Pick from <strong>6 original transparent widget models</strong>, test with any FACEIT nickname, customize display elements, and copy your OBS URL.
           </p>
         </div>
 
         <div class="studio-shell">
-          <div class="studio-top">
+          <div class="studio-controls">
             <div class="field">
               <label for="studio-nick">FACEIT Nickname (Case-Insensitive)</label>
               <div class="nick-bar">
-                <input id="studio-nick" value="alesssin" placeholder="e.g. alesssin, donk, m0NESY" />
-                <button class="btn btn-secondary" id="studio-load">Load</button>
+                <input id="studio-nick" value="alesssin" placeholder="e.g. alesssin, donk666, m0NESY" />
+                <button class="btn btn-ghost" id="studio-load">Load</button>
               </div>
             </div>
 
             <div class="field">
-              <label>Display Options</label>
+              <label>Customize Visible Elements</label>
               <div class="toggles-row">
                 <label class="toggle-chip"><input type="checkbox" id="opt-nick" checked /> Nickname</label>
                 <label class="toggle-chip"><input type="checkbox" id="opt-form" checked /> Recent W/L</label>
@@ -614,114 +920,89 @@
             </div>
           </div>
 
-          <!-- 6 Models Selector -->
           <div class="field">
-            <label>Choose Widget Model (6 Styles)</label>
+            <label>Select Widget Model (6 Styles)</label>
             <div class="models-grid" id="models-grid"></div>
           </div>
 
-          <!-- Live Transparent Stage -->
           <div class="stage" id="studio-stage">Loading live FACEIT data...</div>
 
-          <!-- Generated OBS URL -->
           <div class="field">
-            <label>Your Transparent OBS Browser Source URL</label>
+            <label>Transparent OBS Browser Source URL</label>
             <div class="url-box">
               <input id="studio-url" readonly />
-              <button class="btn btn-primary" id="studio-copy">Copy OBS URL</button>
-              <a class="btn btn-secondary" id="studio-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
+              <button class="btn btn-orange" id="studio-copy">Copy OBS URL</button>
+              <a class="btn btn-ghost" id="studio-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
             </div>
           </div>
 
           <div class="obs-hint">
-            <span>In OBS Studio: <strong>Sources → + → Browser</strong> → paste URL. Transparent background works automatically.</span>
+            <span>In OBS Studio: <strong>Sources → + → Browser</strong> → paste URL. Background is 100% transparent automatically.</span>
             <span id="studio-obs-size">Recommended OBS Size: <strong>440 × 125</strong></span>
           </div>
         </div>
+
+        <!-- All 6 Models Side-by-Side -->
+        <div style="margin-top:46px">
+          <div class="sec-head" style="margin-bottom:20px">
+            <div>
+              <div class="sec-kicker">Instant Comparison</div>
+              <h2>All 6 Models Live Side-by-Side</h2>
+            </div>
+            <p>Click <strong>Use Model</strong> on any design to load its exact OBS dimensions &amp; link in the Studio above.</p>
+          </div>
+          <div class="gallery-grid" id="all-models-gallery"></div>
+        </div>
       </div>
     </section>
 
-    <!-- All 6 Models Live Comparison Gallery -->
-    <section id="gallery" style="padding-top:16px">
-      <div class="container">
+    <!-- Releases & Updates (Interactive Tabs) -->
+    <section id="updates">
+      <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">Side-by-Side Live Preview</div>
-            <h2>All 6 ELO Widget Models</h2>
+            <div class="sec-kicker">Changelog &amp; Milestones</div>
+            <h2>Latest Releases</h2>
           </div>
-          <p>Every model below renders with live FACEIT data for the nickname entered above. Click <strong>Use Model</strong> to select it in the Studio.</p>
+          <p>Real engineering milestones shipped across our Chrome Extension and OBS Widget suite.</p>
         </div>
-        <div class="gallery-grid" id="all-models-gallery"></div>
+        <div class="news-grid">
+          <div class="news-list" id="news-list"></div>
+          <div class="news-detail" id="news-detail"></div>
+        </div>
       </div>
     </section>
 
-    <!-- Products Hub ("Everything We Build") -->
-    <section id="products" style="border-top: 1px solid var(--border);">
-      <div class="container">
+    <!-- About ALESSSIN -->
+    <section id="about" style="padding-top:16px">
+      <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">alesssin.com Ecosystem</div>
-            <h2>Everything We Build</h2>
+            <div class="sec-kicker">Our Philosophy</div>
+            <h2>About ALESSSIN</h2>
           </div>
-          <p>Clean, fast, privacy-first tools crafted specifically for competitive CS2 &amp; FACEIT players.</p>
         </div>
-
-        <div class="products-grid">
-          <!-- Product 1: Chrome Extension -->
-          <div class="prod-card featured">
-            <span class="prod-badge">Chrome Extension · v1.0.0</span>
-            <h3>ALESSSIN — FACEIT Stats &amp; Party Detector</h3>
-            <p>Native-feeling Match Room &amp; Profile intelligence built directly into FACEIT with zero fake numbers.</p>
-            <ul class="prod-list">
-              <li>Premade 2/3/4/5-Stack Party Detector</li>
-              <li>Real Last-30 Stats (Win Rate, K/D, ADR, K/R, HS%)</li>
-              <li>Smart 7-Map Veto &amp; Win Chance Prediction</li>
-              <li>1-Click Launch CS2, Auto-Accept &amp; Auto-Copy IP</li>
-              <li>Private Local Player Notes &amp; 3 Match Room Themes</li>
-            </ul>
-            <div class="prod-footer">
-              <a
-                class="btn btn-primary"
-                href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chrome Web Store
-              </a>
-              <a class="btn btn-secondary" href="/privacy">Privacy Policy</a>
-            </div>
+        <div class="about-card">
+          <div>
+            <p>
+              <strong>ALESSSIN</strong> started with one simple goal: give competitive CS2 players on FACEIT clean, accurate Match Room intelligence and broadcast-grade stream overlays — without clutter, paywalls, or shady ad injections.
+            </p>
+            <p>
+              Every number displayed by our Chrome Extension and OBS ELO Widgets comes straight from official FACEIT endpoints. No estimated filler stats, no tracking scripts, and no subscriptions.
+            </p>
           </div>
-
-          <!-- Product 2: OBS ELO Widgets -->
-          <div class="prod-card">
-            <span class="prod-badge green">Live Now · 6 Models</span>
-            <h3>OBS / Kick / Twitch ELO Widgets</h3>
-            <p>Zero-install transparent Browser Sources that track live FACEIT ELO, level progression, and session delta.</p>
-            <ul class="prod-list">
-              <li>6 Distinct Styles (Classic, Pill, Esports, Vertical, Glass, Gold)</li>
-              <li>Official FACEIT CS2 Level 1–10 &amp; Challenger Badges</li>
-              <li>Auto-refreshes every 30s with zero CPU impact</li>
-              <li>Instant URL configurator — works in OBS &amp; Streamlabs</li>
-              <li>100% Free with zero watermarks</li>
-            </ul>
-            <div class="prod-footer">
-              <a class="btn btn-secondary" href="#widgets">Open Widget Studio</a>
+          <div class="about-pillars">
+            <div class="pillar">
+              <strong>100% Real FACEIT Data</strong>
+              <span>Zero fabricated stats — if a map has 0 matches, we never fake 50%.</span>
             </div>
-          </div>
-
-          <!-- Product 3: Roadmap -->
-          <div class="prod-card">
-            <span class="prod-badge muted">Next on alesssin.com</span>
-            <h3>Upcoming CS2 &amp; FACEIT Tools</h3>
-            <p>New free tools will launch directly under alesssin.com as the community grows.</p>
-            <ul class="prod-list">
-              <li>Match History &amp; Session ELO Breakdown</li>
-              <li>CS2 Crosshair &amp; Autoexec Config Hub</li>
-              <li>Discord Live ELO &amp; Match Alert Bot</li>
-              <li>1-Click OBS Widget Sync inside Chrome Extension v1.1</li>
-            </ul>
-            <div class="prod-footer">
-              <a class="btn btn-secondary" href="#widgets">Try Current Tools</a>
+            <div class="pillar">
+              <strong>Privacy-First Architecture</strong>
+              <span>Your player notes, settings, and preferences stay strictly in your browser.</span>
+            </div>
+            <div class="pillar">
+              <strong>Free Forever (0 EUR)</strong>
+              <span>Built for the competitive CS2 community with zero watermarks or paywalls.</span>
             </div>
           </div>
         </div>
@@ -730,14 +1011,15 @@
 
     <!-- Footer -->
     <footer>
-      <div class="container footer-inner">
+      <div class="wrap footer-inner">
         <div>
           <strong>alesssin.com</strong> — Independent CS2 &amp; FACEIT tools. Not affiliated with or endorsed by FACEIT Ltd. or Valve Corp.
         </div>
         <div class="footer-links">
-          <a href="#widgets">OBS Widgets</a>
-          <a href="#products">Products</a>
+          <a href="#tools">Tools</a>
+          <a href="#widgets">OBS Studio</a>
           <a href="/privacy">Privacy Policy</a>
+          <a href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
         </div>
       </div>
     </footer>
@@ -746,6 +1028,21 @@
     <script>
       const { MODELS, fetchLiveElo, renderWidget } = window.ALESSSIN_WIDGETS;
 
+      // Rotating hero capability text
+      const featPhrases = [
+        "Real Premade Stack Detection",
+        "6 Transparent OBS ELO Widgets",
+        "Smart 7-Map Veto Win Rates",
+        "1-Click Launch CS2 & Auto-Accept",
+      ];
+      let featIdx = 0;
+      const rotEl = document.getElementById("rotating-feat");
+      setInterval(() => {
+        featIdx = (featIdx + 1) % featPhrases.length;
+        rotEl.textContent = featPhrases[featIdx];
+      }, 2800);
+
+      // Studio elements
       const nickInput = document.getElementById("studio-nick");
       const loadBtn = document.getElementById("studio-load");
       const optNick = document.getElementById("opt-nick");
@@ -758,7 +1055,6 @@
       const copyBtn = document.getElementById("studio-copy");
       const openLink = document.getElementById("studio-open");
       const sizeLabel = document.getElementById("studio-obs-size");
-      const heroSlot = document.getElementById("hero-live-widget");
       const galleryEl = document.getElementById("all-models-gallery");
 
       let selectedModel = "classic";
@@ -820,21 +1116,13 @@
         if (!liveData) return;
 
         stage.innerHTML = renderWidget(liveData, getOpts(selectedModel));
-        heroSlot.innerHTML = renderWidget(liveData, {
-          model: "classic",
-          showNick: true,
-          showForm: true,
-          showStats: true,
-          showProg: true,
-          sessionBaseElo: liveData.elo,
-        });
 
         galleryEl.innerHTML = MODELS.map(
           (m) => `
             <div class="gallery-item">
               <div class="gallery-item-head">
-                <span>${m.name} <span style="color:#8E8E93;font-weight:600;font-size:12px">(${m.width}×${m.height})</span></span>
-                <button type="button" class="btn btn-secondary" data-pick="${m.id}">Use Model</button>
+                <span>${m.name} <span style="color:#8E8E98;font-weight:600;font-size:12px">(${m.width}×${m.height})</span></span>
+                <button type="button" class="btn btn-ghost" style="padding:6px 11px;font-size:11px" data-pick="${m.id}">Use Model</button>
               </div>
               <div class="gallery-preview">
                 ${renderWidget(liveData, getOpts(m.id))}
@@ -853,7 +1141,10 @@
         });
       }
 
-      async function loadPlayer() {
+      async function loadPlayer(customNick) {
+        if (typeof customNick === "string" && customNick.trim()) {
+          nickInput.value = customNick.trim();
+        }
         const nick = (nickInput.value || "").trim();
         if (!nick) return;
         stage.textContent = `Loading live FACEIT ELO for ${nick}...`;
@@ -865,14 +1156,133 @@
         }
       }
 
+      // Live FACEIT Spotlight Strip (real players fetched live)
+      const SPOT_LVL_FILES = {
+        1: "levels/level_01_100-500_elo.png",
+        2: "levels/level_02_501-750_elo.png",
+        3: "levels/level_03_751-900_elo.png",
+        4: "levels/level_04_901-1050_elo.png",
+        5: "levels/level_05_1051-1200_elo.png",
+        6: "levels/level_06_1201-1350_elo.png",
+        7: "levels/level_07_1351-1530_elo.png",
+        8: "levels/level_08_1531-1750_elo.png",
+        9: "levels/level_09_1751-2000_elo.png",
+        10: "levels/level_10_2001-plus_elo.png",
+      };
+      const SPOTLIGHT_PLAYERS = ["alesssin", "donk666", "m0NESY", "ZywOo"];
+      async function loadSpotlight() {
+        const container = document.getElementById("spotlight-cards");
+        const results = await Promise.all(
+          SPOTLIGHT_PLAYERS.map((n) => fetchLiveElo(n).catch(() => null))
+        );
+        const valid = results.filter(Boolean);
+        if (!valid.length) {
+          container.innerHTML = `<div class="spot-card">Live FACEIT lookup ready — enter any nickname below.</div>`;
+          return;
+        }
+        container.innerHTML = valid
+          .map((p) => {
+            const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
+            const icon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : SPOT_LVL_FILES[lvl];
+            return `
+              <div class="spot-card" data-spot="${p.nickname}">
+                <img src="${icon}" alt="Lvl ${lvl}" />
+                <div class="spot-info">
+                  <div class="spot-name">${p.nickname}</div>
+                  <div class="spot-elo">${Number(p.elo).toLocaleString()} ELO</div>
+                </div>
+                <span class="spot-act">Preview</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll("[data-spot]").forEach((el) => {
+          el.addEventListener("click", () => {
+            loadPlayer(el.getAttribute("data-spot"));
+            document.getElementById("widgets").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      // Releases / Changelog Tabs
+      const RELEASES = [
+        {
+          tag: "NEW",
+          title: "alesssin.com & 6 OBS ELO Widget Models",
+          date: "v1.0 · Web Platform",
+          summary: "Launched the unified alesssin.com hub featuring our interactive OBS ELO Widget Studio with 6 transparent designs for OBS, Streamlabs, Kick, and Twitch.",
+          bullets: [
+            "6 original styles: FACEIT Native, Minimal Pill, Esports Ticker, Webcam Card, Frosted Glass, and Challenger Gold.",
+            "100% transparent Browser Source (/widget) with 30-second live FACEIT refresh.",
+            "Live customization toggles for Nickname, Recent W/L, K/D · HS% · WR%, and Level Progress.",
+          ],
+        },
+        {
+          tag: "v1.0.0",
+          title: "Chrome Extension Submitted to Chrome Web Store",
+          date: "Extension Release",
+          summary: "ALESSSIN — FACEIT Stats & Party Detector v1.0.0 is packaged and submitted for official Chrome Web Store publication.",
+          bullets: [
+            "Native FACEIT Match Room cards with uniform alignment and real Last-30 stats.",
+            "Real Premade 2/3/4/5-Stack Party Detector using FACEIT partyId & match overlap.",
+            "1-Click Launch CS2 (steam://connect), Auto-Accept, Auto-Copy IP, and Private Player Notes.",
+          ],
+        },
+        {
+          tag: "ENGINE",
+          title: "Progressive 10-Player Streaming & Zero-429 Reliability",
+          date: "Core Architecture",
+          summary: "Rebuilt Match Room data fetching so all 10 players load smoothly without hitting FACEIT rate limits.",
+          bullets: [
+            "360ms paced progressive loading with automatic retries and zero empty-cache poisoning.",
+            "Case-insensitive FACEIT nickname lookup across all Match Rooms and Profiles.",
+            "Smart 7-Map Veto calculates weighted real CS2 win rates across active-duty maps.",
+          ],
+        },
+      ];
+
+      let activeNews = 0;
+      const newsList = document.getElementById("news-list");
+      const newsDetail = document.getElementById("news-detail");
+
+      function renderNews() {
+        newsList.innerHTML = RELEASES.map(
+          (r, i) => `
+            <button type="button" class="news-tab ${i === activeNews ? "active" : ""}" data-news="${i}">
+              <strong>${r.title}</strong>
+              <span>${r.tag}</span>
+            </button>
+          `
+        ).join("");
+        const cur = RELEASES[activeNews];
+        newsDetail.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="badge">${cur.tag}</span>
+            <span style="font-size:12px;color:#8E8E98;font-weight:700">${cur.date}</span>
+          </div>
+          <h3>${cur.title}</h3>
+          <p>${cur.summary}</p>
+          <ul>${cur.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+        `;
+        newsList.querySelectorAll("[data-news]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeNews = Number(btn.getAttribute("data-news"));
+            renderNews();
+          });
+        });
+      }
+
       renderModelSelector();
+      renderNews();
       loadPlayer();
+      loadSpotlight();
 
       let debounce = null;
       nickInput.addEventListener("input", () => {
         urlInput.value = buildOverlayUrl(selectedModel);
         clearTimeout(debounce);
-        debounce = setTimeout(loadPlayer, 550);
+        debounce = setTimeout(() => loadPlayer(), 550);
       });
       nickInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
@@ -880,7 +1290,7 @@
           loadPlayer();
         }
       });
-      loadBtn.addEventListener("click", loadPlayer);
+      loadBtn.addEventListener("click", () => loadPlayer());
       [optNick, optForm, optStats, optProg].forEach((el) => el.addEventListener("change", refreshViews));
 
       copyBtn.addEventListener("click", () => {
