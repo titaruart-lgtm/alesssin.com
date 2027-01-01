@@ -83,6 +83,88 @@
       mapImg: "maps/de_train.png",
       name: "Transparent Spine",
       tag: "Clear Vertical HUD",
+      tier: "primary",
+    },
+    // ===== +10 EXTRA DISTINCT MODELS (REVEALED VIA "+10 MORE MODELS" BUTTON) =====
+    {
+      id: "radar",
+      mapName: "Nuke",
+      mapImg: "maps/de_nuke.png",
+      name: "CS2 Radar Scope",
+      tag: "Round Tactical Circle",
+      tier: "extra",
+    },
+    {
+      id: "neonwire",
+      mapName: "Mirage",
+      mapImg: "maps/de_mirage.png",
+      name: "Neon Wireframe",
+      tag: "Transparent Outline",
+      tier: "extra",
+    },
+    {
+      id: "hexpod",
+      mapName: "Ancient",
+      mapImg: "maps/de_ancient.png",
+      name: "Honeycomb Hexes",
+      tag: "5 Floating Hexagons",
+      tier: "extra",
+    },
+    {
+      id: "minimalbar",
+      mapName: "Inferno",
+      mapImg: "maps/de_inferno.png",
+      name: "Micro Bezel Tape",
+      tag: "Clear 40px Top Strip",
+      tier: "extra",
+    },
+    {
+      id: "lbracket",
+      mapName: "Dust2",
+      mapImg: "maps/de_dust2.png",
+      name: "Corner L-Bracket",
+      tag: "Transparent Webcam L",
+      tier: "extra",
+    },
+    {
+      id: "vinyl",
+      mapName: "Anubis",
+      mapImg: "maps/de_anubis.png",
+      name: "Twin Round Dials",
+      tag: "2 Circular Gauges",
+      tier: "extra",
+    },
+    {
+      id: "prism",
+      mapName: "Train",
+      mapImg: "maps/de_train.png",
+      name: "Pop-Out Prism Glass",
+      tag: "Clear Aurora Blur",
+      tier: "extra",
+    },
+    {
+      id: "scoreboard",
+      mapName: "Nuke",
+      mapImg: "maps/de_nuke.png",
+      name: "CS2 Top Scoreboard",
+      tag: "Center Core + Wings",
+      tier: "extra",
+    },
+    {
+      id: "dogtag",
+      mapName: "Mirage",
+      mapImg: "maps/de_mirage.png",
+      name: "Titanium Dog-Tag",
+      tag: "Rounded Metal Tag",
+      tier: "extra",
+    },
+    {
+      id: "floatingstack",
+      mapName: "Ancient",
+      mapImg: "maps/de_ancient.png",
+      name: "Detached Micro-Pills",
+      tag: "5 Clear Floating Pills",
+      tier: "extra",
     },
   ];
 
@@ -498,6 +580,279 @@
             <div><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
           </div>
           <div class="aw-dome-ranks">${rk.inlineHtml}</div>
+          ${wlRounds}
+        </div>
+      `;
+    }
+
+    // 8. RADAR (Nuke — Round Tactical CS2 Radar Scope Circle)
+    if (model === "radar") {
+      return `
+        <div class="aw-card aw-m-radar ${flashCls}" data-accent="green">
+          <div class="aw-rad-z aw-rad-user">
+            <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+            <span class="aw-nick">${esc(data.nickname)}</span>
+          </div>
+          <div class="aw-rad-z aw-rad-center">
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+            <span class="aw-elo-num">${eloFmt}</span>
+          </div>
+          <div class="aw-rad-z aw-rad-quads">
+            <div class="aw-rad-q"><span>AVG</span><b>${esc(st.avg)}</b></div>
+            <div class="aw-rad-q"><span>HS</span><b>${esc(st.hs)}</b></div>
+            <div class="aw-rad-q"><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></div>
+            <div class="aw-rad-q"><span>K/R</span><b>${esc(st.kr)}</b></div>
+          </div>
+          <div class="aw-rad-z">${rk.inlineHtml}</div>
+          <div class="aw-rad-z">${wlRounds}</div>
+        </div>
+      `;
+    }
+
+    // 9. NEONWIRE (Mirage — 100% Transparent Inside + Glowing Neon Outline Frame)
+    if (model === "neonwire") {
+      return `
+        <div class="aw-card aw-m-neonwire ${flashCls}" data-accent="${accent}">
+          <div class="aw-nw-top">
+            <div style="display:inline-flex;align-items:center;gap:9px">
+              <span class="aw-nick">${esc(data.nickname)}</span>
+              ${deltaHtml}
+            </div>
+            <div class="aw-pb-elo-cluster">
+              <span class="aw-elo-num" style="font-size:26px">${eloFmt}</span>
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+            </div>
+          </div>
+          <div class="aw-nw-cols">
+            <div><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>
+            <div><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div>
+            <div><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val ${st.kdCls}">${esc(st.kd)}</b></div>
+            <div><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
+          </div>
+          <div class="aw-nw-bot">
+            ${rk.inlineHtml}
+            ${wlClean}
+          </div>
+        </div>
+      `;
+    }
+
+    // 10. HEXPOD (Ancient — Transparent-BG Honeycomb Hexagon Cluster)
+    if (model === "hexpod") {
+      return `
+        <div class="aw-card aw-m-hexpod ${flashCls}" data-accent="${accent}">
+          <div class="aw-hex-outer aw-hex-master">
+            <div class="aw-hex-in">
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+              <span class="aw-elo-num">${eloFmt}</span>
+              <small>ELO</small>
+            </div>
+          </div>
+          <div class="aw-hex-right">
+            <div class="aw-coin-header-pill">
+              <div class="aw-coin-user">
+                <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+                <span class="aw-nick">${esc(data.nickname)}</span>
+              </div>
+              ${deltaHtml}
+            </div>
+            <div class="aw-hex-cells">
+              <div class="aw-hex-outer aw-hex-mini"><div class="aw-hex-in"><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div></div>
+              <div class="aw-hex-outer aw-hex-mini"><div class="aw-hex-in"><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div></div>
+              <div class="aw-hex-outer aw-hex-mini"><div class="aw-hex-in"><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val ${st.kdCls}">${esc(st.kd)}</b></div></div>
+              <div class="aw-hex-outer aw-hex-mini"><div class="aw-hex-in"><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div></div>
+            </div>
+            <div class="aw-coin-foot-row">
+              ${rk.inlineHtml}
+              ${wlRounds}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 11. MINIMALBAR (Inferno — Ultra-Slim 40px Transparent Top-Bezel Tape)
+    if (model === "minimalbar") {
+      return `
+        <div class="aw-card aw-m-minimalbar ${flashCls}" data-accent="${accent}">
+          <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:22px;height:22px" />
+          <span class="aw-nick" style="font-size:14px;max-width:130px">${esc(data.nickname)}</span>
+          <span class="aw-elo-num" style="font-size:16px;color:var(--aw-accent)">${eloFmt}</span>
+          <span class="aw-mb-dot"></span>
+          <span class="aw-mb-kv"><span>AVG</span><b>${esc(st.avg)}</b></span>
+          <span class="aw-mb-kv"><span>HS</span><b>${esc(st.hs)}</b></span>
+          <span class="aw-mb-kv"><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></span>
+          <span class="aw-mb-kv"><span>K/R</span><b>${esc(st.kr)}</b></span>
+          <span class="aw-mb-dot"></span>
+          ${rk.inlineHtml}
+          ${wlClean ? `<span class="aw-mb-dot"></span>${wlClean}` : ""}
+        </div>
+      `;
+    }
+
+    // 12. LBRACKET (Dust2 — Transparent-BG Glowing Corner L-Frame)
+    if (model === "lbracket") {
+      return `
+        <div class="aw-card aw-m-lbracket ${flashCls}" data-accent="${accent}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px">
+            <div style="display:inline-flex;align-items:center;gap:10px">
+              <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" style="width:40px;height:40px" />
+              <div>
+                <span class="aw-nick" style="font-size:18px;display:block">${esc(data.nickname)}</span>
+                ${rk.inlineHtml}
+              </div>
+            </div>
+            <div class="aw-pb-elo-cluster">
+              <span class="aw-elo-num" style="font-size:29px">${eloFmt}</span>
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:33px;height:33px" />
+            </div>
+          </div>
+          <div class="aw-lb-pills">
+            <div class="aw-lb-pill"><span>AVG</span><b>${esc(st.avg)}</b></div>
+            <div class="aw-lb-pill"><span>HS</span><b>${esc(st.hs)}</b></div>
+            <div class="aw-lb-pill"><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></div>
+            <div class="aw-lb-pill"><span>K/R</span><b>${esc(st.kr)}</b></div>
+            ${wlRounds}
+          </div>
+        </div>
+      `;
+    }
+
+    // 13. VINYL (Anubis — Twin Side-by-Side Round Dashboard Dials)
+    if (model === "vinyl") {
+      return `
+        <div class="aw-card aw-m-vinyl ${flashCls}" data-accent="${accent}">
+          <div class="aw-vn-dials">
+            <div class="aw-vn-dial aw-vn-left">
+              <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+              <span class="aw-nick">${esc(data.nickname)}</span>
+              <div class="aw-vn-elo-line">
+                <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+                <span class="aw-elo-num">${eloFmt}</span>
+              </div>
+              ${deltaHtml}
+            </div>
+            <div class="aw-vn-dial">
+              <div class="aw-vn-quad">
+                <div><span>AVG</span><b>${esc(st.avg)}</b></div>
+                <div><span>HS</span><b>${esc(st.hs)}</b></div>
+                <div><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></div>
+                <div><span>K/R</span><b>${esc(st.kr)}</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="aw-vn-bridge">
+            ${rk.inlineHtml}
+            ${wlRounds}
+          </div>
+        </div>
+      `;
+    }
+
+    // 14. PRISM (Train — Clear Iridescent Frosted Glass with Pop-Out Top Avatar)
+    if (model === "prism") {
+      return `
+        <div class="aw-card aw-m-prism ${flashCls}" data-accent="${accent}">
+          <div class="aw-pr-pop">
+            <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="aw-nick" style="font-size:17.5px">${esc(data.nickname)}</span>
+            <span class="aw-elo-num" style="font-size:21px">${eloFmt}</span>
+            ${deltaHtml}
+          </div>
+          <div class="aw-pr-pebbles">
+            <div class="aw-pr-peb"><span>AVG</span><b>${esc(st.avg)}</b></div>
+            <div class="aw-pr-peb"><span>HS</span><b>${esc(st.hs)}</b></div>
+            <div class="aw-pr-peb"><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></div>
+            <div class="aw-pr-peb"><span>K/R</span><b>${esc(st.kr)}</b></div>
+          </div>
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px">
+            ${rk.inlineHtml}
+            ${wlRounds}
+          </div>
+        </div>
+      `;
+    }
+
+    // 15. SCOREBOARD (Nuke — Symmetric CS2 In-Game Top Scoreboard)
+    if (model === "scoreboard") {
+      return `
+        <div class="aw-card aw-m-scoreboard ${flashCls}" data-accent="${accent}">
+          <div class="aw-sb-wing left">
+            <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" style="width:36px;height:36px" />
+            <div>
+              <span class="aw-nick" style="font-size:15px;max-width:130px;display:block">${esc(data.nickname)}</span>
+              ${rk.inlineHtml}
+            </div>
+          </div>
+          <div class="aw-sb-core">
+            <div class="aw-sb-core-top">
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:28px;height:28px" />
+              <span class="aw-elo-num">${eloFmt}</span>
+            </div>
+            ${wlClean}
+          </div>
+          <div class="aw-sb-wing right">
+            <div style="text-align:center"><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>
+            <div style="text-align:center"><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div>
+            <div style="text-align:center"><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val ${st.kdCls}">${esc(st.kd)}</b></div>
+            <div style="text-align:center"><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 16. DOGTAG (Mirage — Brushed Titanium Rounded Dog-Tag with Keyring Hole)
+    if (model === "dogtag") {
+      return `
+        <div class="aw-card aw-m-dogtag ${flashCls}" data-accent="${accent}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:18px">
+            <div style="display:inline-flex;align-items:center;gap:9px">
+              <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" style="width:34px;height:34px" />
+              <span class="aw-nick" style="font-size:17.5px">${esc(data.nickname)}</span>
+            </div>
+            <div class="aw-pb-elo-cluster">
+              <span class="aw-elo-num" style="font-size:24px">${eloFmt}</span>
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:29px;height:29px" />
+            </div>
+          </div>
+          <div class="aw-pb-tray" style="border-radius:999px;padding:6px 10px">
+            <div class="aw-pb-cell"><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>
+            <div class="aw-pb-cell"><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div>
+            <div class="aw-pb-cell"><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val ${st.kdCls}">${esc(st.kd)}</b></div>
+            <div class="aw-pb-cell"><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+            ${rk.inlineHtml}
+            ${wlRounds}
+          </div>
+        </div>
+      `;
+    }
+
+    // 17. FLOATINGSTACK (Ancient — 5 Detached Floating Mini-Pills on Transparent BG)
+    if (model === "floatingstack") {
+      return `
+        <div class="aw-card aw-m-floatingstack ${flashCls}" data-accent="${accent}">
+          <div class="aw-fs-pill">
+            <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+            <span class="aw-nick">${esc(data.nickname)}</span>
+            <span class="aw-elo-num">${eloFmt}</span>
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+          </div>
+          <div class="aw-fs-pill">
+            <span class="aw-mb-kv"><span>AVG</span><b>${esc(st.avg)}</b></span>
+            <span class="aw-mb-dot"></span>
+            <span class="aw-mb-kv"><span>HS</span><b>${esc(st.hs)}</b></span>
+          </div>
+          <div class="aw-fs-pill">
+            <span class="aw-mb-kv"><span>K/D</span><b class="${st.kdCls}">${esc(st.kd)}</b></span>
+            <span class="aw-mb-dot"></span>
+            <span class="aw-mb-kv"><span>K/R</span><b>${esc(st.kr)}</b></span>
+          </div>
+          <div class="aw-fs-pill">${rk.inlineHtml}</div>
           ${wlRounds}
         </div>
       `;

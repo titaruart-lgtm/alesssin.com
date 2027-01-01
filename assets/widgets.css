@@ -925,3 +925,465 @@
   font-weight: 800;
   color: #FFFFFF;
 }
+
+/* ==========================================================================
+   EXTRA COLLECTION (+10 DISTINCT MODELS: #8 THROUGH #17)
+   ========================================================================== */
+
+/* 8. RADAR (Nuke): CS2 Tactical Round Radar Scope (248x248 Circle + Crosshair) */
+.aw-m-radar {
+  width: 248px;
+  height: 248px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(8, 14, 16, 0.86) 68%, rgba(5, 9, 12, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(52, 211, 153, 0.52);
+  box-shadow:
+    inset 0 0 28px rgba(16, 185, 129, 0.18),
+    0 22px 50px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px 18px;
+  text-align: center;
+  overflow: hidden;
+}
+.aw-m-radar::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(52, 211, 153, 0.26);
+  pointer-events: none;
+}
+.aw-m-radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(52, 211, 153, 0.12) 50%, transparent 50.4%),
+    linear-gradient(180deg, transparent 49.6%, rgba(52, 211, 153, 0.12) 50%, transparent 50.4%);
+  pointer-events: none;
+}
+.aw-rad-z { position: relative; z-index: 2; }
+.aw-rad-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 156px;
+}
+.aw-rad-user .aw-avatar { width: 24px; height: 24px; border-color: #34D399; }
+.aw-rad-user .aw-nick { font-size: 13.5px; max-width: 120px; }
+.aw-rad-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.aw-rad-center .aw-crest { width: 27px; height: 27px; }
+.aw-rad-center .aw-elo-num { font-size: 27px; color: #ECFDF5; }
+.aw-rad-quads {
+  width: 196px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 5px 4px;
+  border-radius: 999px;
+  background: rgba(6, 20, 16, 0.68);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+.aw-rad-q span { display: block; font-size: 8px; font-weight: 800; color: #6EE7B7; }
+.aw-rad-q b { display: block; font-size: 12px; font-weight: 800; color: #FFF; }
+.aw-m-radar .aw-rk-bare { font-size: 11px; }
+.aw-m-radar .aw-flag { width: 15px; height: 10.5px; }
+.aw-m-radar .aw-wl-rounds span { width: 17px; height: 17px; font-size: 9px; }
+
+/* 9. NEONWIRE (Mirage): 100% See-Through Interior + Glowing Neon Outline Only */
+.aw-m-neonwire {
+  min-width: 374px;
+  width: max-content;
+  padding: 13px 18px 12px;
+  border-radius: 16px;
+  background: rgba(8, 10, 14, 0.16) !important;
+  backdrop-filter: blur(3px);
+  border: 1.5px solid var(--aw-accent);
+  box-shadow:
+    0 0 20px var(--aw-accent-glow),
+    inset 0 0 18px var(--aw-accent-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.98),
+    0 2px 10px rgba(0, 0, 0, 0.95);
+}
+.aw-nw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.aw-nw-top .aw-nick { font-size: 19px; }
+.aw-nw-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(74px, 1fr));
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  text-align: center;
+}
+.aw-nw-cols .aw-stat-lbl { color: #E2E8F0; }
+.aw-nw-cols .aw-stat-val { font-size: 16px; }
+.aw-nw-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 10. HEXPOD (Ancient): Transparent-BG Honeycomb Hexagon Cluster */
+.aw-m-hexpod {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.85));
+}
+.aw-hex-outer {
+  padding: 1.5px;
+  background: linear-gradient(180deg, var(--aw-accent), rgba(255, 255, 255, 0.22));
+  clip-path: polygon(50% 0%, 100% 24%, 100% 76%, 50% 100%, 0% 76%, 0% 24%);
+  flex-shrink: 0;
+}
+.aw-hex-master {
+  width: 104px;
+  height: 114px;
+}
+.aw-hex-in {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 30%, #1F2430, #0C0E14 78%);
+  clip-path: polygon(50% 0%, 100% 24%, 100% 76%, 50% 100%, 0% 76%, 0% 24%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+.aw-hex-master .aw-crest { width: 30px; height: 30px; }
+.aw-hex-master .aw-elo-num { font-size: 19px; }
+.aw-hex-master small { font-size: 8px; font-weight: 800; letter-spacing: 0.15em; color: var(--aw-accent); }
+.aw-hex-right {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.aw-hex-cells {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.aw-hex-mini {
+  width: 66px;
+  height: 74px;
+  background: rgba(255, 255, 255, 0.24);
+}
+.aw-hex-mini .aw-stat-lbl { font-size: 8.5px; margin-bottom: 2px; color: #94A3B8; }
+.aw-hex-mini .aw-stat-val { font-size: 13.5px; }
+
+/* 11. MINIMALBAR (Inferno): Ultra-Slim 38px Transparent Top-Bezel Broadcast Tape */
+.aw-m-minimalbar {
+  width: max-content;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(10, 12, 17, 0.52) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.aw-mb-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.aw-mb-kv {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.aw-mb-kv span { font-size: 9.5px; font-weight: 800; color: #CBD5E1; letter-spacing: 0.06em; }
+.aw-mb-kv b { font-size: 13.5px; font-weight: 800; color: #FFFFFF; }
+
+/* 12. LBRACKET (Dust2): Transparent-BG Glowing Webcam Corner L-Frame */
+.aw-m-lbracket {
+  min-width: 360px;
+  width: max-content;
+  padding: 14px 16px 10px 16px;
+  border-top-left-radius: 16px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0) 76%) !important;
+  border: none !important;
+  border-top: 3px solid var(--aw-accent) !important;
+  border-left: 3px solid var(--aw-accent) !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.98), 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+.aw-lb-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.aw-lb-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.aw-lb-pill span { font-size: 9px; font-weight: 800; color: #CBD5E1; }
+.aw-lb-pill b { font-size: 13.5px; font-weight: 800; color: #FFF; }
+
+/* 13. VINYL (Anubis): Twin Side-by-Side Round Dashboard Dials on Transparent BG */
+.aw-m-vinyl {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: max-content;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
+}
+.aw-vn-dials {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.aw-vn-dial {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 32%, rgba(32, 36, 48, 0.92), rgba(10, 12, 17, 0.96));
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  position: relative;
+}
+.aw-vn-dial.aw-vn-left {
+  border-color: var(--aw-accent-border);
+  box-shadow: 0 0 24px var(--aw-accent-glow);
+  gap: 4px;
+}
+.aw-vn-left .aw-avatar { width: 34px; height: 34px; }
+.aw-vn-left .aw-nick { font-size: 13px; max-width: 112px; }
+.aw-vn-elo-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.aw-vn-elo-line .aw-crest { width: 22px; height: 22px; }
+.aw-vn-elo-line .aw-elo-num { font-size: 20px; }
+.aw-vn-quad {
+  width: 114px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 8px;
+}
+.aw-vn-quad div span { display: block; font-size: 8.5px; font-weight: 800; color: #94A3B8; }
+.aw-vn-quad div b { display: block; font-size: 13.5px; font-weight: 800; color: #FFF; }
+.aw-vn-bridge {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 14. PRISM (Train): Clear Iridescent Frosted Glass with Pop-Out Top Avatar */
+.aw-m-prism {
+  width: max-content;
+  min-width: 340px;
+  margin-top: 22px;
+  padding: 34px 18px 13px;
+  border-radius: 24px;
+  background:
+    radial-gradient(180px 100px at 15% 0%, rgba(24, 220, 255, 0.2), transparent 75%),
+    radial-gradient(180px 100px at 85% 0%, rgba(255, 85, 0, 0.22), transparent 75%),
+    rgba(255, 255, 255, 0.085) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 20px 46px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+.aw-pr-pop {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.aw-pr-pop .aw-avatar {
+  width: 54px;
+  height: 54px;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+.aw-pr-pop .aw-crest {
+  position: absolute;
+  right: -6px;
+  bottom: -3px;
+  width: 24px;
+  height: 24px;
+}
+.aw-pr-pebbles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+.aw-pr-peb {
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+.aw-pr-peb span { display: block; font-size: 8.5px; font-weight: 800; color: #E2E8F0; }
+.aw-pr-peb b { display: block; font-size: 14px; font-weight: 800; color: #FFF; }
+
+/* 15. SCOREBOARD (Nuke): Symmetric CS2 In-Game Top Match Scoreboard */
+.aw-m-scoreboard {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.82));
+}
+.aw-sb-wing {
+  height: 62px;
+  padding: 0 16px;
+  background: rgba(13, 15, 21, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.aw-sb-wing.left { border-radius: 14px 0 0 14px; border-right: none; }
+.aw-sb-wing.right { border-radius: 0 14px 14px 0; border-left: none; gap: 14px; }
+.aw-sb-core {
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1E222E, #0D0F15);
+  border: 1.5px solid var(--aw-accent-border);
+  box-shadow: 0 0 24px var(--aw-accent-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+.aw-sb-core-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.aw-sb-core-top .aw-elo-num { font-size: 24px; }
+
+/* 16. DOGTAG (Mirage): Brushed Titanium Asymmetric Dog-Tag with Keyring Hole */
+.aw-m-dogtag {
+  min-width: 392px;
+  width: max-content;
+  padding: 13px 22px 12px 38px;
+  border-radius: 18px 54px 54px 18px;
+  background:
+    linear-gradient(135deg, rgba(46, 51, 64, 0.94) 0%, rgba(17, 19, 25, 0.97) 55%, rgba(28, 32, 40, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    0 22px 46px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.aw-m-dogtag::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #08090C;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* 17. FLOATINGSTACK (Ancient): 5 Detached Floating Mini-Pills on Transparent BG */
+.aw-m-floatingstack {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: max-content;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.8));
+}
+.aw-fs-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.aw-fs-pill .aw-avatar { width: 26px; height: 26px; }
+.aw-fs-pill .aw-crest { width: 22px; height: 22px; }
+.aw-fs-pill .aw-nick { font-size: 14.5px; max-width: 130px; }
+.aw-fs-pill .aw-elo-num { font-size: 17px; color: var(--aw-accent); }
