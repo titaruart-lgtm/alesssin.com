@@ -19,14 +19,14 @@
     <style>
       :root {
         --bg: #141414;
-        --card: #1E1E1E;
+        --card: #1D1D1D;
         --card-2: #242424;
-        --border: #2B2B2B;
-        --border-hi: #3A3A3A;
+        --border: #2C2C2C;
+        --border-hi: #3E3E3E;
         --text: #FFFFFF;
         --sub: #9E9E9E;
         --orange: #FF6200;
-        --orange-hi: #FF751F;
+        --orange-hi: #FF7620;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,81 +43,61 @@
       a { color: inherit; text-decoration: none; }
       button { font-family: inherit; }
 
-      /* Narrow human-proportioned central column just like top esports sites */
       .col {
-        max-width: 900px;
+        max-width: 920px;
         margin: 0 auto;
         padding: 0 22px;
+      }
+
+      /* Top mask so scrolled content never peeks above floating navbar */
+      .top-veil {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 44px;
+        background: linear-gradient(180deg, #141414 35%, rgba(20, 20, 20, 0) 100%);
+        z-index: 85;
+        pointer-events: none;
       }
 
       /* ===== FLOATING TOP BAR ===== */
       .top-wrap {
         position: fixed;
-        top: 16px;
+        top: 14px;
         left: 0;
         right: 0;
         z-index: 90;
         padding: 0 22px;
       }
       .topbar {
-        max-width: 856px;
+        max-width: 876px;
         margin: 0 auto;
         height: 54px;
-        padding: 0 16px;
+        padding: 0 18px;
         border-radius: 12px;
-        background: rgba(24, 24, 24, 0.82);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        background: rgba(24, 24, 24, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
       }
-      .tb-left {
-        display: flex;
-        align-items: center;
-        gap: 26px;
-      }
-      .tb-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        cursor: pointer;
-      }
-      .tb-logo img {
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-      }
-      .tb-logo-txt {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.05;
-      }
-      .tb-logo-txt b {
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-      }
-      .tb-logo-txt span {
-        font-size: 8.5px;
-        font-weight: 700;
-        color: var(--sub);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
+      .tb-left { display: flex; align-items: center; gap: 28px; }
+      .tb-logo { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+      .tb-logo img { width: 28px; height: 28px; border-radius: 7px; }
+      .tb-logo-txt { display: flex; flex-direction: column; line-height: 1.05; }
+      .tb-logo-txt b { font-size: 13.5px; font-weight: 800; letter-spacing: 0.07em; }
+      .tb-logo-txt span { font-size: 8.5px; font-weight: 700; color: var(--orange); letter-spacing: 0.11em; text-transform: uppercase; }
 
-      .tb-nav {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
+      .tb-nav { display: flex; align-items: center; gap: 22px; }
       .tb-link {
         background: none;
         border: none;
-        color: #C8C8C8;
+        color: #CCCCCC;
         font-size: 10.5px;
         font-weight: 700;
         letter-spacing: 0.07em;
@@ -129,11 +109,7 @@
       .tb-link:hover, .tb-link.active { color: var(--orange); }
       @media (max-width: 720px) { .tb-nav { gap: 12px; } .tb-hide-sm { display: none; } }
 
-      .tb-right {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
+      .tb-right { display: flex; align-items: center; gap: 9px; }
       .tb-circle {
         width: 32px;
         height: 32px;
@@ -143,34 +119,36 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        color: #DCDCDC;
+        color: #E2E2E2;
+        cursor: pointer;
         transition: all 0.15s ease;
       }
       .tb-circle:hover { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
 
-      /* ===== VIEWS ===== */
       .page-view { display: none; }
       .page-view.active { display: block; }
 
-      /* ===== HERO SECTION ===== */
+      /* ===== CINEMATIC HERO ===== */
       .hero {
         position: relative;
-        padding: 138px 0 74px;
+        padding: 132px 0 78px;
         overflow: hidden;
         background:
-          radial-gradient(560px 380px at 8% 6%, rgba(255, 98, 0, 0.24), transparent 72%),
-          linear-gradient(180deg, rgba(20, 20, 20, 0.58) 0%, rgba(20, 20, 20, 0.86) 68%, #141414 100%),
+          radial-gradient(620px 420px at 8% 4%, rgba(255, 98, 0, 0.32), transparent 72%),
+          radial-gradient(500px 340px at 86% 24%, rgba(255, 98, 0, 0.12), transparent 70%),
+          linear-gradient(180deg, rgba(18, 18, 18, 0.42) 0%, rgba(20, 20, 20, 0.82) 72%, #141414 100%),
           url("assets/hero-bg.png") center top / cover no-repeat;
       }
-      /* Subtle vertical architectural grid lines fading at bottom */
       .hero::before {
         content: "";
         position: absolute;
         inset: 0;
-        background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        background-size: 96px 100%;
-        mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 88%);
-        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 88%);
+        background-image:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 92px 92px;
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 86%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 86%);
         pointer-events: none;
       }
 
@@ -178,39 +156,26 @@
         position: relative;
         z-index: 2;
         display: grid;
-        grid-template-columns: 1.38fr 0.78fr;
-        gap: 36px;
+        grid-template-columns: 1.35fr 0.82fr;
+        gap: 38px;
         align-items: center;
       }
       @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; } }
 
-      .hero-wordmark {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .hero-wordmark span {
-        font-size: 28px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        color: var(--orange);
-        text-transform: uppercase;
-      }
-      .hero-streak {
-        width: 44px;
-        height: 3px;
-        border-radius: 99px;
-        background: linear-gradient(90deg, var(--orange), transparent);
+      .hero-emblem {
+        display: block;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 0 22px rgba(255, 98, 0, 0.35));
       }
 
       .hero h1 {
-        font-size: clamp(32px, 4.3vw, 46px);
+        font-size: clamp(34px, 4.5vw, 48px);
         font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
         color: #FFFFFF;
         margin-bottom: 18px;
+        text-shadow: 0 6px 26px rgba(0, 0, 0, 0.55);
       }
 
       .hero-type {
@@ -223,12 +188,12 @@
       .hero-type b {
         display: block;
         color: var(--orange);
-        font-size: 17px;
+        font-size: 17.5px;
       }
       .cursor {
         display: inline-block;
-        width: 2px;
-        height: 15px;
+        width: 2.5px;
+        height: 16px;
         background: var(--orange);
         margin-left: 3px;
         vertical-align: -2px;
@@ -238,84 +203,87 @@
 
       .hero-copy {
         font-size: 12.5px;
-        color: var(--sub);
-        max-width: 460px;
+        color: #AEAEAE;
+        max-width: 470px;
         line-height: 1.65;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
       }
 
-      .hero-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-      }
+      .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
       .tag-pill {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.11);
-        color: #D6D6D6;
+        background: rgba(24, 24, 24, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #E2E2E2;
         font-size: 9.5px;
-        font-weight: 700;
+        font-weight: 800;
         letter-spacing: 0.07em;
         text-transform: uppercase;
-        padding: 5px 10px;
-        border-radius: 6px;
+        padding: 6px 12px;
+        border-radius: 7px;
         cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        transition: all 0.15s ease;
       }
-      .tag-pill:hover { border-color: var(--orange); color: #FFFFFF; }
+      .tag-pill:hover { border-color: var(--orange); background: rgba(255, 98, 0, 0.14); color: #FFFFFF; }
 
-      /* Right Hero Stacked Stat Cards with Clipped Corner SVG Watermark */
-      .stat-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
+      /* Stacked Matte Glass Stat Cards */
+      .stat-stack { display: flex; flex-direction: column; gap: 12px; }
       .stat-card {
         position: relative;
         overflow: hidden;
-        background: rgba(30, 30, 30, 0.72);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.07);
+        background: linear-gradient(135deg, rgba(36, 36, 36, 0.78) 0%, rgba(24, 24, 24, 0.86) 100%);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         border-radius: 14px;
-        padding: 18px 20px;
+        padding: 18px 22px;
+        transition: border-color 0.18s ease, transform 0.18s ease;
       }
+      .stat-card:hover { border-color: rgba(255, 98, 0, 0.45); transform: translateX(-3px); }
       .stat-card b {
         display: block;
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 800;
         color: var(--orange);
-        line-height: 1.1;
+        line-height: 1.08;
         letter-spacing: -0.02em;
       }
-      .stat-card span {
-        font-size: 11.5px;
-        font-weight: 600;
-        color: #D8D8D8;
-      }
+      .stat-card span { font-size: 11.5px; font-weight: 600; color: #E2E2E2; }
       .stat-wm {
         position: absolute;
-        right: -10px;
-        bottom: -14px;
-        width: 68px;
-        height: 68px;
-        color: rgba(255, 255, 255, 0.05);
+        right: -8px;
+        bottom: -12px;
+        width: 72px;
+        height: 72px;
+        color: rgba(255, 255, 255, 0.055);
         pointer-events: none;
       }
 
-      /* ===== SECTION HEADINGS ===== */
-      .sec { padding: 54px 0; }
+      /* ===== SECTION HEADINGS WITH AMBIENT ORANGE SPOTLIGHT ===== */
+      .sec { padding: 56px 0; position: relative; }
       .sec-hd {
+        position: relative;
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 34px;
+      }
+      .sec-hd::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -18px;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 36px;
+        background: radial-gradient(ellipse at center, rgba(255, 98, 0, 0.22), transparent 72%);
+        pointer-events: none;
       }
       .live-mini-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 3px 9px;
+        gap: 6px;
+        padding: 3px 10px;
         border-radius: 999px;
         background: rgba(255, 59, 48, 0.16);
-        border: 1px solid rgba(255, 59, 48, 0.35);
+        border: 1px solid rgba(255, 59, 48, 0.38);
         color: #FF5E57;
         font-size: 9.5px;
         font-weight: 800;
@@ -323,31 +291,18 @@
         text-transform: uppercase;
         margin-bottom: 10px;
       }
-      .live-mini-pill i {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: #FF453A;
-      }
-      .sec-hd h2 {
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        margin-bottom: 4px;
-      }
-      .sec-hd p {
-        font-size: 12.5px;
-        color: var(--sub);
-      }
+      .live-mini-pill i { width: 5px; height: 5px; border-radius: 50%; background: #FF453A; box-shadow: 0 0 6px #FF453A; }
+      .sec-hd h2 { font-size: 27px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 5px; }
+      .sec-hd p { font-size: 12.5px; color: var(--sub); }
       .sec-line {
-        width: 48px;
+        width: 56px;
         height: 2px;
         margin: 14px auto 0;
         border-radius: 99px;
         background: linear-gradient(90deg, transparent, var(--orange), transparent);
       }
 
-      /* ===== 4x2 SHOWCASE CARDS (WITH OVERLAPPING CIRCULAR AVATAR) ===== */
+      /* ===== 4x2 RICH STREAMER & WIDGET CARDS (COLORED AVATAR GLOW!) ===== */
       .cards-8 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -357,44 +312,55 @@
       @media (max-width: 480px) { .cards-8 { grid-template-columns: 1fr; } }
 
       .stream-card {
+        --card-aura: rgba(255, 98, 0, 0.22);
+        --ring-c1: #FF6200;
+        --ring-c2: #FFB347;
         background: var(--card);
         border: 1px solid var(--border);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         border-radius: 14px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         cursor: pointer;
-        transition: border-color 0.18s ease, transform 0.18s ease;
+        transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
       }
+      .stream-card[data-aura="red"]    { --card-aura: rgba(254, 31, 0, 0.24);   --ring-c1: #FE1F00; --ring-c2: #FF7B54; }
+      .stream-card[data-aura="gold"]   { --card-aura: rgba(245, 185, 66, 0.24); --ring-c1: #F5B942; --ring-c2: #FFE28A; }
+      .stream-card[data-aura="purple"] { --card-aura: rgba(168, 85, 247, 0.24); --ring-c1: #A855F7; --ring-c2: #EC4899; }
+      .stream-card[data-aura="cyan"]   { --card-aura: rgba(24, 220, 255, 0.22); --ring-c1: #18DCFF; --ring-c2: #3B82F6; }
+
       .stream-card:hover {
-        border-color: rgba(255, 98, 0, 0.55);
-        transform: translateY(-3px);
+        border-color: rgba(255, 98, 0, 0.65);
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
       }
+
       .sc-thumb {
         position: relative;
-        height: 118px;
+        height: 126px;
         background-size: cover;
         background-position: center;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 8px;
+        padding: 10px;
       }
       .sc-thumb::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(16,16,16,0.22) 0%, rgba(20,20,20,0.72) 100%);
+        background: linear-gradient(180deg, rgba(14,14,14,0.12) 0%, rgba(20,20,20,0.78) 100%);
       }
       .sc-live {
         position: absolute;
         top: 8px;
         left: 8px;
         z-index: 3;
-        background: rgba(18, 18, 18, 0.82);
-        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(18, 18, 18, 0.86);
+        border: 1px solid rgba(255,255,255,0.12);
         border-radius: 99px;
-        padding: 2px 7px;
+        padding: 2px 8px;
         font-size: 9px;
         font-weight: 800;
         color: #FF5E57;
@@ -403,47 +369,60 @@
         gap: 4px;
       }
       .sc-live i { width: 5px; height: 5px; border-radius: 50%; background: #FF453A; }
-      .sc-elo-chip {
+      .sc-rank-chip {
         position: absolute;
         top: 8px;
         right: 8px;
         z-index: 3;
-        background: rgba(18, 18, 18, 0.82);
-        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(18, 18, 18, 0.86);
+        border: 1px solid rgba(255,255,255,0.12);
         border-radius: 99px;
-        padding: 2px 7px;
+        padding: 2px 8px;
         font-size: 9px;
-        font-weight: 700;
-        color: #EAEAEA;
+        font-weight: 800;
+        color: #F2F2F2;
       }
-      .sc-mini-widget {
+
+      /* Crisp readable HUD badge inside card thumbnail (no blurry 0.34x scaling!) */
+      .sc-hud-preview {
         position: relative;
         z-index: 2;
-        transform: scale(0.41);
-        transform-origin: center;
-        pointer-events: none;
+        background: rgba(18, 18, 18, 0.88);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 3px solid var(--ring-c1);
+        border-radius: 9px;
+        padding: 7px 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       }
+      .sc-hud-preview img { width: 26px; height: 26px; }
+      .sc-hud-preview b { font-size: 14px; font-weight: 800; display: block; line-height: 1.05; }
+      .sc-hud-preview span { font-size: 9px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 0.05em; }
 
       .sc-body {
         position: relative;
-        padding: 26px 12px 14px;
+        padding: 28px 12px 15px;
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 6px;
+        background: radial-gradient(120px 85px at 50% 0%, var(--card-aura), transparent 85%), var(--card);
       }
       .sc-avatar-wrap {
         position: absolute;
-        top: -20px;
+        top: -22px;
         left: 50%;
         transform: translateX(-50%);
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        padding: 2px;
-        background: linear-gradient(135deg, var(--orange), #FFB347);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        padding: 2.5px;
+        background: linear-gradient(135deg, var(--ring-c1), var(--ring-c2));
+        box-shadow: 0 4px 16px rgba(0,0,0,0.65), 0 0 14px var(--card-aura);
       }
       .sc-avatar-wrap img {
         width: 100%;
@@ -452,19 +431,15 @@
         object-fit: cover;
         background: #141414;
       }
-      .sc-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: #FFFFFF;
-      }
+      .sc-title { font-size: 13px; font-weight: 800; color: #FFFFFF; }
       .sc-pill {
         display: inline-block;
-        background: #151515;
-        border: 1px solid #2A2A2A;
+        background: rgba(16, 16, 16, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.09);
         border-radius: 6px;
-        padding: 3px 9px;
+        padding: 3px 10px;
         font-size: 10px;
-        color: #A0A0A0;
+        color: #A8A8A8;
         font-weight: 600;
       }
       .sc-pill b { color: var(--orange); font-weight: 700; }
@@ -484,19 +459,20 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        background: var(--orange);
+        background: linear-gradient(180deg, #FF6D14 0%, #F25700 100%);
         color: #FFFFFF;
         border: none;
+        box-shadow: 0 6px 18px rgba(255, 98, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         border-radius: 999px;
-        padding: 9px 20px;
+        padding: 9px 22px;
         font-size: 10.5px;
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         cursor: pointer;
-        transition: background 0.15s ease, transform 0.1s ease;
+        transition: filter 0.15s ease, transform 0.1s ease;
       }
-      .pill-orange:hover { background: var(--orange-hi); }
+      .pill-orange:hover { filter: brightness(1.08); }
       .pill-orange:active { transform: translateY(1px); }
 
       .pill-dark {
@@ -505,10 +481,10 @@
         justify-content: center;
         gap: 6px;
         background: #1D1D1D;
-        color: #CCCCCC;
+        color: #D4D4D4;
         border: 1px solid var(--border);
         border-radius: 999px;
-        padding: 8px 16px;
+        padding: 8px 18px;
         font-size: 10.5px;
         font-weight: 700;
         letter-spacing: 0.06em;
@@ -518,206 +494,24 @@
       }
       .pill-dark:hover { border-color: var(--border-hi); color: #FFFFFF; }
 
-      /* ===== FACEIT TOOLS HORIZONTAL ROWS ===== */
-      .tools-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .tool-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 20px 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        transition: border-color 0.16s ease;
-      }
-      .tool-card:hover { border-color: #3D3D3D; }
-      @media (max-width: 640px) {
-        .tool-card { flex-direction: column; align-items: flex-start; }
-      }
-      .tool-card-l {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-      }
-      .tool-sq {
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        background: rgba(255, 98, 0, 0.1);
-        border: 1px solid rgba(255, 98, 0, 0.22);
-        color: var(--orange);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-      .tool-card h3 {
-        font-size: 15.5px;
-        font-weight: 800;
-        margin-bottom: 3px;
-      }
-      .tool-card p {
-        font-size: 12.5px;
-        color: var(--sub);
-        max-width: 540px;
-        line-height: 1.5;
-      }
-
-      /* ===== ABOUT CARD ===== */
-      .about-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 28px 32px;
-        font-size: 13px;
-        color: #A8A8A8;
-        line-height: 1.72;
-      }
-      .about-card p:first-child { color: #E4E4E4; font-weight: 500; }
-      .about-card p + p { margin-top: 14px; }
-
-      /* ===== NEWS TWO-COLUMN ===== */
-      .news-wrap {
-        display: grid;
-        grid-template-columns: 270px 1fr;
-        gap: 18px;
-        align-items: start;
-      }
-      @media (max-width: 760px) { .news-wrap { grid-template-columns: 1fr; } }
-
-      .news-left {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-      .news-item {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 9px 11px;
-        color: #CCCCCC;
-        text-align: left;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        transition: all 0.15s ease;
-      }
-      .news-item:hover { border-color: var(--border-hi); color: #FFFFFF; }
-      .news-item.active {
-        border-color: rgba(255, 98, 0, 0.55);
-        background: #24201D;
-        color: #FFFFFF;
-      }
-      .news-badge-ico {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        background: var(--orange);
-        color: #FFFFFF;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-      .news-item span {
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.25;
-      }
-
-      .news-right {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 26px 28px;
-      }
-      .nr-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 12px;
-      }
-      .nr-top h3 { font-size: 18px; font-weight: 800; }
-      .nr-tag {
-        background: rgba(255, 98, 0, 0.15);
-        border: 1px solid rgba(255, 98, 0, 0.35);
-        color: var(--orange);
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 99px;
-      }
-      .news-right p {
-        font-size: 12.5px;
-        color: #B2B2B2;
-        line-height: 1.68;
-        margin-bottom: 12px;
-      }
-      .nr-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 18px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
-        font-size: 11px;
-        color: #7D7D7D;
-      }
-
-      /* ===== ECOSYSTEM / COMPATIBILITY STRIP ===== */
-      .compat-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-      @media (max-width: 720px) { .compat-grid { grid-template-columns: repeat(2, 1fr); } }
-      .compat-box {
-        height: 68px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        font-size: 13px;
-        font-weight: 800;
-        color: #CFCFCF;
-        letter-spacing: 0.03em;
-      }
-      .compat-box i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--orange);
-      }
-
-      /* ===== DEDICATED SUB-PAGES (WIDGETS STUDIO / EXTENSION / SCOUT) ===== */
-      .subpage-pad { padding: 104px 0 64px; }
-
+      /* ===== INTERACTIVE STUDIO (EMBEDDED RIGHT ON HOME!) ===== */
       .studio-card {
         background: var(--card);
         border: 1px solid var(--border);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         border-radius: 16px;
         padding: 24px;
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 18px;
       }
       .st-row-top {
         display: grid;
-        grid-template-columns: 1.1fr 1.2fr;
+        grid-template-columns: 1fr 1.25fr;
         gap: 16px;
         align-items: end;
       }
-      @media (max-width: 760px) { .st-row-top { grid-template-columns: 1fr; } }
+      @media (max-width: 780px) { .st-row-top { grid-template-columns: 1fr; } }
 
       .lbl {
         display: block;
@@ -731,7 +525,7 @@
       .inp-group { display: flex; gap: 8px; }
       .inp-group input {
         flex: 1;
-        background: #141414;
+        background: #131313;
         border: 1px solid var(--border);
         border-radius: 9px;
         padding: 10px 13px;
@@ -750,10 +544,10 @@
       }
       @media (max-width: 760px) { .models-8-grid { grid-template-columns: repeat(2, 1fr); } }
       .m-pick {
-        background: #161616;
+        background: #151515;
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 10px 11px;
+        padding: 10px 12px;
         text-align: left;
         color: #D8D8D8;
         cursor: pointer;
@@ -762,28 +556,28 @@
       .m-pick:hover { border-color: var(--border-hi); color: #FFFFFF; }
       .m-pick.active {
         border-color: var(--orange);
-        background: rgba(255, 98, 0, 0.1);
+        background: radial-gradient(120px 60px at 0% 50%, rgba(255, 98, 0, 0.18), transparent 85%), #1D1815;
         color: #FFFFFF;
       }
       .m-pick b { display: block; font-size: 12.5px; }
       .m-pick span { font-size: 10px; color: var(--sub); }
 
-      .chips-row { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
       .chip-opt {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #161616;
+        background: #151515;
         border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 7px 11px;
-        font-size: 11.5px;
-        font-weight: 600;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 700;
         color: #D4D4D4;
         cursor: pointer;
       }
       .chip-opt input { accent-color: var(--orange); }
-      .chip-opt.active { border-color: var(--orange); color: #FFFFFF; }
+      .chip-opt.active { border-color: var(--orange); background: rgba(255, 98, 0, 0.14); color: #FFFFFF; }
 
       .preview-box {
         border-radius: 12px;
@@ -804,7 +598,7 @@
         color: var(--sub);
       }
       .preview-canvas {
-        min-height: 250px;
+        min-height: 255px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -815,10 +609,10 @@
       }
       .preview-canvas.checker {
         background-image:
-          linear-gradient(45deg, #1A1A1A 25%, transparent 25%),
-          linear-gradient(-45deg, #1A1A1A 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #1A1A1A 75%),
-          linear-gradient(-45deg, transparent 75%, #1A1A1A 75%);
+          linear-gradient(45deg, #1B1B1B 25%, transparent 25%),
+          linear-gradient(-45deg, #1B1B1B 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #1B1B1B 75%),
+          linear-gradient(-45deg, transparent 75%, #1B1B1B 75%);
         background-size: 20px 20px;
         background-position: 0 0, 0 10px, 10px -10px, -10px 0;
         background-color: #121212;
@@ -834,7 +628,149 @@
         gap: 8px;
       }
 
-      /* FOOTER */
+      /* ===== FACEIT TOOLS ROWS ===== */
+      .tools-list { display: flex; flex-direction: column; gap: 12px; }
+      .tool-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        transition: border-color 0.16s ease, background 0.16s ease;
+      }
+      .tool-card:hover { border-color: rgba(255, 98, 0, 0.45); background: #21201F; }
+      @media (max-width: 640px) { .tool-card { flex-direction: column; align-items: flex-start; } }
+      .tool-card-l { display: flex; align-items: center; gap: 18px; }
+      .tool-sq {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+        background: rgba(255, 98, 0, 0.11);
+        border: 1px solid rgba(255, 98, 0, 0.25);
+        color: var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .tool-card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+      .tool-card p { font-size: 12.5px; color: var(--sub); max-width: 550px; line-height: 1.5; }
+
+      /* ===== ABOUT CARD ===== */
+      .about-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        border-radius: 16px;
+        padding: 28px 32px;
+        font-size: 13px;
+        color: #A8A8A8;
+        line-height: 1.72;
+      }
+      .about-card p:first-child { color: #EAEAEA; font-weight: 500; }
+      .about-card p + p { margin-top: 14px; }
+
+      /* ===== NEWS TWO-COLUMN ===== */
+      .news-wrap {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 760px) { .news-wrap { grid-template-columns: 1fr; } }
+      .news-left { display: flex; flex-direction: column; gap: 9px; }
+      .news-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 11px;
+        color: #CCCCCC;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        transition: all 0.15s ease;
+      }
+      .news-item:hover { border-color: var(--border-hi); color: #FFFFFF; }
+      .news-item.active {
+        border-color: rgba(255, 98, 0, 0.6);
+        background: radial-gradient(120px 60px at 0% 50%, rgba(255, 98, 0, 0.18), transparent 85%), #231E1B;
+        color: #FFFFFF;
+      }
+      .news-badge-ico {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--orange);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .news-item span { font-size: 12px; font-weight: 700; line-height: 1.25; }
+
+      .news-right {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px 28px;
+      }
+      .nr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .nr-top h3 { font-size: 18px; font-weight: 800; }
+      .nr-tag {
+        background: rgba(255, 98, 0, 0.15);
+        border: 1px solid rgba(255, 98, 0, 0.35);
+        color: var(--orange);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 99px;
+      }
+      .news-right p { font-size: 12.5px; color: #B2B2B2; line-height: 1.68; margin-bottom: 12px; }
+      .nr-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: #7D7D7D;
+      }
+
+      /* ===== PLATFORMS ROW WITH REAL VECTOR LOGOS ===== */
+      .compat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 720px) { .compat-grid { grid-template-columns: repeat(2, 1fr); } }
+      .compat-box {
+        height: 74px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #D8D8D8;
+        letter-spacing: 0.04em;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .compat-box:hover { border-color: var(--border-hi); color: #FFFFFF; }
+
+      .subpage-pad { padding: 104px 0 64px; }
+
       footer {
         border-top: 1px solid #222222;
         padding: 28px 0;
@@ -842,36 +778,21 @@
         font-size: 11px;
         color: #7E7E7E;
       }
-      .ft-in {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-      }
-      .ft-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
+      .ft-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+      .ft-brand { display: flex; align-items: center; gap: 10px; }
       .ft-brand img { width: 22px; height: 22px; border-radius: 5px; }
-      .ft-links {
-        display: flex;
-        gap: 18px;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
+      .ft-links { display: flex; gap: 18px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
       .ft-links a:hover, .ft-links button:hover { color: #FFFFFF; }
     </style>
   </head>
   <body>
+    <div class="top-veil"></div>
+
     <!-- FLOATING TOP NAVBAR -->
     <div class="top-wrap">
       <header class="topbar">
         <div class="tb-left">
-          <div class="tb-logo" data-page="home">
+          <div class="tb-logo" data-nav="home">
             <img src="assets/icon128.png" alt="ALESSSIN" />
             <div class="tb-logo-txt">
               <b>ALESSSIN</b>
@@ -879,10 +800,10 @@
             </div>
           </div>
           <nav class="tb-nav">
-            <button type="button" class="tb-link active" data-page="home">Home</button>
-            <button type="button" class="tb-link" data-page="extension">Browser Extension</button>
-            <button type="button" class="tb-link" data-page="widgets">Widgets</button>
-            <button type="button" class="tb-link tb-hide-sm" data-page="scout">Player Scout</button>
+            <button type="button" class="tb-link active" data-nav="home">Home</button>
+            <button type="button" class="tb-link" data-nav="extension">Browser Extension</button>
+            <button type="button" class="tb-link" data-scroll="studio-sec">Widgets</button>
+            <button type="button" class="tb-link tb-hide-sm" data-nav="scout">Player Scout</button>
           </nav>
         </div>
 
@@ -896,7 +817,7 @@
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
           </a>
-          <button type="button" class="tb-circle" data-page="scout" title="FACEIT Player Lookup">
+          <button type="button" class="tb-circle" data-nav="scout" title="FACEIT Player Lookup">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </button>
         </div>
@@ -904,45 +825,60 @@
     </div>
 
     <!-- =====================================================================
-         PAGE 1: HOME (MAIN HUB)
+         MAIN HOME HUB
          ===================================================================== -->
     <main class="page-view active" id="page-home">
       <!-- HERO -->
       <section class="hero">
         <div class="col hero-inner">
           <div>
-            <div class="hero-wordmark">
-              <span>ALESSSIN</span>
-              <div class="hero-streak"></div>
-            </div>
+            <!-- Custom Illustrated Esports Vector Emblem with Glowing Tracer Streak -->
+            <svg class="hero-emblem" width="218" height="40" viewBox="0 0 218 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="alGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FF8533" />
+                  <stop offset="100%" stop-color="#FF5500" />
+                </linearGradient>
+                <linearGradient id="trGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FF6200" stop-opacity="0" />
+                  <stop offset="65%" stop-color="#FF7B29" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#FFD099" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+              <text x="2" y="30" fill="url(#alGrad)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="29" letter-spacing="3.5">ALESSSIN</text>
+              <rect x="0" y="18" width="186" height="2.4" rx="1.2" fill="url(#trGrad)" />
+              <polygon points="186,15.5 202,19.2 186,22.9" fill="#FF8C42" />
+              <circle cx="209" cy="19.2" r="3" fill="#FF6200" />
+            </svg>
+
             <h1>Faceit Widgets &amp;<br />Browser Extension</h1>
 
             <div class="hero-type">
-              Enhance your Faceit game &amp; stream with
-              <b><span id="typed-word">Live ELO &amp; party tracking</span><i class="cursor"></i></b>
+              Enhance your Faceit stream with
+              <b><span id="typed-word">Live ELO &amp; rank tracking</span><i class="cursor"></i></b>
             </div>
 
             <p class="hero-copy">
-              Faceit widgets for OBS, Kick and Twitch streams, plus our Chrome browser extension with real Last-30 CS2 stats, premade stack detection, and map veto win rates. Level up your Faceit stream, dominate the Match Room.
+              Faceit widgets for OBS, Kick and Twitch streams with live EU &amp; Country leaderboards, plus our Chrome browser extension with real Last-30 CS2 stats, premade stack detection, and map veto win rates.
             </p>
 
             <div class="hero-tags">
-              <button type="button" class="tag-pill" data-page="extension">Browser Extension</button>
-              <button type="button" class="tag-pill" data-page="widgets">8 ELO Widgets</button>
-              <button type="button" class="tag-pill" data-page="scout">Player Scout</button>
+              <button type="button" class="tag-pill" data-nav="extension">Browser Extension</button>
+              <button type="button" class="tag-pill" data-scroll="studio-sec">8 ELO Widgets</button>
+              <button type="button" class="tag-pill" data-nav="scout">Player Scout</button>
             </div>
           </div>
 
-          <!-- Right Stacked Matte Stat Cards with Subtle Corner Watermarks -->
+          <!-- Right Stacked Matte Stat Cards with Clipped Watermarks -->
           <div class="stat-stack">
             <div class="stat-card">
-              <b>8 Styles</b>
-              <span>Animated OBS ELO Widgets</span>
+              <b>8 Models</b>
+              <span>Animated OBS Stream Widgets</span>
               <svg class="stat-wm" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
             </div>
             <div class="stat-card">
-              <b>100% Real</b>
-              <span>Official FACEIT CS2 Data</span>
+              <b>Live Ranks</b>
+              <span>Official EU &amp; Country Telemetry</span>
               <svg class="stat-wm" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
             </div>
             <div class="stat-card">
@@ -954,21 +890,93 @@
         </div>
       </section>
 
-      <!-- LIVE WIDGETS & PLAYERS 4x2 GRID -->
+      <!-- 4x2 LIVE SHOWCASE CARDS -->
       <section class="sec">
         <div class="col">
           <div class="sec-hd">
             <div class="live-mini-pill"><i></i> 8 LIVE STYLES</div>
-            <h2>Live Stream Widgets</h2>
-            <p>Preview all 8 real-time ELO overlays with automatic FACEIT Level-Color Glow</p>
+            <h2>Live Stream Overlays</h2>
+            <p>Top FACEIT players &amp; all 8 real-time OBS widget architectures — click any card to customize</p>
             <div class="sec-line"></div>
           </div>
 
           <div class="cards-8" id="home-cards-8"></div>
 
           <div class="cards-8-foot">
-            <button type="button" class="pill-dark" data-page="scout">Search Any Player</button>
-            <button type="button" class="pill-orange" data-page="widgets">Open Widget Studio</button>
+            <button type="button" class="pill-dark" data-nav="scout">Scout Any Player</button>
+            <button type="button" class="pill-orange" data-scroll="studio-sec">Customize Your Widget</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED INTERACTIVE OBS WIDGET STUDIO RIGHT ON HOME -->
+      <section class="sec" id="studio-sec">
+        <div class="col">
+          <div class="sec-hd">
+            <div class="live-mini-pill"><i></i> OBS · KICK · TWITCH</div>
+            <h2>ELO Widget Studio</h2>
+            <p>Customize all 8 architectures with live EU &amp; Country Ranks, Auto Level-Glow, and ELO animations</p>
+            <div class="sec-line"></div>
+          </div>
+
+          <div class="studio-card">
+            <div class="st-row-top">
+              <div>
+                <label class="lbl" for="st-nick">Faceit Nickname</label>
+                <div class="inp-group">
+                  <input id="st-nick" value="alesssin" placeholder="e.g. alesssin, donk666, m0NESY" />
+                  <button type="button" class="pill-orange" id="st-load">Load</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="lbl">Glow Color Mode</span>
+                <div class="chips-row" id="st-glows"></div>
+              </div>
+            </div>
+
+            <div>
+              <span class="lbl">Select Widget Architecture (8 Distinct Models)</span>
+              <div class="models-8-grid" id="st-models"></div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+              <div>
+                <span class="lbl">Visible Telemetry</span>
+                <div class="chips-row">
+                  <label class="chip-opt"><input type="checkbox" id="opt-avatar" checked /> Avatar</label>
+                  <label class="chip-opt"><input type="checkbox" id="opt-nick" checked /> Nickname</label>
+                  <label class="chip-opt"><input type="checkbox" id="opt-stats" checked /> Ranks / Stats</label>
+                  <label class="chip-opt"><input type="checkbox" id="opt-form" checked /> Recent W/L</label>
+                  <label class="chip-opt"><input type="checkbox" id="opt-prog" checked /> Progress</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-box">
+              <div class="preview-head">
+                <span>Live OBS Preview (Transparent in OBS Studio)</span>
+                <div class="chips-row" id="st-bgs"></div>
+              </div>
+
+              <div class="preview-canvas" id="st-canvas">Loading live FACEIT ELO...</div>
+
+              <div class="preview-foot">
+                <span style="font-size:11px;color:var(--sub);margin-right:4px">Test Live ELO Flash:</span>
+                <button type="button" class="pill-dark" id="sim-win" style="color:#39F084;border-color:rgba(46,213,115,0.35)">+25 ELO Win</button>
+                <button type="button" class="pill-dark" id="sim-loss" style="color:#FF6B79;border-color:rgba(255,94,108,0.35)">-25 ELO Loss</button>
+                <button type="button" class="pill-dark" id="sim-reset">Reset</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="lbl" id="st-dim-lbl">OBS Browser Source URL — Recommended Size: 464 × 140</span>
+              <div class="inp-group" style="flex-wrap:wrap">
+                <input id="st-url" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12px" />
+                <button type="button" class="pill-orange" id="st-copy">Copy OBS URL</button>
+                <a class="pill-dark" id="st-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -978,7 +986,7 @@
         <div class="col">
           <div class="sec-hd">
             <h2>Faceit Tools</h2>
-            <p>Widgets, extensions &amp; live telemetry crafted for CS2 players</p>
+            <p>Widgets, extensions &amp; more for Faceit CS2 players</p>
             <div class="sec-line"></div>
           </div>
 
@@ -993,7 +1001,7 @@
                   <p>Level up your Faceit Match Room — Premade 2/3/4/5-Stack Detector, real Last-30 CS2 stats, Smart 7-Map Veto, Private Player Notes, and Auto-Accept.</p>
                 </div>
               </div>
-              <button type="button" class="pill-orange" data-page="extension">Access</button>
+              <button type="button" class="pill-orange" data-nav="extension">Access</button>
             </div>
 
             <div class="tool-card">
@@ -1002,11 +1010,11 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                 </div>
                 <div>
-                  <h3>Faceit Stream Widgets</h3>
-                  <p>Customizable Faceit ELO widgets for OBS, Streamlabs, Kick and Twitch. Automatic Level-Color Glow, live session delta, and instant Browser Source URL.</p>
+                  <h3>Faceit Stream Widgets (8 Architectures)</h3>
+                  <p>Radial SVG gauges, Cyber Sparkline HUDs, ESL/BLAST lower-thirds &amp; Webcam Towers with live EU/Country ranks and Auto Level-Color Glow.</p>
                 </div>
               </div>
-              <button type="button" class="pill-orange" data-page="widgets">Access</button>
+              <button type="button" class="pill-orange" data-scroll="studio-sec">Access</button>
             </div>
 
             <div class="tool-card">
@@ -1016,10 +1024,10 @@
                 </div>
                 <div>
                   <h3>Faceit Live Player Scout</h3>
-                  <p>Look up any CS2 player on Faceit instantly — inspect live ELO, official skill level crest, level progression, and generate an OBS overlay in one click.</p>
+                  <p>Inspect any CS2 player's live FACEIT ELO, Regional EU Rank, Country Rank, and skill progression — then generate their OBS widget in one click.</p>
                 </div>
               </div>
-              <button type="button" class="pill-orange" data-page="scout">Access</button>
+              <button type="button" class="pill-orange" data-nav="scout">Access</button>
             </div>
           </div>
         </div>
@@ -1036,19 +1044,19 @@
 
           <div class="about-card">
             <p>
-              ALESSSIN started as a passion project built for competitive CS2 players and streamers who wanted clean, reliable Match Room stats and stream overlays without bloat, paywalls, or intrusive ads.
+              ALESSSIN began as a passion project built for competitive FACEIT players and CS2 streamers frustrated by bloated tools that hid core statistics behind monthly paywalls or cluttered Match Rooms with ads.
             </p>
             <p>
-              What began as a focused Match Room enhancer quickly grew into a complete ecosystem on alesssin.com. Our Chrome Extension brings real Last-30 player statistics, Premade Party Stack detection, Smart 7-Map Veto win rates, 1-Click CS2 server connect, and local player notes directly inside FACEIT.
+              What started as a clean Match Room analyzer quickly evolved into a complete competitive hub on alesssin.com — uniting Premade Party Stack detection, real Last-30 player stats, Smart 7-Map Veto probabilities, 1-Click CS2 connect, and local player notes.
             </p>
             <p>
-              Alongside the extension, our Stream Widget Studio offers 8 customizable transparent overlays for OBS Studio, Streamlabs, Kick, and Twitch — complete with automatic FACEIT Level-Color Glow and live session ELO tracking, 100% free for the community.
+              For content creators on Twitch, Kick, and YouTube, our ELO Widget Studio delivers 8 distinct broadcast overlays complete with live Regional &amp; Country leaderboard ranks and automatic FACEIT Level-Color Glow — 100% free forever.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- NEWS & RELEASES -->
+      <!-- NEWS -->
       <section class="sec">
         <div class="col">
           <div class="sec-hd">
@@ -1064,99 +1072,39 @@
         </div>
       </section>
 
-      <!-- SUPPORTED PLATFORMS -->
-      <section class="sec" style="padding-bottom:34px">
+      <!-- PLATFORMS WITH REAL VECTOR BRAND LOGOS -->
+      <section class="sec" style="padding-bottom:36px">
         <div class="col">
           <div class="sec-hd">
-            <h2>Compatible Platforms</h2>
-            <p>Works seamlessly across your favorite browser &amp; streaming software</p>
+            <h2>Platforms</h2>
+            <p>Built for your browser and streaming workflow</p>
             <div class="sec-line"></div>
           </div>
 
           <div class="compat-grid">
-            <div class="compat-box"><i></i> GOOGLE CHROME</div>
-            <div class="compat-box"><i></i> OBS STUDIO</div>
-            <div class="compat-box"><i></i> TWITCH &amp; KICK</div>
-            <div class="compat-box"><i></i> STREAMLABS</div>
+            <div class="compat-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6200" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+              CHROME
+            </div>
+            <div class="compat-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a6 6 0 0 0 6 9 6 6 0 0 1-6 9 6 6 0 0 1-6-9 6 6 0 0 0 6-9z"/></svg>
+              OBS STUDIO
+            </div>
+            <div class="compat-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></svg>
+              TWITCH
+            </div>
+            <div class="compat-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2ED573" stroke-width="2.4"><path d="M6 4v16M18 4l-8 8 8 8"/></svg>
+              KICK
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <!-- =====================================================================
-         PAGE 2: WIDGETS STUDIO (8 ANIMATED MODELS)
-         ===================================================================== -->
-    <main class="page-view subpage-pad" id="page-widgets">
-      <div class="col">
-        <div class="sec-hd" style="margin-bottom:24px">
-          <div class="live-mini-pill"><i></i> OBS · KICK · TWITCH</div>
-          <h2>Faceit ELO Widget Studio</h2>
-          <p>Choose from 8 models with automatic Level-Color Glow &amp; live ELO change animations</p>
-          <div class="sec-line"></div>
-        </div>
-
-        <div class="studio-card">
-          <div class="st-row-top">
-            <div>
-              <label class="lbl" for="st-nick">Faceit Nickname</label>
-              <div class="inp-group">
-                <input id="st-nick" value="alesssin" placeholder="e.g. alesssin, donk666, m0NESY" />
-                <button type="button" class="pill-orange" id="st-load">Load</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="lbl">Glow Color Mode</span>
-              <div class="chips-row" id="st-glows"></div>
-            </div>
-          </div>
-
-          <div>
-            <span class="lbl">Select Widget Model (8 Styles)</span>
-            <div class="models-8-grid" id="st-models"></div>
-          </div>
-
-          <div>
-            <span class="lbl">Visible Elements</span>
-            <div class="chips-row">
-              <label class="chip-opt"><input type="checkbox" id="opt-avatar" checked /> Avatar</label>
-              <label class="chip-opt"><input type="checkbox" id="opt-nick" checked /> Nickname</label>
-              <label class="chip-opt"><input type="checkbox" id="opt-form" checked /> Recent W/L</label>
-              <label class="chip-opt"><input type="checkbox" id="opt-stats" checked /> K/D · HS% · WR%</label>
-              <label class="chip-opt"><input type="checkbox" id="opt-prog" checked /> Level Progress</label>
-            </div>
-          </div>
-
-          <div class="preview-box">
-            <div class="preview-head">
-              <span>Live Preview (OBS background is 100% transparent)</span>
-              <div class="chips-row" id="st-bgs"></div>
-            </div>
-
-            <div class="preview-canvas" id="st-canvas">Loading live FACEIT ELO...</div>
-
-            <div class="preview-foot">
-              <span style="font-size:11px;color:var(--sub);margin-right:4px">Test ELO Animation:</span>
-              <button type="button" class="pill-dark" id="sim-win" style="color:#2ED573;border-color:rgba(46,213,115,0.35)">+25 ELO Win</button>
-              <button type="button" class="pill-dark" id="sim-loss" style="color:#FF5E6C;border-color:rgba(255,94,108,0.35)">-25 ELO Loss</button>
-              <button type="button" class="pill-dark" id="sim-reset">Reset</button>
-            </div>
-          </div>
-
-          <div>
-            <span class="lbl" id="st-dim-lbl">OBS Browser Source URL — Recommended Size: 440 × 125</span>
-            <div class="inp-group" style="flex-wrap:wrap">
-              <input id="st-url" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12px" />
-              <button type="button" class="pill-orange" id="st-copy">Copy OBS URL</button>
-              <a class="pill-dark" id="st-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- =====================================================================
-         PAGE 3: BROWSER EXTENSION
+         SUBPAGE: BROWSER EXTENSION
          ===================================================================== -->
     <main class="page-view subpage-pad" id="page-extension">
       <div class="col">
@@ -1208,13 +1156,13 @@
     </main>
 
     <!-- =====================================================================
-         PAGE 4: PLAYER SCOUT
+         SUBPAGE: PLAYER SCOUT
          ===================================================================== -->
     <main class="page-view subpage-pad" id="page-scout">
       <div class="col">
         <div class="sec-hd">
           <h2>Faceit Player Scout</h2>
-          <p>Search any CS2 player on Faceit (case-insensitive) and generate their OBS widget</p>
+          <p>Inspect live ELO, Regional EU Rank &amp; Country Rank for any CS2 player</p>
           <div class="sec-line"></div>
         </div>
 
@@ -1239,8 +1187,8 @@
           </div>
         </div>
         <div class="ft-links">
-          <button type="button" class="tb-link" data-page="widgets">Widgets</button>
-          <button type="button" class="tb-link" data-page="extension">Extension</button>
+          <button type="button" class="tb-link" data-scroll="studio-sec">Widgets</button>
+          <button type="button" class="tb-link" data-nav="extension">Extension</button>
           <a href="/privacy">Privacy Policy</a>
         </div>
         <span>© 2027 ALESSSIN</span>
@@ -1249,34 +1197,37 @@
 
     <script src="assets/widgets.js"></script>
     <script>
-      const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, getLevelProgressPct } = window.ALESSSIN_WIDGETS;
+      const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, getLevelProgressPct, fmtRank } = window.ALESSSIN_WIDGETS;
 
-      // ===== PAGE NAVIGATION =====
-      const PAGES = ["home", "widgets", "extension", "scout"];
+      // ===== NAVIGATION =====
+      const PAGES = ["home", "extension", "scout"];
       function goPage(id) {
         const p = PAGES.includes(id) ? id : "home";
         document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
         document.getElementById(`page-${p}`).classList.add("active");
         document.querySelectorAll(".tb-nav .tb-link").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-page") === p);
+          b.classList.toggle("active", b.getAttribute("data-nav") === p);
         });
-        history.replaceState(null, "", p === "home" ? "#" : `#${p}`);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
-      document.querySelectorAll("[data-page]").forEach((el) => {
-        el.addEventListener("click", () => goPage(el.getAttribute("data-page")));
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.addEventListener("click", () => goPage(el.getAttribute("data-nav")));
       });
-      if (window.location.hash) {
-        const h = window.location.hash.replace("#", "");
-        if (PAGES.includes(h)) goPage(h);
-      }
+      document.querySelectorAll("[data-scroll]").forEach((el) => {
+        el.addEventListener("click", () => {
+          goPage("home");
+          setTimeout(() => {
+            document.getElementById(el.getAttribute("data-scroll"))?.scrollIntoView({ behavior: "smooth" });
+          }, 60);
+        });
+      });
 
       // ===== HERO TYPED EFFECT =====
       const TYPED = [
-        "Live ELO & party tracking",
+        "Live ELO & rank tracking",
         "8 Level-Glow OBS overlays",
+        "Premade party stack alerts",
         "Smart 7-map veto win rates",
-        "Real Last-30 Match Room stats",
       ];
       let tIdx = 0;
       setInterval(() => {
@@ -1284,39 +1235,42 @@
         document.getElementById("typed-word").textContent = TYPED[tIdx];
       }, 2900);
 
-      // ===== HOME 4x2 LIVE SHOWCASE GRID =====
+      // ===== 4x2 RICH CARDS WITH INSTANT RENDER + COLORED AVATAR AURAS =====
       const SHOWCASE_8 = [
-        { model: "classic", map: "maps/de_mirage.png", nick: "alesssin" },
-        { model: "pill", map: "maps/de_inferno.png", nick: "donk666" },
-        { model: "esports", map: "maps/de_dust2.png", nick: "m0NESY" },
-        { model: "hud", map: "maps/de_nuke.png", nick: "ZywOo" },
-        { model: "split", map: "maps/de_ancient.png", nick: "alesssin" },
-        { model: "glass", map: "maps/de_anubis.png", nick: "donk666" },
-        { model: "challenger", map: "maps/de_train.png", nick: "m0NESY" },
-        { model: "vertical", map: "maps/de_mirage.png", nick: "ZywOo" },
+        { model: "classic", map: "maps/de_mirage.png", nick: "alesssin", aura: "red" },
+        { model: "radial", map: "maps/de_inferno.png", nick: "donk666", aura: "gold" },
+        { model: "esports", map: "maps/de_dust2.png", nick: "m0NESY", aura: "purple" },
+        { model: "hud", map: "maps/de_nuke.png", nick: "ZywOo", aura: "cyan" },
+        { model: "split", map: "maps/de_ancient.png", nick: "alesssin", aura: "red" },
+        { model: "pill", map: "maps/de_anubis.png", nick: "donk666", aura: "gold" },
+        { model: "challenger", map: "maps/de_train.png", nick: "m0NESY", aura: "gold" },
+        { model: "vertical", map: "maps/de_mirage.png", nick: "ZywOo", aura: "purple" },
       ];
 
-      async function loadHomeCards() {
-        const nicks = [...new Set(SHOWCASE_8.map((x) => x.nick))];
-        const cache = {};
-        await Promise.all(
-          nicks.map(async (n) => {
-            try { cache[n] = await fetchLiveElo(n); } catch {}
-          })
-        );
-
+      function renderCardsGrid(cache) {
         document.getElementById("home-cards-8").innerHTML = SHOWCASE_8.map((item) => {
           const meta = MODELS.find((m) => m.id === item.model);
-          const p = cache[item.nick] || { nickname: item.nick, elo: 2224, skillLevel: 10, avatar: "assets/icon128.png" };
+          const p = cache[item.nick] || { nickname: item.nick, elo: 2224, skillLevel: 10, avatar: "assets/icon128.png", region: "EU" };
           const av = p.avatar || "assets/icon128.png";
-          const scale = item.model === "esports" ? 0.34 : item.model === "vertical" ? 0.32 : item.model === "split" ? 0.38 : 0.42;
+          const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
+          const lvlIcon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+          const topBadge = p.countryRank
+            ? `${p.country} #${Number(p.countryRank).toLocaleString()}`
+            : p.regionRank
+              ? `${p.region || "EU"} #${Number(p.regionRank).toLocaleString()}`
+              : `LVL ${lvl}`;
+
           return `
-            <div class="stream-card" data-card-m="${item.model}" data-card-n="${p.nickname}">
+            <div class="stream-card" data-aura="${item.aura}" data-card-m="${item.model}" data-card-n="${p.nickname}">
               <div class="sc-thumb" style="background-image:url('${item.map}')">
                 <span class="sc-live"><i></i> LIVE</span>
-                <span class="sc-elo-chip">${Number(p.elo).toLocaleString()} ELO</span>
-                <div class="sc-mini-widget" style="transform:scale(${scale})">
-                  ${renderWidget(p, { model: item.model, accent: "auto", showAvatar: false, sessionBaseElo: p.elo })}
+                <span class="sc-rank-chip">${topBadge}</span>
+                <div class="sc-hud-preview">
+                  <img src="${lvlIcon}" alt="Lvl ${lvl}" />
+                  <div>
+                    <b>${Number(p.elo).toLocaleString()} ELO</b>
+                    <span>${meta.tag}</span>
+                  </div>
                 </div>
               </div>
               <div class="sc-body">
@@ -1332,23 +1286,34 @@
           c.addEventListener("click", () => {
             selectedModel = c.getAttribute("data-card-m");
             renderStudioControls();
-            goPage("widgets");
             loadStudioPlayer(c.getAttribute("data-card-n"));
+            document.getElementById("studio-sec")?.scrollIntoView({ behavior: "smooth" });
           });
         });
+      }
+
+      async function loadHomeCards() {
+        renderCardsGrid({});
+        const nicks = [...new Set(SHOWCASE_8.map((x) => x.nick))];
+        const cache = {};
+        await Promise.all(
+          nicks.map(async (n) => {
+            try { cache[n] = await fetchLiveElo(n); } catch {}
+          })
+        );
+        renderCardsGrid(cache);
       }
 
       // ===== NEWS SECTION =====
       const NEWS = [
         {
-          title: "8 Level-Glow OBS Widgets Launch",
+          title: "8 Level-Glow OBS Widgets & Live Ranks",
           tag: "Release",
           date: "2027/01/01",
-          ver: "1.0.0 #",
+          ver: "v1.0.0",
           paragraphs: [
-            "We're excited to launch our full suite of 8 transparent OBS ELO Widgets on alesssin.com, built for competitive CS2 streamers on Twitch, Kick, and YouTube.",
-            "Every widget automatically adapts its ambient border and level aura to your live FACEIT Skill Level (1–10 and Challenger Top 1000), updates every 30 seconds, and animates smoothly whenever you gain or lose ELO.",
-            "Open the Widgets tab at the top of the page, enter your FACEIT nickname, and paste your Browser Source URL directly into OBS Studio.",
+            "We've launched 8 distinct OBS ELO Widget architectures on alesssin.com — including Radial SVG Ring Gauges, Cyber Sparkline HUDs, ESL/BLAST Broadcast Bars, and 2×2 Webcam Towers.",
+            "Every widget now pulls live Regional (EU) and Country leaderboard rankings automatically with zero API key required, adapts its glow to your FACEIT Skill Level, and animates on every ELO change.",
           ],
           tags: "#ALESSSIN #Faceit #OBSWidgets #CS2",
         },
@@ -1356,21 +1321,20 @@
           title: "ALESSSIN Chrome Extension v1.0",
           tag: "Extension",
           date: "2027/01/01",
-          ver: "1.0.0 #",
+          ver: "v1.0.0",
           paragraphs: [
-            "ALESSSIN — FACEIT Stats & Party Detector v1.0.0 has been packaged and submitted to the official Chrome Web Store.",
-            "It enhances every FACEIT Match Room with real Last-30 player statistics, Premade 2/3/4/5-Stack detection, Smart 7-Map Veto probabilities, Private Player Notes, and 1-Click CS2 server launch.",
+            "ALESSSIN — FACEIT Stats & Party Detector v1.0.0 has been submitted to the official Chrome Web Store.",
+            "Enhances every Match Room with Premade 2/3/4/5-Stack detection, real Last-30 player statistics, Smart 7-Map Veto probabilities, Private Player Notes, and 1-Click CS2 server launch.",
           ],
           tags: "#ALESSSIN #ChromeExtension #FaceitCS2",
         },
         {
-          title: "Live Faceit Player Scout Added",
+          title: "Live Faceit Player & Rank Scout",
           tag: "Feature",
           date: "2027/01/01",
-          ver: "1.0.0 #",
+          ver: "v1.0.0",
           paragraphs: [
-            "You can now search any FACEIT CS2 player directly on alesssin.com with case-insensitive nickname matching.",
-            "Check live ELO, skill level progression, and generate a ready-to-use OBS overlay link for any player in one click.",
+            "Search any FACEIT CS2 player directly on alesssin.com with case-insensitive matching to inspect their live ELO, Regional EU Rank, Country Rank, and create an OBS overlay in one click.",
           ],
           tags: "#ALESSSIN #PlayerScout #CS2",
         },
@@ -1397,7 +1361,7 @@
           ${cur.paragraphs.map((p) => `<p>${p}</p>`).join("")}
           <p style="color:#E0E0E0;font-weight:600;margin-bottom:0">${cur.tags}</p>
           <div class="nr-foot">
-            <span>🕒 ${cur.date}</span>
+            <span>${cur.date}</span>
             <span>${cur.ver}</span>
           </div>
         `;
@@ -1413,7 +1377,7 @@
       const GLOWS = [
         { id: "auto", label: "Auto Level" },
         { id: "orange", label: "Orange" },
-        { id: "red", label: "Lvl 10 Red" },
+        { id: "red", label: "Red" },
         { id: "gold", label: "Gold" },
         { id: "green", label: "Green" },
         { id: "cyan", label: "Cyan" },
@@ -1461,7 +1425,7 @@
           (m) => `
             <button type="button" class="m-pick ${m.id === selectedModel ? "active" : ""}" data-sm="${m.id}">
               <b>${m.name}</b>
-              <span>${m.width} × ${m.height}</span>
+              <span>${m.tag} · ${m.width}×${m.height}</span>
             </button>
           `
         ).join("");
@@ -1503,7 +1467,7 @@
           stCanvas.style.backgroundImage = "";
         } else {
           stCanvas.className = "preview-canvas";
-          stCanvas.style.backgroundImage = `linear-gradient(180deg, rgba(16,16,16,0.32), rgba(16,16,16,0.68)), url("${bg.img}")`;
+          stCanvas.style.backgroundImage = `linear-gradient(180deg, rgba(16,16,16,0.28), rgba(16,16,16,0.65)), url("${bg.img}")`;
         }
       }
 
@@ -1561,25 +1525,32 @@
           const icon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
           const av = p.avatar || "assets/icon128.png";
           const pct = getLevelProgressPct(p.elo);
+          const euTxt = p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : `${p.region || "EU"}`;
+          const ctyTxt = p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country || "—";
           scOut.innerHTML = `
             <div class="tool-card" style="background:#161616">
               <div class="tool-card-l">
-                <img src="${av}" alt="${p.nickname}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)" />
+                <img src="${av}" alt="${p.nickname}" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)" />
                 <div>
                   <div style="display:flex;align-items:center;gap:8px">
                     <h3 style="font-size:20px;margin:0">${p.nickname}</h3>
                     <img src="${icon}" alt="Lvl ${lvl}" style="width:28px;height:28px" />
                   </div>
-                  <p style="margin-top:2px">Country: <strong style="color:#FFF">${p.country || "—"}</strong> · <strong style="color:var(--orange)">${Number(p.elo).toLocaleString()} ELO</strong> (Level ${lvl})</p>
-                  <div class="aw-prog" style="width:220px;margin-top:8px"><span style="width:${pct}%"></span></div>
+                  <p style="margin-top:4px">
+                    <strong style="color:var(--orange)">${Number(p.elo).toLocaleString()} ELO</strong> ·
+                    <strong style="color:#FFF">${euTxt}</strong> ·
+                    <strong style="color:#FFF">${ctyTxt}</strong>
+                  </p>
+                  <div class="aw-prog" style="width:240px;margin-top:8px"><span style="width:${pct}%"></span></div>
                 </div>
               </div>
-              <button type="button" class="pill-orange" id="sc-make-w">Create OBS Widget</button>
+              <button type="button" class="pill-orange" id="sc-make-w">Customize Widget</button>
             </div>
           `;
           document.getElementById("sc-make-w").addEventListener("click", () => {
-            goPage("widgets");
+            goPage("home");
             loadStudioPlayer(p.nickname);
+            setTimeout(() => document.getElementById("studio-sec")?.scrollIntoView({ behavior: "smooth" }), 60);
           });
         } catch (err) {
           scOut.innerHTML = `<p style="font-size:13px;color:#FF5E6C">${err.message || "Player not found."}</p>`;

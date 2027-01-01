@@ -1,14 +1,18 @@
 /**
  * ALESSSIN Live OBS FACEIT ELO Widget API — Vercel Serverless Function (0 EUR Free Tier)
  *
- * Set FACEIT_API_KEY in Vercel Project Settings -> Environment Variables (never commit keys!).
- * Automatically falls back to FACEIT public endpoints if FACEIT_API_KEY is not configured.
+ * Fetches real CS2 ELO, Level, Avatar, Country, Live Region Rank (#EU) & Country Rank (#DE/#RO/etc.),
+ * plus full K/D, HS%, Win Rate, Recent W/L & Today W-L when FACEIT_API_KEY is configured.
  */
 
 interface EloWidgetResponse {
   nickname: string;
   avatar: string;
   country: string;
+  region: string;
+  regionRank: number | null;
+  countryRank: number | null;
+  verified: boolean;
   elo: number;
   skillLevel: number;
   kdRatio: number;
@@ -41,10 +45,40 @@ function levelFromElo(elo: number): number {
   return 1;
 }
 
-export default async function handler(req: { query?: Record<string, string | string[]> }, res: {
-  status: (code: number) => { json: (body: unknown) => void };
-  setHeader: (name: string, value: string) => void;
-}): Promise<void> {
+async function fetchPublicRanks(
+  playerId: string,
+  region: string,
+  country: string
+): Promise<{ regionRank: number | null; countryRank: number | null }> {
+  const reg = (region || "EU").toUpperCase();
+  const cty = (country || "").toLowerCase();
+  try {
+    const [regRes, ctyRes] = await Promise.all([
+      fetch(`https://api.faceit.com/ranking/v1/globalranking/cs2/${encodeURIComponent(reg)}/${encodeURIComponent(playerId)}`),
+      cty
+        ? fetch(
+            `https://api.faceit.com/ranking/v1/globalranking/cs2/${encodeURIComponent(reg)}/${encodeURIComponent(playerId)}?country=${encodeURIComponent(cty)}`
+          )
+        : Promise.resolve(null),
+    ]);
+    const regJson = regRes.ok ? ((await regRes.json()) as { payload?: number | null }) : null;
+    const ctyJson = ctyRes && ctyRes.ok ? ((await ctyRes.json()) as { payload?: number | null }) : null;
+    return {
+      regionRank: typeof regJson?.payload === "number" && regJson.payload > 0 ? regJson.payload : null,
+      countryRank: typeof ctyJson?.payload === "number" && ctyJson.payload > 0 ? ctyJson.payload : null,
+    };
+  } catch {
+    return { regionRank: null, countryRank: null };
+  }
+}
+
+export default async function handler(
+  req: { query?: Record<string, string | string[]>; headers?: Record<string, string | string[] | undefined> },
+  res: {
+    status: (code: number) => { json: (body: unknown) => void };
+    setHeader: (name: string, value: string) => void;
+  }
+): Promise<void> {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "public, s-maxage=25, stale-while-revalidate=60");
 
@@ -55,9 +89,12 @@ export default async function handler(req: { query?: Record<string, string | str
     return;
   }
 
-  const apiKey = (process.env.FACEIT_API_KEY || "").trim();
+  const headerKey = Array.isArray(req.headers?.["x-faceit-key"])
+    ? req.headers?.["x-faceit-key"][0]
+    : req.headers?.["x-faceit-key"];
+  const apiKey = (process.env.FACEIT_API_KEY || headerKey || "").trim();
 
-  // 1. Official FACEIT Data API v4 (recommended when FACEIT_API_KEY is set on Vercel)
+  // 1. Official FACEIT Data API v4 (when FACEIT_API_KEY is configured)
   if (apiKey) {
     try {
       const headers = { Authorization: `Bearer ${apiKey}`, Accept: "application/json" };
@@ -66,7 +103,6 @@ export default async function handler(req: { query?: Record<string, string | str
         { headers }
       );
 
-      // Case-insensitive search fallback on v4
       if (pRes.status === 404) {
         const sRes = await fetch(
           `https://open.faceit.com/data/v4/search/players?nickname=${encodeURIComponent(cleanNick)}&game=cs2&limit=5`,
@@ -92,25 +128,25 @@ export default async function handler(req: { query?: Record<string, string | str
           nickname: string;
           avatar?: string;
           country?: string;
-          games?: { cs2?: { faceit_elo?: number; skill_level?: number } };
+          verified?: boolean;
+          games?: { cs2?: { faceit_elo?: number; skill_level?: number; region?: string } };
         };
         const playerId = profile.player_id;
         const elo = parseNum(profile.games?.cs2?.faceit_elo, 0);
         const skillLevel = parseNum(profile.games?.cs2?.skill_level, levelFromElo(elo));
+        const region = (profile.games?.cs2?.region || "EU").toUpperCase();
+        const country = (profile.country || "").toUpperCase();
 
-        const [statsRes, histRes] = await Promise.all([
+        const [statsRes, histRes, ranks] = await Promise.all([
           fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/stats/cs2`, { headers }),
-          fetch(
-            `https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/games/cs2/stats?limit=15`,
-            { headers }
-          ),
+          fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/games/cs2/stats?limit=15`, { headers }),
+          fetchPublicRanks(playerId, region, country),
         ]);
 
         const statsJson = statsRes.ok
           ? ((await statsRes.json()) as { lifetime?: Record<string, unknown> })
           : { lifetime: {} };
         const lt = statsJson.lifetime ?? {};
-
         const rawRecent = (lt["Recent Results"] ?? []) as unknown[];
         const recentResults: Array<"W" | "L"> = Array.isArray(rawRecent)
           ? rawRecent.slice(0, 5).map((r) => (String(r) === "1" || String(r).toUpperCase() === "W" ? "W" : "L"))
@@ -118,12 +154,9 @@ export default async function handler(req: { query?: Record<string, string | str
 
         let todayWins = 0;
         let todayLosses = 0;
-        const cutoffMs = Date.now() - 18 * 60 * 60 * 1000; // last 18h active session window
-
+        const cutoffMs = Date.now() - 18 * 60 * 60 * 1000;
         if (histRes.ok) {
-          const histJson = (await histRes.json()) as {
-            items?: Array<{ stats?: Record<string, unknown> }>;
-          };
+          const histJson = (await histRes.json()) as { items?: Array<{ stats?: Record<string, unknown> }> };
           for (const item of histJson.items ?? []) {
             const st = item.stats ?? {};
             const matchFinished = parseNum(st["Match Finished At"], 0);
@@ -137,7 +170,11 @@ export default async function handler(req: { query?: Record<string, string | str
         const payload: EloWidgetResponse = {
           nickname: profile.nickname || cleanNick,
           avatar: profile.avatar || "",
-          country: (profile.country || "").toUpperCase(),
+          country,
+          region,
+          regionRank: ranks.regionRank,
+          countryRank: ranks.countryRank,
+          verified: Boolean(profile.verified),
           elo,
           skillLevel,
           kdRatio: Number(parseNum(lt["Average K/D Ratio"], 0).toFixed(2)),
@@ -160,7 +197,7 @@ export default async function handler(req: { query?: Record<string, string | str
     }
   }
 
-  // 2. Zero-config public FACEIT fallback (works without any API key!)
+  // 2. Zero-config public FACEIT endpoint (Live ELO + Level + EU Rank + Country Rank)
   try {
     let uRes = await fetch(
       `https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`,
@@ -173,9 +210,7 @@ export default async function handler(req: { query?: Record<string, string | str
         { headers: { Accept: "application/json" } }
       );
       if (sRes.ok) {
-        const sJson = (await sRes.json()) as {
-          players?: { results?: Array<{ nickname?: string }> };
-        };
+        const sJson = (await sRes.json()) as { players?: { results?: Array<{ nickname?: string }> } };
         const list = sJson.players?.results ?? [];
         const exact =
           list.find((x) => (x.nickname || "").toLowerCase() === cleanNick.toLowerCase()) ?? list[0];
@@ -199,7 +234,9 @@ export default async function handler(req: { query?: Record<string, string | str
         nickname: string;
         avatar?: string;
         country?: string;
-        games?: { cs2?: { faceit_elo?: number; skill_level?: number } };
+        verified?: boolean;
+        verification_level?: number;
+        games?: { cs2?: { faceit_elo?: number; skill_level?: number; region?: string; tags?: string[] } };
       };
     };
 
@@ -211,11 +248,18 @@ export default async function handler(req: { query?: Record<string, string | str
 
     const elo = parseNum(p.games?.cs2?.faceit_elo, 0);
     const skillLevel = parseNum(p.games?.cs2?.skill_level, levelFromElo(elo));
+    const region = (p.games?.cs2?.region || "EU").toUpperCase();
+    const country = (p.country || "").toUpperCase();
+    const ranks = await fetchPublicRanks(p.id, region, country);
 
     const payload: EloWidgetResponse = {
       nickname: p.nickname || cleanNick,
       avatar: p.avatar || "",
-      country: (p.country || "").toUpperCase(),
+      country,
+      region,
+      regionRank: ranks.regionRank,
+      countryRank: ranks.countryRank,
+      verified: Boolean(p.verified || (p.verification_level && p.verification_level > 0)),
       elo,
       skillLevel,
       kdRatio: 0,
