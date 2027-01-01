@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css?v=6" />
+    <link rel="stylesheet" href="assets/widgets.css?v=7" />
     <style>
       html, body {
         margin: 0;
@@ -26,7 +26,7 @@
   </head>
   <body>
     <div id="overlay-root"></div>
-    <script src="assets/widgets.js?v=6"></script>
+    <script src="assets/widgets.js?v=7"></script>
     <script>
       const params = new URLSearchParams(window.location.search);
       const nick = (params.get("nick") || "alesssin").trim();
@@ -34,6 +34,9 @@
       const accent = params.get("accent") || "auto";
       const flag = params.get("flag") || "auto";
       const key = params.get("key") || "";
+      const customCfg = window.ALESSSIN_WIDGETS.parseCustomParams
+        ? window.ALESSSIN_WIDGETS.parseCustomParams(params)
+        : null;
       const showNick = params.get("nick_vis") !== "0";
       const showStats = params.get("stats") !== "0";
       const showProg = params.get("prog") !== "0";
@@ -60,6 +63,7 @@
             model,
             accent,
             flag,
+            custom: customCfg,
             showNick,
             showStats,
             showProg,

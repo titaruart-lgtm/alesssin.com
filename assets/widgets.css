@@ -1387,3 +1387,183 @@
 .aw-fs-pill .aw-crest { width: 22px; height: 22px; }
 .aw-fs-pill .aw-nick { font-size: 14.5px; max-width: 130px; }
 .aw-fs-pill .aw-elo-num { font-size: 17px; color: var(--aw-accent); }
+
+/* ==========================================================================
+   CUSTOM MAKE ENGINE (.aw-m-custom) — User-Personalized DIY Streamer Widget
+   Supports 5 shapes (box, pill, circle, bar, vertical), 0-100% bg opacity,
+   custom hex colors, glass blur, 5 border styles, 4 fonts, and custom toggles!
+   ========================================================================== */
+.aw-m-custom {
+  --cm-accent: #FF5500;
+  --cm-text: #FFFFFF;
+  --cm-bg: rgba(13, 15, 20, 0.88);
+  --cm-radius: 14px;
+  color: var(--cm-text);
+  background: var(--cm-bg);
+  border-radius: var(--cm-radius);
+  transform-origin: center center;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.aw-m-custom .aw-nick,
+.aw-m-custom .aw-elo-num,
+.aw-m-custom .aw-stat-val,
+.aw-m-custom .aw-rk-bare {
+  color: var(--cm-text);
+}
+.aw-m-custom[data-font="inter"]   { font-family: "Inter", sans-serif; }
+.aw-m-custom[data-font="oxanium"] { font-family: "Oxanium", sans-serif; }
+.aw-m-custom[data-font="chakra"]  { font-family: "Chakra Petch", sans-serif; }
+.aw-m-custom[data-font="play"]    { font-family: "Play", sans-serif; }
+.aw-m-custom[data-font="oxanium"] .aw-nick,
+.aw-m-custom[data-font="oxanium"] .aw-elo-num,
+.aw-m-custom[data-font="oxanium"] .aw-stat-val { font-family: "Oxanium", sans-serif; }
+.aw-m-custom[data-font="chakra"] .aw-nick,
+.aw-m-custom[data-font="chakra"] .aw-elo-num,
+.aw-m-custom[data-font="chakra"] .aw-stat-val { font-family: "Chakra Petch", sans-serif; }
+.aw-m-custom[data-font="play"] .aw-nick,
+.aw-m-custom[data-font="play"] .aw-elo-num,
+.aw-m-custom[data-font="play"] .aw-stat-val { font-family: "Play", sans-serif; }
+
+.aw-m-custom.cm-blur {
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.aw-m-custom.cm-clear-shadow {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.98), 0 2px 10px rgba(0,0,0,0.94);
+}
+
+/* Custom Border Variants */
+.aw-m-custom[data-bdr="none"] {
+  border: none;
+  box-shadow: none;
+}
+.aw-m-custom[data-bdr="thin"] {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+}
+.aw-m-custom[data-bdr="neon"] {
+  border: 1.5px solid var(--cm-accent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--cm-accent) 42%, transparent), inset 0 0 14px color-mix(in srgb, var(--cm-accent) 22%, transparent), 0 18px 40px rgba(0,0,0,0.72);
+}
+.aw-m-custom[data-bdr="toplaser"] {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 2.5px solid var(--cm-accent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+}
+.aw-m-custom[data-bdr="leftblade"] {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 3.5px solid var(--cm-accent);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+}
+
+/* Shape 1: BOX */
+.aw-m-custom.cm-shape-box {
+  min-width: 344px;
+  width: max-content;
+  padding: 13px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cm-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 14px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.aw-m-custom.cm-clear-shadow .cm-stats-row {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* Shape 2: PILL (999px Stadium Capsule) */
+.aw-m-custom.cm-shape-pill {
+  border-radius: 999px !important;
+  width: max-content;
+  min-height: 60px;
+  padding: 8px 18px 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Shape 3: BAR (Single-Line Broadcast Strip) */
+.aw-m-custom.cm-shape-bar {
+  width: max-content;
+  min-height: 52px;
+  padding: 7px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Shape 4: CIRCLE (256x256 Pure Round Disc) */
+.aw-m-custom.cm-shape-circle {
+  width: 256px;
+  height: 256px;
+  border-radius: 50% !important;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  overflow: hidden;
+}
+
+/* Shape 5: VERTICAL (Webcam Sidebar) */
+.aw-m-custom.cm-shape-vertical {
+  width: 238px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cm-vert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cm-vert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5.5px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cm-vert-item span { font-size: 10.5px; font-weight: 700; color: #CBD5E1; text-transform: uppercase; }
+.cm-vert-item b { font-size: 14px; font-weight: 800; }
+
+/* Square LEDs W/L Variant */
+.aw-wl-leds {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.aw-wl-leds span {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.aw-wl-leds .w {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #34D399;
+}
+.aw-wl-leds .l {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #F87171;
+}

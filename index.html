@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css?v=6" />
+    <link rel="stylesheet" href="assets/widgets.css?v=7" />
     <style>
       :root {
         --bg: #121214;
@@ -450,77 +450,345 @@
       @media (max-width: 1080px) { .ot-rail-7 { grid-template-columns: repeat(4, 1fr); } }
       @media (max-width: 620px)  { .ot-rail-7 { grid-template-columns: repeat(2, 1fr); } }
 
-      /* High-Visibility "+10 More Models" Spotlight Button & Expandable Drawer */
-      .ot-more-bar {
-        display: flex;
-        justify-content: center;
-      }
-      .ot-more-btn {
-        width: 100%;
-        padding: 11px 18px;
-        border-radius: 11px;
-        background: linear-gradient(90deg, rgba(255, 85, 0, 0.18) 0%, rgba(245, 185, 66, 0.16) 50%, rgba(255, 85, 0, 0.18) 100%);
-        border: 1.5px solid rgba(255, 115, 36, 0.72);
-        box-shadow: 0 0 24px rgba(255, 85, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        color: #FFFFFF;
-        cursor: pointer;
+      /* Separate Spotlight Launch Bar (Outside 7-Map Dock!) */
+      .studio-launch-strip {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 11px;
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        gap: 14px;
+        margin-top: 4px;
       }
-      .ot-more-btn:hover {
-        transform: translateY(-1px);
-        border-color: #FFB366;
-        box-shadow: 0 0 32px rgba(255, 85, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      }
-      .ot-more-btn.open {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.26);
-        box-shadow: none;
-      }
-      .ot-more-badge {
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: var(--orange);
-        color: #FFFFFF;
-        font-family: "Inter", sans-serif;
-        font-size: 10.5px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .ot-more-title {
+      .studio-trigger-btn {
+        padding: 13px 22px;
+        border-radius: 12px;
         font-family: "Play", "Inter", sans-serif;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
+        color: #FFFFFF;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       }
-      .ot-more-cta {
-        padding: 3px 10px;
+      .studio-trigger-btn.vault {
+        background: linear-gradient(135deg, rgba(255, 85, 0, 0.92), rgba(214, 54, 0, 0.92));
+        border: 1px solid rgba(255, 175, 120, 0.65);
+        box-shadow: 0 12px 30px rgba(255, 85, 0, 0.36);
+      }
+      .studio-trigger-btn.custom {
+        background: linear-gradient(135deg, rgba(22, 25, 34, 0.95), rgba(14, 16, 22, 0.95));
+        border: 1.5px solid rgba(245, 185, 66, 0.72);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(245, 185, 66, 0.2);
+      }
+      .studio-trigger-btn:hover {
+        transform: translateY(-2px);
+      }
+      .st-pill {
+        padding: 2.5px 8px;
         border-radius: 999px;
-        background: rgba(0, 0, 0, 0.42);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        font-size: 10.5px;
+        font-family: "Inter", sans-serif;
+        font-size: 10px;
         font-weight: 800;
         letter-spacing: 0.08em;
-        color: #FFD08A;
-        text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.36);
+        color: #FFE4B5;
       }
-      .ot-extra-rail {
+      .studio-trigger-btn.custom .st-pill {
+        background: rgba(245, 185, 66, 0.2);
+        color: #FFD666;
+      }
+
+      /* =====================================================================
+         DEDICATED FULL-SCREEN VAULT (+10 EXTRA MODELS) & CUSTOM MAKE STUDIO
+         ===================================================================== */
+      .studio-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(7, 8, 11, 0.86);
+        backdrop-filter: blur(18px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .studio-modal[hidden] { display: none !important; }
+      .studio-shell {
+        width: 100%;
+        max-width: 1240px;
+        max-height: 92vh;
+        background: #13151B;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 20px;
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.9);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .st-topbar {
+        padding: 14px 20px;
+        background: #0E1015;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .st-tabs {
+        display: inline-flex;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .st-tab {
+        padding: 9px 16px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: #A0A6B8;
+        font-family: "Play", "Inter", sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .st-tab:hover { color: #FFFFFF; }
+      .st-tab.active {
+        background: var(--orange);
+        color: #FFFFFF;
+        box-shadow: 0 4px 16px rgba(255, 85, 0, 0.4);
+      }
+      .st-tab.active[data-st-tab="custom"] {
+        background: linear-gradient(135deg, #E5A92E, #B87D0E);
+        color: #111;
+        box-shadow: 0 4px 16px rgba(245, 185, 66, 0.35);
+      }
+      .st-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: #FFF;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .st-close:hover { background: rgba(255, 59, 59, 0.25); border-color: #FF5959; }
+      .st-body {
+        padding: 20px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .st-pane[hidden] { display: none !important; }
+
+      /* Preview Canvas inside Studio (Map or OBS Transparent Checkerboard!) */
+      .st-preview-box {
+        position: relative;
+        min-height: 288px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 52px;
+        overflow: hidden;
+      }
+      .st-preview-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 45%, rgba(12,13,18,0.28), rgba(10,11,15,0.78));
+        pointer-events: none;
+      }
+      .st-preview-box.checker {
+        background-image:
+          linear-gradient(45deg, #1B1E26 25%, transparent 25%),
+          linear-gradient(-45deg, #1B1E26 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #1B1E26 75%),
+          linear-gradient(-45deg, transparent 75%, #1B1E26 75%) !important;
+        background-size: 22px 22px !important;
+        background-position: 0 0, 0 11px, 11px -11px, -11px 0 !important;
+        background-color: #12141A !important;
+      }
+      .st-preview-box.checker::before { display: none; }
+      .st-preview-widget { position: relative; z-index: 2; }
+      .st-bg-switcher {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        right: 12px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .st-bg-chip {
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(10, 11, 15, 0.78);
+        color: #CBD5E1;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .st-bg-chip.active {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #FFF;
+      }
+
+      /* Tab 1: +10 Extra Vault Grid */
+      .vault-grid-10 {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        gap: 9px;
-        padding-top: 4px;
+        gap: 10px;
+        margin-top: 16px;
       }
-      .ot-extra-rail[hidden] {
-        display: none !important;
+      @media (max-width: 1020px) { .vault-grid-10 { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 600px)  { .vault-grid-10 { grid-template-columns: repeat(2, 1fr); } }
+
+      /* Tab 2: Custom Make 2-Column Studio */
+      .cm-layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 20px;
+        align-items: start;
       }
-      @media (max-width: 1080px) { .ot-extra-rail { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 620px)  { .ot-extra-rail { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 960px) { .cm-layout { grid-template-columns: 1fr; } }
+      .cm-left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+      }
+      .cm-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .cm-preset-btn {
+        padding: 6px 11px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #E2E8F0;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cm-preset-btn:hover { border-color: var(--gold); color: #FFF; }
+      .cm-controls {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 15px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .cm-group-title {
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 7px;
+      }
+      .cm-seg-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .cm-seg {
+        padding: 6.5px 11px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        color: #CBD5E1;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cm-seg.active {
+        background: rgba(255, 85, 0, 0.22);
+        border-color: var(--orange);
+        color: #FFFFFF;
+      }
+      .cm-sliders-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 560px) { .cm-sliders-grid { grid-template-columns: 1fr; } }
+      .cm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #CBD5E1;
+      }
+      .cm-field-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .cm-field input[type="range"] {
+        width: 100%;
+        accent-color: var(--orange);
+        cursor: pointer;
+      }
+      .cm-color-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .cm-color-line input[type="color"] {
+        width: 34px;
+        height: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 7px;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+      .cm-checks-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+      .cm-chk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #E2E8F0;
+        cursor: pointer;
+      }
+      .cm-chk input { accent-color: var(--orange); width: 14px; height: 14px; }
 
       .map-model-card {
         position: relative;
@@ -1089,9 +1357,10 @@
         </a>
         <nav class="nav-links">
           <a href="#theatre">7-Map Overlays</a>
+          <a href="#studio" data-open-studio="vault" style="color:#FFB380">+10 Extra Models</a>
+          <a href="#custom" data-open-studio="custom" style="color:#FFD666">Custom Make</a>
           <a href="#matchroom">Matchroom HUD</a>
           <a href="#podium">Live Top 10</a>
-          <a href="#faq">FAQ</a>
         </nav>
         <a
           class="nav-cta"
@@ -1171,19 +1440,9 @@
         <div class="ot-center-stage" id="th-stage">Loading live FACEIT ELO &amp; stats...</div>
 
         <!-- 7 FACEIT CS2 Map Models + Per-Map Original Flag Picker + OBS Link -->
+        <!-- Clean 7 FACEIT CS2 Map Models ONLY (Not mixed with extra models!) -->
         <div class="ot-dock">
           <div class="ot-rail-7" id="th-rail"></div>
-
-          <!-- Prominent Expand Button for +10 Extra Distinct Models -->
-          <div class="ot-more-bar">
-            <button type="button" class="ot-more-btn" id="th-more-btn" aria-expanded="false">
-              <span class="ot-more-badge">+10 EXTRA MODELS</span>
-              <span class="ot-more-title" id="th-more-title">Click to unlock 10 more different HUD designs (Round, Radar, Wireframe &amp; Transparent BG)</span>
-              <span class="ot-more-cta" id="th-more-cta">Show All 17 ▾</span>
-            </button>
-          </div>
-
-          <div class="ot-extra-rail" id="th-extra-rail" hidden></div>
 
           <div class="ot-mid-bar">
             <div class="flag-picker" id="flag-picker"></div>
@@ -1202,6 +1461,18 @@
               <a class="btn-cut ghost" id="th-open" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;font-size:11.5px">Open</a>
             </div>
           </div>
+        </div>
+
+        <!-- Dedicated Separate Spotlight Buttons -> Opens Separate Vault (+10 Models) & DIY Custom Make Studio -->
+        <div class="studio-launch-strip">
+          <button type="button" class="studio-trigger-btn vault" data-open-studio="vault">
+            <span class="st-pill">+10 MODELS</span>
+            <span>More HUD Designs (Round, Radar, Wireframe &amp; Transparent)</span>
+          </button>
+          <button type="button" class="studio-trigger-btn custom" data-open-studio="custom">
+            <span class="st-pill">DIY STUDIO</span>
+            <span>Custom Make — Build Your Own Personalized HUD</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1293,6 +1564,172 @@
       </details>
     </section>
 
+    <!-- =====================================================================
+         DEDICATED SEPARATE MODAL: +10 EXTRA HUD VAULT & CUSTOM MAKE BUILDER
+         ===================================================================== -->
+    <div class="studio-modal" id="studio-modal" hidden>
+      <div class="studio-shell">
+        <div class="st-topbar">
+          <div class="st-tabs">
+            <button type="button" class="st-tab active" data-st-tab="vault">+10 Extra HUD Models</button>
+            <button type="button" class="st-tab" data-st-tab="custom">Custom Make — Build Your Own</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="ot-nick-pill" style="padding:4px 5px 4px 13px">
+              <span>FACEIT</span>
+              <input id="st-nick" value="alesssin" placeholder="alesssin..." style="width:120px;font-size:14px" />
+              <button type="button" id="st-sync">Sync</button>
+            </div>
+            <button type="button" class="st-close" id="st-close" title="Close Studio">✕</button>
+          </div>
+        </div>
+
+        <div class="st-body">
+          <!-- TAB 1: SEPARATE +10 EXTRA MODELS VAULT -->
+          <div class="st-pane" id="st-pane-vault">
+            <div class="st-preview-box" id="vault-preview-box" style="background-image:url('maps/de_nuke.png')">
+              <div class="st-preview-widget" id="vault-stage">Loading...</div>
+              <div class="st-bg-switcher" id="vault-bg-sw"></div>
+            </div>
+
+            <div class="vault-grid-10" id="vault-grid-10"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:16px">
+              <div class="flag-picker" id="vault-flags"></div>
+              <div class="ot-glows" id="vault-glows"></div>
+            </div>
+
+            <div class="ot-url-group" style="margin-top:14px">
+              <input id="vault-url" readonly />
+              <button type="button" class="btn-cut primary" id="vault-copy" style="padding:10px 22px;font-size:11.5px">Copy OBS Link</button>
+              <a class="btn-cut ghost" id="vault-open" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;font-size:11.5px">Open</a>
+            </div>
+          </div>
+
+          <!-- TAB 2: CUSTOM MAKE — DIY PERSONALIZED WIDGET STUDIO -->
+          <div class="st-pane" id="st-pane-custom" hidden>
+            <div class="cm-layout">
+              <div class="cm-left-col">
+                <div class="st-preview-box" id="cm-preview-box" style="background-image:url('maps/de_mirage.png');min-height:310px">
+                  <div class="st-preview-widget" id="cm-stage">Loading...</div>
+                  <div class="st-bg-switcher" id="cm-bg-sw"></div>
+                </div>
+
+                <div>
+                  <div class="cm-group-title">Quick Starter Templates</div>
+                  <div class="cm-presets" id="cm-presets">
+                    <button type="button" class="cm-preset-btn" data-preset="ghost">100% Transparent Ghost</button>
+                    <button type="button" class="cm-preset-btn" data-preset="round">360° Round Neon</button>
+                    <button type="button" class="cm-preset-btn" data-preset="crystal">Clear Frosted Pill</button>
+                    <button type="button" class="cm-preset-btn" data-preset="twitch">Twitch Purple Box</button>
+                    <button type="button" class="cm-preset-btn" data-preset="kick">Kick Green Strip</button>
+                    <button type="button" class="cm-preset-btn" data-preset="reset">Reset Default</button>
+                  </div>
+                </div>
+
+                <div class="ot-url-group">
+                  <input id="cm-url" readonly />
+                  <button type="button" class="btn-cut primary" id="cm-copy" style="padding:10px 22px;font-size:11.5px">Copy Custom OBS Link</button>
+                  <a class="btn-cut ghost" id="cm-open" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;font-size:11.5px">Open</a>
+                </div>
+              </div>
+
+              <div class="cm-controls">
+                <div>
+                  <div class="cm-group-title">1. Widget Shape</div>
+                  <div class="cm-seg-row" id="cm-shapes">
+                    <button type="button" class="cm-seg active" data-cm-shape="box">Pro Box</button>
+                    <button type="button" class="cm-seg" data-cm-shape="pill">Stadium Pill</button>
+                    <button type="button" class="cm-seg" data-cm-shape="circle">360° Round Circle</button>
+                    <button type="button" class="cm-seg" data-cm-shape="bar">Single-Line Bar</button>
+                    <button type="button" class="cm-seg" data-cm-shape="vertical">Webcam Vertical</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cm-group-title">2. Background, Transparency &amp; Colors</div>
+                  <div class="cm-sliders-grid">
+                    <div class="cm-field">
+                      <div class="cm-field-head"><span>Background Opacity</span><b id="cm-op-lbl">86%</b></div>
+                      <input type="range" id="cm-op" min="0" max="100" value="86" />
+                    </div>
+                    <div class="cm-field">
+                      <div class="cm-field-head"><span>Corner Roundness</span><b id="cm-rad-lbl">14px</b></div>
+                      <input type="range" id="cm-rad" min="0" max="40" value="14" />
+                    </div>
+                    <div class="cm-field">
+                      <div class="cm-field-head"><span>Widget Size / Scale</span><b id="cm-sc-lbl">100%</b></div>
+                      <input type="range" id="cm-sc" min="80" max="125" value="100" />
+                    </div>
+                    <label class="cm-chk" style="align-self:end">
+                      <input type="checkbox" id="cm-blur" checked />
+                      <span>Frosted Glass Blur</span>
+                    </label>
+                  </div>
+
+                  <div class="cm-color-line" style="margin-top:11px">
+                    <span style="font-size:11.5px;color:#CBD5E1;font-weight:600">Accent:</span>
+                    <input type="color" id="cm-col" value="#FF5500" />
+                    <span style="font-size:11.5px;color:#CBD5E1;font-weight:600;margin-left:6px">BG:</span>
+                    <input type="color" id="cm-bgcol" value="#0D0F15" />
+                    <span style="font-size:11.5px;color:#CBD5E1;font-weight:600;margin-left:6px">Text:</span>
+                    <input type="color" id="cm-txtcol" value="#FFFFFF" />
+                    <button type="button" class="cm-seg" style="padding:4px 9px;font-size:10.5px" id="cm-zero-bg">0% Transparent BG</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cm-group-title">3. Border Style &amp; Font</div>
+                  <div class="cm-seg-row" id="cm-borders" style="margin-bottom:9px">
+                    <button type="button" class="cm-seg active" data-cm-bdr="neon">Neon Glow</button>
+                    <button type="button" class="cm-seg" data-cm-bdr="thin">Thin 1px Rim</button>
+                    <button type="button" class="cm-seg" data-cm-bdr="toplaser">Top Laser</button>
+                    <button type="button" class="cm-seg" data-cm-bdr="leftblade">Left Blade</button>
+                    <button type="button" class="cm-seg" data-cm-bdr="none">No Border</button>
+                  </div>
+                  <div class="cm-seg-row" id="cm-fonts">
+                    <button type="button" class="cm-seg active" data-cm-font="inter">Inter Tabular</button>
+                    <button type="button" class="cm-seg" data-cm-font="oxanium">Oxanium</button>
+                    <button type="button" class="cm-seg" data-cm-font="chakra">Chakra Petch</button>
+                    <button type="button" class="cm-seg" data-cm-font="play">Play Esports</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="cm-group-title">4. Visible Elements, Stats &amp; Flags</div>
+                  <div class="cm-seg-row" id="cm-av-modes" style="margin-bottom:8px">
+                    <button type="button" class="cm-seg active" data-cm-av="circle">Round Avatar</button>
+                    <button type="button" class="cm-seg" data-cm-av="square">Square Avatar</button>
+                    <button type="button" class="cm-seg" data-cm-av="none">No Avatar</button>
+                  </div>
+                  <div class="cm-checks-grid">
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-nick" checked /><span>Nickname</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-lvl" checked /><span>Level / Challenger Icon</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-dlt" checked /><span>Today +/- ELO Badge</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-rk" checked /><span>Country &amp; EU Ranks + Flags</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-avg" checked /><span>AVG Kills</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-hs" checked /><span>Headshot % (HS)</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-kd" checked /><span>K/D Ratio</span></label>
+                    <label class="cm-chk"><input type="checkbox" id="cm-k-kr" checked /><span>K/R Ratio</span></label>
+                  </div>
+
+                  <div class="cm-seg-row" id="cm-wl-modes" style="margin-top:9px">
+                    <button type="button" class="cm-seg active" data-cm-wl="rounds">W/L Round Dots</button>
+                    <button type="button" class="cm-seg" data-cm-wl="letters">W/L Letters</button>
+                    <button type="button" class="cm-seg" data-cm-wl="leds">W/L LED Boxes</button>
+                    <button type="button" class="cm-seg" data-cm-wl="none">Hide W/L</button>
+                  </div>
+
+                  <div class="flag-picker" id="cm-flags" style="margin-top:10px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer>
       <div class="ft-wrap">
         <div style="display:flex;align-items:center;gap:10px">
@@ -1309,9 +1746,9 @@
       </div>
     </footer>
 
-    <script src="assets/widgets.js?v=6"></script>
+    <script src="assets/widgets.js?v=7"></script>
     <script>
-      const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, fmtRank, flagUrl } = window.ALESSSIN_WIDGETS;
+      const { MODELS, LEVEL_FILES, DEFAULT_CUSTOM, serializeCustomParams, fetchLiveElo, renderWidget, fmtRank, flagUrl } = window.ALESSSIN_WIDGETS;
 
       // ===== 1. LIVE EMBER PARTICLES =====
       (function initEmbers() {
@@ -1389,9 +1826,8 @@
       let activeModel = "probox";
       let activeGlow = "auto";
       let activePlayer = null;
-      let extraModelsOpen = false;
-      // Remembers chosen flag per each of all 17 models!
-      const flagByMap = {};
+      // Remembers chosen flag per each model!
+      const flagByMap = { custom: "auto" };
       MODELS.forEach((m) => { flagByMap[m.id] = "auto"; });
 
       const theatreSec = document.getElementById("theatre");
@@ -1441,35 +1877,12 @@
       function renderTheatreControls() {
         const playerCountry = (activePlayer?.country || "de").toLowerCase();
         const primaryModels = MODELS.filter((m) => m.tier !== "extra");
-        const extraModels = MODELS.filter((m) => m.tier === "extra");
 
         document.getElementById("th-rail").innerHTML = primaryModels
           .map((m) => renderModelCardHtml(m, playerCountry))
           .join("");
 
-        const extraRail = document.getElementById("th-extra-rail");
-        extraRail.innerHTML = extraModels
-          .map((m) => renderModelCardHtml(m, playerCountry))
-          .join("");
-        extraRail.hidden = !extraModelsOpen;
-
-        const moreBtn = document.getElementById("th-more-btn");
-        const moreTitle = document.getElementById("th-more-title");
-        const moreCta = document.getElementById("th-more-cta");
-        const activeExtra = extraModels.find((m) => m.id === activeModel);
-        moreBtn.classList.toggle("open", extraModelsOpen);
-        moreBtn.setAttribute("aria-expanded", String(extraModelsOpen));
-        if (extraModelsOpen) {
-          moreTitle.textContent = "Showing all +10 extra pro HUD designs (Round, Radar, Wireframe & Transparent BG)";
-          moreCta.textContent = "Hide Extra Models ▴";
-        } else {
-          moreTitle.textContent = activeExtra
-            ? `Active Extra Model: ${activeExtra.name} — Click to view all +10 extra HUD designs`
-            : "Click to unlock 10 more different HUD designs (Round, Radar, Wireframe & Transparent BG)";
-          moreCta.textContent = "Show All 17 ▾";
-        }
-
-        document.querySelectorAll("[data-tm]").forEach((b) => {
+        document.querySelectorAll("#th-rail [data-tm]").forEach((b) => {
           b.addEventListener("click", () => {
             activeModel = b.getAttribute("data-tm");
             const meta = MODELS.find((x) => x.id === activeModel) || MODELS[0];
@@ -1558,11 +1971,332 @@
         }
       }
 
-      document.getElementById("th-more-btn").addEventListener("click", () => {
-        extraModelsOpen = !extraModelsOpen;
-        renderTheatreControls();
-      });
       document.getElementById("th-load").addEventListener("click", () => syncTheatrePlayer());
+
+      // ===== SEPARATE FULL-SCREEN VAULT (+10 EXTRA MODELS) & DIY CUSTOM MAKE STUDIO =====
+      const studioModal = document.getElementById("studio-modal");
+      const stNickInp = document.getElementById("st-nick");
+      const extraModelsList = MODELS.filter((m) => m.tier === "extra");
+      let activeVaultModel = extraModelsList[0]?.id || "radar";
+      let vaultGlow = "auto";
+      let vaultBg = "maps/de_nuke.png";
+      let cmBg = "checker";
+      let customState = { ...DEFAULT_CUSTOM };
+
+      const BG_BACKDROPS = [
+        { id: "checker", label: "OBS Transparent Grid" },
+        { id: "maps/de_mirage.png", label: "Mirage" },
+        { id: "maps/de_inferno.png", label: "Inferno" },
+        { id: "maps/de_dust2.png", label: "Dust2" },
+        { id: "maps/de_nuke.png", label: "Nuke" },
+        { id: "maps/de_ancient.png", label: "Ancient" },
+        { id: "maps/de_anubis.png", label: "Anubis" },
+        { id: "maps/de_train.png", label: "Train" },
+      ];
+
+      function applyBackdrop(boxEl, bgId) {
+        if (bgId === "checker") {
+          boxEl.classList.add("checker");
+        } else {
+          boxEl.classList.remove("checker");
+          boxEl.style.backgroundImage = `url('${bgId}')`;
+        }
+      }
+
+      function renderBgChips(containerId, currentBg, onPick) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = BG_BACKDROPS.map(
+          (b) => `<button type="button" class="st-bg-chip ${b.id === currentBg ? "active" : ""}" data-bgpick="${b.id}">${b.label}</button>`
+        ).join("");
+        el.querySelectorAll("[data-bgpick]").forEach((btn) => {
+          btn.addEventListener("click", () => onPick(btn.getAttribute("data-bgpick")));
+        });
+      }
+
+      function buildVaultUrl() {
+        const p = new URLSearchParams();
+        p.set("nick", (stNickInp.value || thNick.value || "alesssin").trim());
+        p.set("model", activeVaultModel);
+        if (vaultGlow !== "auto") p.set("accent", vaultGlow);
+        const fl = flagByMap[activeVaultModel] || "auto";
+        if (fl !== "auto") p.set("flag", fl);
+        const savedKey = (localStorage.getItem("alesssin_v4_key") || "").trim();
+        if (savedKey) p.set("key", savedKey);
+        return `${window.location.origin}/widget?${p.toString()}`;
+      }
+
+      function buildCustomUrl() {
+        const p = new URLSearchParams();
+        p.set("nick", (stNickInp.value || thNick.value || "alesssin").trim());
+        p.set("model", "custom");
+        const fl = flagByMap.custom || "auto";
+        if (fl !== "auto") p.set("flag", fl);
+        serializeCustomParams(customState, p);
+        const savedKey = (localStorage.getItem("alesssin_v4_key") || "").trim();
+        if (savedKey) p.set("key", savedKey);
+        return `${window.location.origin}/widget?${p.toString()}`;
+      }
+
+      function renderVaultPane() {
+        const playerCountry = (activePlayer?.country || "de").toLowerCase();
+        applyBackdrop(document.getElementById("vault-preview-box"), vaultBg);
+        renderBgChips("vault-bg-sw", vaultBg, (picked) => {
+          vaultBg = picked;
+          renderVaultPane();
+        });
+
+        document.getElementById("vault-grid-10").innerHTML = extraModelsList
+          .map((m) => {
+            const mapFl = flagByMap[m.id] === "auto" ? playerCountry : flagByMap[m.id];
+            const flSrc = flagUrl(mapFl);
+            return `
+              <button type="button" class="map-model-card ${m.id === activeVaultModel ? "active" : ""}" style="background-image:url('${m.mapImg}')" data-vm="${m.id}">
+                <div class="mmc-top">
+                  <span class="mmc-map">${m.mapName}</span>
+                  ${flSrc ? `<img class="flag-png" src="${flSrc}" alt="${mapFl}" />` : ""}
+                </div>
+                <div class="mmc-bot">
+                  <b>${m.name}</b>
+                  <small>${m.tag}</small>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-vm]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeVaultModel = btn.getAttribute("data-vm");
+            const meta = extraModelsList.find((x) => x.id === activeVaultModel);
+            if (meta && vaultBg !== "checker") vaultBg = meta.mapImg;
+            renderVaultPane();
+          });
+        });
+
+        const curFl = flagByMap[activeVaultModel] || "auto";
+        document.getElementById("vault-flags").innerHTML =
+          `<span class="fp-lbl">Flag:</span>` +
+          FLAG_CHOICES.map((f) => {
+            const previewCode = f.code === "auto" ? playerCountry : f.code;
+            const src = flagUrl(previewCode);
+            return `<button type="button" class="flag-btn ${curFl === f.code ? "active" : ""}" data-vfl="${f.code}">${src ? `<img class="flag-png" src="${src}" alt="${f.label}" style="width:16px;height:11.5px" />` : ""}${f.label}</button>`;
+          }).join("");
+        document.querySelectorAll("[data-vfl]").forEach((b) => {
+          b.addEventListener("click", () => {
+            flagByMap[activeVaultModel] = b.getAttribute("data-vfl");
+            renderVaultPane();
+          });
+        });
+
+        document.getElementById("vault-glows").innerHTML = GLOW_SWATCHES.map(
+          (g) => `<button type="button" class="ot-dot ${g.id === vaultGlow ? "active" : ""}" style="background:${g.bg}" title="${g.title}" data-vg="${g.id}"></button>`
+        ).join("");
+        document.querySelectorAll("[data-vg]").forEach((b) => {
+          b.addEventListener("click", () => {
+            vaultGlow = b.getAttribute("data-vg");
+            renderVaultPane();
+          });
+        });
+
+        const vUrl = buildVaultUrl();
+        document.getElementById("vault-url").value = vUrl;
+        document.getElementById("vault-open").href = vUrl;
+        if (activePlayer) {
+          document.getElementById("vault-stage").innerHTML = renderWidget(activePlayer, {
+            model: activeVaultModel,
+            accent: vaultGlow,
+            flag: curFl,
+            previewSample: activePlayer.source !== "v4",
+            sessionBaseElo: activePlayer.elo,
+          });
+        }
+      }
+
+      function syncCustomControlsUI() {
+        document.querySelectorAll("[data-cm-shape]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cm-shape") === customState.shape)
+        );
+        document.querySelectorAll("[data-cm-bdr]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cm-bdr") === customState.bdr)
+        );
+        document.querySelectorAll("[data-cm-font]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cm-font") === customState.font)
+        );
+        document.querySelectorAll("[data-cm-av]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cm-av") === customState.av)
+        );
+        document.querySelectorAll("[data-cm-wl]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cm-wl") === customState.wl)
+        );
+        document.getElementById("cm-op").value = customState.bgOp;
+        document.getElementById("cm-op-lbl").textContent = `${customState.bgOp}%`;
+        document.getElementById("cm-rad").value = customState.rad;
+        document.getElementById("cm-rad-lbl").textContent = `${customState.rad}px`;
+        document.getElementById("cm-sc").value = customState.scale;
+        document.getElementById("cm-sc-lbl").textContent = `${customState.scale}%`;
+        document.getElementById("cm-blur").checked = customState.blur;
+        document.getElementById("cm-col").value = customState.accentHex;
+        document.getElementById("cm-bgcol").value = customState.bgHex;
+        document.getElementById("cm-txtcol").value = customState.textHex;
+        document.getElementById("cm-k-nick").checked = customState.nick;
+        document.getElementById("cm-k-lvl").checked = customState.lvl;
+        document.getElementById("cm-k-dlt").checked = customState.delta;
+        document.getElementById("cm-k-rk").checked = customState.ranks;
+        document.getElementById("cm-k-avg").checked = customState.avg;
+        document.getElementById("cm-k-hs").checked = customState.hs;
+        document.getElementById("cm-k-kd").checked = customState.kd;
+        document.getElementById("cm-k-kr").checked = customState.kr;
+      }
+
+      function renderCustomPane() {
+        const playerCountry = (activePlayer?.country || "de").toLowerCase();
+        applyBackdrop(document.getElementById("cm-preview-box"), cmBg);
+        renderBgChips("cm-bg-sw", cmBg, (picked) => {
+          cmBg = picked;
+          renderCustomPane();
+        });
+        syncCustomControlsUI();
+
+        const curFl = flagByMap.custom || "auto";
+        document.getElementById("cm-flags").innerHTML =
+          `<span class="fp-lbl">Flag:</span>` +
+          FLAG_CHOICES.map((f) => {
+            const previewCode = f.code === "auto" ? playerCountry : f.code;
+            const src = flagUrl(previewCode);
+            return `<button type="button" class="flag-btn ${curFl === f.code ? "active" : ""}" data-cfl="${f.code}">${src ? `<img class="flag-png" src="${src}" alt="${f.label}" style="width:16px;height:11.5px" />` : ""}${f.label}</button>`;
+          }).join("");
+        document.querySelectorAll("[data-cfl]").forEach((b) => {
+          b.addEventListener("click", () => {
+            flagByMap.custom = b.getAttribute("data-cfl");
+            renderCustomPane();
+          });
+        });
+
+        const cUrl = buildCustomUrl();
+        document.getElementById("cm-url").value = cUrl;
+        document.getElementById("cm-open").href = cUrl;
+        if (activePlayer) {
+          document.getElementById("cm-stage").innerHTML = renderWidget(activePlayer, {
+            model: "custom",
+            flag: curFl,
+            custom: customState,
+            previewSample: activePlayer.source !== "v4",
+            sessionBaseElo: activePlayer.elo,
+          });
+        }
+      }
+
+      function openStudio(tabName) {
+        stNickInp.value = thNick.value || "alesssin";
+        studioModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        switchStudioTab(tabName || "vault");
+      }
+
+      function closeStudio() {
+        studioModal.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function switchStudioTab(tabName) {
+        const isCustom = tabName === "custom";
+        document.querySelectorAll("[data-st-tab]").forEach((t) =>
+          t.classList.toggle("active", t.getAttribute("data-st-tab") === (isCustom ? "custom" : "vault"))
+        );
+        document.getElementById("st-pane-vault").hidden = isCustom;
+        document.getElementById("st-pane-custom").hidden = !isCustom;
+        if (isCustom) renderCustomPane();
+        else renderVaultPane();
+      }
+
+      document.querySelectorAll("[data-open-studio]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openStudio(el.getAttribute("data-open-studio"));
+        });
+      });
+      document.querySelectorAll("[data-st-tab]").forEach((t) => {
+        t.addEventListener("click", () => switchStudioTab(t.getAttribute("data-st-tab")));
+      });
+      document.getElementById("st-close").addEventListener("click", closeStudio);
+      studioModal.addEventListener("click", (e) => { if (e.target === studioModal) closeStudio(); });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !studioModal.hidden) closeStudio(); });
+
+      document.getElementById("st-sync").addEventListener("click", async () => {
+        await syncTheatrePlayer(stNickInp.value);
+        renderVaultPane();
+        renderCustomPane();
+      });
+      stNickInp.addEventListener("keydown", async (e) => {
+        if (e.key === "Enter") {
+          await syncTheatrePlayer(stNickInp.value);
+          renderVaultPane();
+          renderCustomPane();
+        }
+      });
+
+      // Bind all Custom Make interactive controls
+      document.querySelectorAll("[data-cm-shape]").forEach((b) =>
+        b.addEventListener("click", () => { customState.shape = b.getAttribute("data-cm-shape"); renderCustomPane(); })
+      );
+      document.querySelectorAll("[data-cm-bdr]").forEach((b) =>
+        b.addEventListener("click", () => { customState.bdr = b.getAttribute("data-cm-bdr"); renderCustomPane(); })
+      );
+      document.querySelectorAll("[data-cm-font]").forEach((b) =>
+        b.addEventListener("click", () => { customState.font = b.getAttribute("data-cm-font"); renderCustomPane(); })
+      );
+      document.querySelectorAll("[data-cm-av]").forEach((b) =>
+        b.addEventListener("click", () => { customState.av = b.getAttribute("data-cm-av"); renderCustomPane(); })
+      );
+      document.querySelectorAll("[data-cm-wl]").forEach((b) =>
+        b.addEventListener("click", () => { customState.wl = b.getAttribute("data-cm-wl"); renderCustomPane(); })
+      );
+
+      document.getElementById("cm-op").addEventListener("input", (e) => { customState.bgOp = Number(e.target.value); renderCustomPane(); });
+      document.getElementById("cm-rad").addEventListener("input", (e) => { customState.rad = Number(e.target.value); renderCustomPane(); });
+      document.getElementById("cm-sc").addEventListener("input", (e) => { customState.scale = Number(e.target.value); renderCustomPane(); });
+      document.getElementById("cm-blur").addEventListener("change", (e) => { customState.blur = e.target.checked; renderCustomPane(); });
+      document.getElementById("cm-col").addEventListener("input", (e) => { customState.accentHex = e.target.value; renderCustomPane(); });
+      document.getElementById("cm-bgcol").addEventListener("input", (e) => { customState.bgHex = e.target.value; renderCustomPane(); });
+      document.getElementById("cm-txtcol").addEventListener("input", (e) => { customState.textHex = e.target.value; renderCustomPane(); });
+      document.getElementById("cm-zero-bg").addEventListener("click", () => { customState.bgOp = 0; customState.bdr = "none"; renderCustomPane(); });
+
+      const chkMap = [
+        ["cm-k-nick", "nick"], ["cm-k-lvl", "lvl"], ["cm-k-dlt", "delta"], ["cm-k-rk", "ranks"],
+        ["cm-k-avg", "avg"], ["cm-k-hs", "hs"], ["cm-k-kd", "kd"], ["cm-k-kr", "kr"],
+      ];
+      chkMap.forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("change", (e) => { customState[key] = e.target.checked; renderCustomPane(); });
+      });
+
+      const PRESETS = {
+        ghost:   { ...DEFAULT_CUSTOM, shape: "box", bgOp: 0, bdr: "none", accentHex: "#FF5500", wl: "letters" },
+        round:   { ...DEFAULT_CUSTOM, shape: "circle", bgHex: "#0B0E15", bgOp: 84, bdr: "neon", accentHex: "#18DCFF" },
+        crystal: { ...DEFAULT_CUSTOM, shape: "pill", bgHex: "#FFFFFF", bgOp: 12, blur: true, bdr: "thin", accentHex: "#34D399" },
+        twitch:  { ...DEFAULT_CUSTOM, shape: "box", bgHex: "#140D24", bgOp: 90, bdr: "neon", accentHex: "#9146FF", rad: 18 },
+        kick:    { ...DEFAULT_CUSTOM, shape: "bar", bgHex: "#0A150E", bgOp: 90, bdr: "leftblade", accentHex: "#53FC18", rad: 10 },
+        reset:   { ...DEFAULT_CUSTOM },
+      };
+      document.querySelectorAll("[data-preset]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const p = PRESETS[b.getAttribute("data-preset")] || DEFAULT_CUSTOM;
+          customState = { ...p };
+          renderCustomPane();
+        });
+      });
+
+      document.getElementById("vault-copy").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("vault-url").value).catch(() => {});
+        const btn = document.getElementById("vault-copy");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy OBS Link"; }, 1800);
+      });
+      document.getElementById("cm-copy").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("cm-url").value).catch(() => {});
+        const btn = document.getElementById("cm-copy");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Custom OBS Link"; }, 1800);
+      });
       thNick.addEventListener("keydown", (e) => { if (e.key === "Enter") syncTheatrePlayer(); });
       document.getElementById("v4-key-save").addEventListener("click", () => {
         const k = (v4KeyInp.value || "").trim();

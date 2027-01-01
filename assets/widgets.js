@@ -383,9 +383,119 @@
     return `<span class="aw-delta-tag ${cls}">${sign} ELO</span>`;
   }
 
+  const DEFAULT_CUSTOM = {
+    shape: "box",       // box | pill | circle | bar | vertical
+    bgHex: "#0D0F15",   // custom background hex
+    bgOp: 86,           // 0 .. 100 (%)
+    blur: true,         // frosted glass blur
+    accentHex: "#FF5500",
+    textHex: "#FFFFFF",
+    bdr: "neon",        // thin | none | neon | toplaser | leftblade
+    rad: 14,            // 0 .. 40 (px)
+    font: "inter",      // inter | oxanium | chakra | play
+    scale: 100,         // 80 .. 125 (%)
+    av: "circle",       // circle | square | none
+    nick: true,
+    lvl: true,
+    delta: true,
+    avg: true,
+    hs: true,
+    kd: true,
+    kr: true,
+    ranks: true,
+    wl: "rounds",       // rounds | letters | leds | none
+  };
+
+  function cleanHex(v, fallback) {
+    const s = String(v || "").trim();
+    return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fallback;
+  }
+
+  function hexToRgba(hex, alphaPct) {
+    const h = cleanHex(hex, "#0D0F15").slice(1);
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    const a = Math.max(0, Math.min(100, Number(alphaPct))) / 100;
+    return `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`;
+  }
+
+  function serializeCustomParams(cfg, params) {
+    const c = { ...DEFAULT_CUSTOM, ...(cfg || {}) };
+    const p = params || new URLSearchParams();
+    p.set("c_shape", c.shape);
+    p.set("c_bg", cleanHex(c.bgHex, "#0D0F15").slice(1));
+    p.set("c_op", String(Math.round(Number(c.bgOp ?? 86))));
+    p.set("c_blur", c.blur ? "1" : "0");
+    p.set("c_col", cleanHex(c.accentHex, "#FF5500").slice(1));
+    p.set("c_txt", cleanHex(c.textHex, "#FFFFFF").slice(1));
+    p.set("c_bdr", c.bdr);
+    p.set("c_rad", String(Math.round(Number(c.rad ?? 14))));
+    p.set("c_font", c.font);
+    if (Number(c.scale) && Number(c.scale) !== 100) p.set("c_sc", String(Math.round(Number(c.scale))));
+    p.set("c_av", c.av);
+    if (!c.nick) p.set("c_nick", "0");
+    if (!c.lvl) p.set("c_lvl", "0");
+    if (!c.delta) p.set("c_dlt", "0");
+    if (!c.avg) p.set("c_avg", "0");
+    if (!c.hs) p.set("c_hs", "0");
+    if (!c.kd) p.set("c_kd", "0");
+    if (!c.kr) p.set("c_kr", "0");
+    if (!c.ranks) p.set("c_rk", "0");
+    p.set("c_wl", c.wl);
+    return p;
+  }
+
+  function parseCustomParams(params) {
+    if (!params) return { ...DEFAULT_CUSTOM };
+    const g = (k) => params.get(k);
+    const shape = ["box", "pill", "circle", "bar", "vertical"].includes(g("c_shape")) ? g("c_shape") : DEFAULT_CUSTOM.shape;
+    const bgHex = g("c_bg") ? cleanHex(`#${g("c_bg")}`, DEFAULT_CUSTOM.bgHex) : DEFAULT_CUSTOM.bgHex;
+    const bgOp = g("c_op") !== null ? Math.max(0, Math.min(100, Number(g("c_op")))) : DEFAULT_CUSTOM.bgOp;
+    const blur = g("c_blur") !== null ? g("c_blur") !== "0" : DEFAULT_CUSTOM.blur;
+    const accentHex = g("c_col") ? cleanHex(`#${g("c_col")}`, DEFAULT_CUSTOM.accentHex) : DEFAULT_CUSTOM.accentHex;
+    const textHex = g("c_txt") ? cleanHex(`#${g("c_txt")}`, DEFAULT_CUSTOM.textHex) : DEFAULT_CUSTOM.textHex;
+    const bdr = ["thin", "none", "neon", "toplaser", "leftblade"].includes(g("c_bdr")) ? g("c_bdr") : DEFAULT_CUSTOM.bdr;
+    const rad = g("c_rad") !== null ? Math.max(0, Math.min(44, Number(g("c_rad")))) : DEFAULT_CUSTOM.rad;
+    const font = ["inter", "oxanium", "chakra", "play"].includes(g("c_font")) ? g("c_font") : DEFAULT_CUSTOM.font;
+    const scale = g("c_sc") !== null ? Math.max(75, Math.min(130, Number(g("c_sc")))) : 100;
+    const av = ["circle", "square", "none"].includes(g("c_av")) ? g("c_av") : DEFAULT_CUSTOM.av;
+    const wl = ["rounds", "letters", "leds", "none"].includes(g("c_wl")) ? g("c_wl") : DEFAULT_CUSTOM.wl;
+    return {
+      shape,
+      bgHex,
+      bgOp,
+      blur,
+      accentHex,
+      textHex,
+      bdr,
+      rad,
+      font,
+      scale,
+      av,
+      nick: g("c_nick") !== "0",
+      lvl: g("c_lvl") !== "0",
+      delta: g("c_dlt") !== "0",
+      avg: g("c_avg") !== "0",
+      hs: g("c_hs") !== "0",
+      kd: g("c_kd") !== "0",
+      kr: g("c_kr") !== "0",
+      ranks: g("c_rk") !== "0",
+      wl,
+    };
+  }
+
+  function renderWlLeds(wl) {
+    if (!wl || !wl.length) return "";
+    return `<div class="aw-wl-leds">${wl
+      .map((r) => `<span class="${r === "W" ? "w" : "l"}">${r}</span>`)
+      .join("")}</div>`;
+  }
+
   function renderWidget(data, opts) {
+    const isCustomModel = opts?.model === "custom";
     const meta = resolveModelMeta(opts?.model || "probox");
-    const model = meta.id;
+    const model = isCustomModel ? "custom" : meta.id;
     const lvl = Math.max(1, Math.min(10, Number(data.skillLevel || 1)));
     const eloNum = Number(data.elo || 0);
     const eloFmt = eloNum.toLocaleString();
@@ -410,6 +520,156 @@
     const wlRounds = renderWlRounds(st.wl);
     const wlClean = renderWlClean(st.wl);
     const deltaHtml = renderDeltaTag(st.delta);
+
+    if (model === "custom") {
+      const c = { ...DEFAULT_CUSTOM, ...(opts?.custom || {}) };
+      const bgRgba = hexToRgba(c.bgHex, c.bgOp);
+      const acc = cleanHex(c.accentHex, "#FF5500");
+      const txt = cleanHex(c.textHex, "#FFFFFF");
+      const radPx = `${Math.max(0, Math.min(44, Number(c.rad || 14)))}px`;
+      const scaleNum = Math.max(75, Math.min(130, Number(c.scale || 100))) / 100;
+      const scaleStyle = scaleNum !== 1 ? `transform:scale(${scaleNum.toFixed(2)});` : "";
+      const styleVars = `--cm-accent:${acc};--cm-text:${txt};--cm-bg:${bgRgba};--cm-radius:${radPx};${scaleStyle}`;
+      const blurCls = c.blur && Number(c.bgOp) > 0 ? "cm-blur" : "";
+      const clearShadowCls = Number(c.bgOp) <= 30 ? "cm-clear-shadow" : "";
+
+      const avHtml =
+        c.av === "none"
+          ? ""
+          : `<img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" style="width:36px;height:36px;border-radius:${c.av === "circle" ? "50%" : "9px"};border-color:${acc}" />`;
+      const nickHtml = c.nick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : "";
+      const crestHtml = c.lvl ? `<img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />` : "";
+      const dltHtml = c.delta ? deltaHtml : "";
+      const rkHtml = c.ranks ? rk.inlineHtml : "";
+      const wlHtml =
+        c.wl === "none"
+          ? ""
+          : c.wl === "letters"
+            ? wlClean
+            : c.wl === "leds"
+              ? renderWlLeds(st.wl)
+              : wlRounds;
+
+      const enabledStats = [];
+      if (c.avg) enabledStats.push({ k: "AVG", v: st.avg, cls: "" });
+      if (c.hs) enabledStats.push({ k: "HS", v: st.hs, cls: "" });
+      if (c.kd) enabledStats.push({ k: "K/D", v: st.kd, cls: st.kdCls });
+      if (c.kr) enabledStats.push({ k: "K/R", v: st.kr, cls: "" });
+
+      // Custom Shape: CIRCLE (256x256 Pure Round Disc)
+      if (c.shape === "circle") {
+        const r = 120;
+        const circ = Number((2 * Math.PI * r).toFixed(1));
+        const offset = Number((circ - (progPct / 100) * circ).toFixed(1));
+        return `
+          <div class="aw-card aw-m-custom cm-shape-circle ${blurCls} ${clearShadowCls} ${flashCls}" data-bdr="${esc(c.bdr)}" data-font="${esc(c.font)}" style="${styleVars}">
+            <svg class="aw-orb-svg" viewBox="0 0 256 256" style="width:256px;height:256px">
+              <circle cx="128" cy="128" r="${r}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5"></circle>
+              <circle cx="128" cy="128" r="${r}" fill="none" stroke="${acc}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+            </svg>
+            <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:162px">
+              ${avHtml ? `<img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" style="width:24px;height:24px;border-radius:${c.av === "circle" ? "50%" : "6px"};border-color:${acc}" />` : crestHtml}
+              ${c.nick ? `<span class="aw-nick" style="font-size:14px;max-width:120px">${esc(data.nickname)}</span>` : ""}
+            </div>
+            <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px">
+              ${avHtml && c.lvl ? `<img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:25px;height:25px" />` : ""}
+              <span class="aw-elo-num" style="font-size:29px">${eloFmt}</span>
+            </div>
+            ${
+              enabledStats.length
+                ? `<div class="aw-orb-equator" style="width:206px;grid-template-columns:repeat(${enabledStats.length},1fr)">${enabledStats
+                    .map((x) => `<div class="aw-orb-eq-col"><span>${x.k}</span><b class="${x.cls}">${esc(x.v)}</b></div>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${rkHtml ? `<div class="aw-orb-ranks">${rkHtml}</div>` : ""}
+            ${wlHtml ? `<div class="aw-orb-south">${wlHtml}</div>` : ""}
+          </div>
+        `;
+      }
+
+      // Custom Shape: PILL or BAR (Horizontal Single-Row)
+      if (c.shape === "pill" || c.shape === "bar") {
+        return `
+          <div class="aw-card aw-m-custom cm-shape-${c.shape} ${blurCls} ${clearShadowCls} ${flashCls}" data-bdr="${esc(c.bdr)}" data-font="${esc(c.font)}" style="${styleVars}">
+            <div style="display:inline-flex;align-items:center;gap:9px;flex-shrink:0">
+              ${avHtml}
+              ${nickHtml}
+              ${dltHtml}
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:7px;flex-shrink:0">
+              <span class="aw-elo-num" style="font-size:22px">${eloFmt}</span>
+              ${crestHtml}
+            </div>
+            ${
+              enabledStats.length
+                ? `<span class="aw-tk-sep"></span><div style="display:inline-flex;align-items:center;gap:14px;flex-shrink:0">${enabledStats
+                    .map((x) => `<div style="text-align:center"><span class="aw-stat-lbl" style="margin-bottom:1px">${x.k}</span><b class="aw-stat-val ${x.cls}" style="font-size:14px">${esc(x.v)}</b></div>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${rkHtml ? `<span class="aw-tk-sep"></span>${rkHtml}` : ""}
+            ${wlHtml ? `<span class="aw-tk-sep"></span>${wlHtml}` : ""}
+          </div>
+        `;
+      }
+
+      // Custom Shape: VERTICAL (Webcam Sidebar)
+      if (c.shape === "vertical") {
+        return `
+          <div class="aw-card aw-m-custom cm-shape-vertical ${blurCls} ${clearShadowCls} ${flashCls}" data-bdr="${esc(c.bdr)}" data-font="${esc(c.font)}" style="${styleVars}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:inline-flex;align-items:center;gap:9px;min-width:0">
+                ${avHtml}
+                ${c.nick ? `<span class="aw-nick" style="font-size:15.5px;max-width:110px">${esc(data.nickname)}</span>` : ""}
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0">
+                <span class="aw-elo-num" style="font-size:21px">${eloFmt}</span>
+                ${crestHtml}
+              </div>
+            </div>
+            ${dltHtml || rkHtml ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">${rkHtml}${dltHtml}</div>` : ""}
+            ${
+              enabledStats.length
+                ? `<div class="cm-vert-list">${enabledStats
+                    .map((x) => `<div class="cm-vert-item"><span>${x.k}</span><b class="${x.cls}">${esc(x.v)}</b></div>`)
+                    .join("")}</div>`
+                : ""
+            }
+            ${wlHtml ? `<div style="display:flex;justify-content:center">${wlHtml}</div>` : ""}
+          </div>
+        `;
+      }
+
+      // Default Custom Shape: BOX
+      return `
+        <div class="aw-card aw-m-custom cm-shape-box ${blurCls} ${clearShadowCls} ${flashCls}" data-bdr="${esc(c.bdr)}" data-font="${esc(c.font)}" style="${styleVars}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <div style="display:inline-flex;align-items:center;gap:9px;min-width:0">
+              ${avHtml}
+              ${c.nick ? `<span class="aw-nick" style="font-size:18.5px">${esc(data.nickname)}</span>` : ""}
+              ${dltHtml}
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0">
+              <span class="aw-elo-num" style="font-size:26px">${eloFmt}</span>
+              ${crestHtml}
+            </div>
+          </div>
+          ${
+            enabledStats.length
+              ? `<div class="cm-stats-row">${enabledStats
+                  .map((x) => `<div style="text-align:center"><span class="aw-stat-lbl">${x.k}</span><b class="aw-stat-val ${x.cls}">${esc(x.v)}</b></div>`)
+                  .join("")}</div>`
+              : ""
+          }
+          ${
+            rkHtml || wlHtml
+              ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:16px">${rkHtml}${wlHtml}</div>`
+              : ""
+          }
+        </div>
+      `;
+    }
 
     // 1. APEX CARBON PRO (Mirage — Classic Dark-Matte Pro Rectangle)
     if (model === "probox") {
@@ -887,6 +1147,9 @@
   window.ALESSSIN_WIDGETS = {
     MODELS: WIDGET_MODELS,
     LEVEL_FILES,
+    DEFAULT_CUSTOM,
+    serializeCustomParams,
+    parseCustomParams,
     fetchLiveElo,
     renderWidget,
     getLevelProgressPct,
