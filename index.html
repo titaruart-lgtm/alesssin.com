@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALESSSIN — The Competitive Layer for FACEIT CS2</title>
+    <title>ALESSSIN — Command Every FACEIT CS2 Match &amp; Stream</title>
     <meta
       name="description"
-      content="alesssin.com — Original competitive tools for FACEIT CS2: Chrome Extension with Premade Stack Detection, Smart 7-Map Veto, Live EU/Country Rank Scout, and OBS Stream Overlays."
+      content="alesssin.com — Premium FACEIT CS2 Chrome Extension (Premade Stack Detector, Real Last-30 Stats, Smart 7-Map Veto), Live EU/Country Rank Scout, and Transparent OBS Stream Overlays."
     />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,64 +18,41 @@
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       /* =====================================================================
-         BRIGHT LUMINOUS TITANIUM DEFAULT + WARM SLATE-GUNMETAL MODE
-         Zero pitch-black void. 100% original ALESSSIN design language.
+         ALESSSIN — LUMINOUS HIGH-CONTRAST DARK GRAPHITE DESIGN SYSTEM
+         Dark enough to feel pure esports; bright & crisp enough that every
+         border, image, card, and stat is 100% legible and unmistakable.
          ===================================================================== */
-      :root,
-      html[data-theme="light"] {
-        --bg: #F3F2EE;
-        --bg-alt: #EAE8E1;
-        --surface: #FFFFFF;
-        --surface-2: #F8F7F4;
-        --ink: #121317;
-        --ink-2: #383B45;
-        --muted: #686D7C;
-        --border: rgba(18, 19, 23, 0.1);
-        --border-strong: rgba(18, 19, 23, 0.18);
-        --orange: #FF5500;
-        --orange-hi: #FF6B1A;
-        --orange-soft: rgba(255, 85, 0, 0.1);
-        --green: #12B76A;
-        --shadow-sm: 0 4px 14px rgba(18, 19, 23, 0.05);
-        --shadow-md: 0 16px 40px rgba(18, 19, 23, 0.08);
-        --shadow-lg: 0 28px 70px rgba(18, 19, 23, 0.14);
-        --nav-bg: rgba(255, 255, 255, 0.86);
-        --grid-line: rgba(18, 19, 23, 0.045);
-      }
-
-      /* Optional Medium-Bright Gunmetal (NOT pitch black!) */
-      html[data-theme="gunmetal"] {
-        --bg: #22252E;
-        --bg-alt: #1C1F27;
-        --surface: #2B2F3A;
-        --surface-2: #323744;
-        --ink: #F7F8FA;
-        --ink-2: #D5D9E4;
-        --muted: #A2A9BC;
-        --border: rgba(255, 255, 255, 0.12);
-        --border-strong: rgba(255, 255, 255, 0.22);
-        --orange: #FF5E0E;
-        --orange-hi: #FF772E;
-        --orange-soft: rgba(255, 94, 14, 0.16);
+      :root {
+        --bg: #17191F;
+        --bg-2: #1D2028;
+        --card: #232731;
+        --card-hi: #2B303C;
+        --card-glass: rgba(38, 43, 54, 0.84);
+        --line: rgba(255, 255, 255, 0.13);
+        --line-hi: rgba(255, 255, 255, 0.24);
+        --text: #FFFFFF;
+        --text-2: #DCE0EC;
+        --muted: #A6AEBF;
+        --orange: #FF5C0A;
+        --orange-hi: #FF782E;
+        --amber: #FFB547;
         --green: #2ED573;
-        --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.18);
-        --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.26);
-        --shadow-lg: 0 30px 75px rgba(0, 0, 0, 0.38);
-        --nav-bg: rgba(43, 47, 58, 0.88);
-        --grid-line: rgba(255, 255, 255, 0.04);
+        --red: #FF4D5E;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; }
       body {
-        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(980px 480px at 50% -6%, rgba(255, 96, 16, 0.22), transparent 68%),
+          radial-gradient(760px 460px at 90% 18%, rgba(255, 170, 55, 0.1), transparent 70%),
+          var(--bg);
+        color: var(--text);
         line-height: 1.55;
         font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
-        transition: background 0.22s ease, color 0.22s ease;
       }
       h1, h2, h3, .disp { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; }
       a { color: inherit; text-decoration: none; }
@@ -84,21 +61,21 @@
       .wrap {
         max-width: 1220px;
         margin: 0 auto;
-        padding: 0 28px;
+        padding: 0 26px;
       }
 
-      /* ===== STICKY ARCHITECTURAL HEADER ===== */
-      .header-outer {
+      /* ===== STICKY GLASS COMMAND HEADER ===== */
+      .header-shell {
         position: sticky;
         top: 0;
         z-index: 90;
-        background: var(--nav-bg);
+        background: rgba(23, 25, 31, 0.84);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--line);
       }
       .header-in {
-        height: 68px;
+        height: 70px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -111,76 +88,76 @@
         cursor: pointer;
       }
       .brand img {
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
         border-radius: 9px;
-        box-shadow: 0 4px 14px rgba(255, 85, 0, 0.28);
+        box-shadow: 0 4px 18px rgba(255, 92, 10, 0.4);
       }
-      .brand-name {
+      .brand-txt b {
         font-family: "Space Grotesk", sans-serif;
         font-size: 18px;
         font-weight: 700;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
+        display: block;
+        line-height: 1.05;
       }
-      .brand-ver {
+      .brand-txt span {
         font-size: 10px;
-        font-weight: 800;
-        padding: 2px 7px;
-        border-radius: 99px;
-        background: var(--orange-soft);
-        color: var(--orange);
+        font-weight: 700;
+        color: var(--amber);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
       }
 
-      .nav-seg {
+      .nav-pills {
         display: flex;
         align-items: center;
         gap: 4px;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--line);
         padding: 4px;
-        border-radius: 11px;
+        border-radius: 12px;
       }
-      .nav-tab {
+      .nav-btn {
         background: transparent;
         border: none;
-        color: var(--muted);
+        color: var(--text-2);
         font-size: 12.5px;
         font-weight: 700;
-        padding: 7px 14px;
-        border-radius: 8px;
+        padding: 8px 15px;
+        border-radius: 9px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: all 0.16s ease;
       }
-      .nav-tab:hover { color: var(--ink); }
-      .nav-tab.active {
-        background: var(--surface);
-        color: var(--ink);
-        box-shadow: var(--shadow-sm);
+      .nav-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+      .nav-btn.active {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--orange-hi) 100%);
+        color: #FFFFFF;
+        box-shadow: 0 4px 14px rgba(255, 92, 10, 0.35);
       }
-      @media (max-width: 900px) { .nav-seg { display: none; } }
+      @media (max-width: 920px) { .nav-pills { display: none; } }
 
-      .hdr-actions {
+      .hdr-right {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
       }
-      .icon-chip {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--ink);
+      .lang-chip {
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: #FFFFFF;
         height: 38px;
-        padding: 0 11px;
-        border-radius: 9px;
+        padding: 0 12px;
+        border-radius: 10px;
         font-size: 11.5px;
         font-weight: 800;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: var(--shadow-sm);
         transition: border-color 0.15s ease;
       }
-      .icon-chip:hover { border-color: var(--border-strong); }
+      .lang-chip:hover { border-color: var(--line-hi); }
 
       .btn {
         display: inline-flex;
@@ -188,8 +165,8 @@
         justify-content: center;
         gap: 8px;
         font-size: 13px;
-        font-weight: 700;
-        padding: 10px 18px;
+        font-weight: 800;
+        padding: 11px 20px;
         border-radius: 10px;
         border: 1px solid transparent;
         cursor: pointer;
@@ -197,273 +174,465 @@
         white-space: nowrap;
       }
       .btn:active { transform: translateY(1px); }
-      .btn-orange {
-        background: var(--orange);
+      .btn-ember {
+        background: linear-gradient(180deg, #FF7124 0%, #F25300 100%);
         color: #FFFFFF;
-        box-shadow: 0 8px 22px rgba(255, 85, 0, 0.28);
+        box-shadow: 0 8px 24px rgba(255, 92, 10, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       }
-      .btn-orange:hover { background: var(--orange-hi); }
-      .btn-surface {
-        background: var(--surface);
-        color: var(--ink);
-        border-color: var(--border-strong);
-        box-shadow: var(--shadow-sm);
+      .btn-ember:hover { filter: brightness(1.08); box-shadow: 0 10px 30px rgba(255, 92, 10, 0.5); }
+      .btn-slate {
+        background: var(--card-hi);
+        color: #FFFFFF;
+        border-color: var(--line-hi);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       }
-      .btn-surface:hover { border-color: var(--orange); }
+      .btn-slate:hover { background: #343A48; border-color: rgba(255, 255, 255, 0.36); }
 
-      /* PAGES */
-      .view-pane { display: none; }
-      .view-pane.active { display: block; animation: rise 0.22s ease; }
-      @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+      /* VIEW PANES */
+      .pane { display: none; }
+      .pane.active { display: block; animation: fadeUp 0.22s ease; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-      /* ===== ORIGINAL SPLIT-STAGE HERO ===== */
+      /* ===== PANORAMIC SHOWROOM HERO ===== */
       .hero {
         position: relative;
-        padding: 64px 0 72px;
-        border-bottom: 1px solid var(--border);
-        background:
-          radial-gradient(650px 380px at 15% 10%, rgba(255, 85, 0, 0.12), transparent 70%),
-          radial-gradient(600px 420px at 85% 40%, rgba(255, 145, 0, 0.1), transparent 70%),
-          linear-gradient(var(--grid-line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-        background-size: auto, auto, 44px 44px, 44px 44px;
+        padding: 58px 0 68px;
+        border-bottom: 1px solid var(--line);
       }
-      .hero-grid {
+      .hero-top-grid {
         display: grid;
-        grid-template-columns: 1.02fr 0.98fr;
-        gap: 48px;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
         align-items: center;
+        margin-bottom: 46px;
       }
-      @media (max-width: 1020px) { .hero-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 980px) { .hero-top-grid { grid-template-columns: 1fr; } }
 
-      .eyebrow {
+      .status-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: var(--surface);
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-sm);
-        padding: 5px 13px;
+        padding: 6px 13px;
         border-radius: 999px;
+        background: rgba(255, 92, 10, 0.14);
+        border: 1px solid rgba(255, 130, 60, 0.42);
+        color: #FFB285;
         font-size: 11.5px;
         font-weight: 800;
-        color: var(--ink-2);
-        margin-bottom: 20px;
+        letter-spacing: 0.04em;
+        margin-bottom: 18px;
       }
-      .eyebrow i {
-        width: 8px;
-        height: 8px;
+      .status-badge i {
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         background: var(--green);
+        box-shadow: 0 0 10px var(--green);
       }
 
       .hero h1 {
-        font-size: clamp(38px, 4.7vw, 60px);
+        font-size: clamp(36px, 4.6vw, 58px);
         font-weight: 700;
-        line-height: 1.03;
-        letter-spacing: -0.035em;
-        margin-bottom: 18px;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin-bottom: 16px;
       }
       .hero h1 span {
-        color: var(--orange);
+        background: linear-gradient(95deg, #FF7326 0%, #FFC561 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       .hero-lead {
         font-size: 16px;
-        color: var(--muted);
-        max-width: 520px;
-        margin-bottom: 24px;
-        line-height: 1.6;
-      }
-
-      /* Live Instant Search Bar right inside Hero */
-      .hero-search-card {
-        background: var(--surface);
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-md);
-        border-radius: 14px;
-        padding: 8px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        max-width: 510px;
-        margin-bottom: 12px;
-      }
-      .hero-search-card input {
-        flex: 1;
-        border: none;
-        background: transparent;
-        color: var(--ink);
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 8px 10px;
-        outline: none;
-      }
-      .quick-picks {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-        font-size: 11.5px;
-        color: var(--muted);
+        color: var(--text-2);
+        max-width: 550px;
         margin-bottom: 26px;
+        line-height: 1.62;
       }
-      .qp-btn {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--ink-2);
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 9px;
-        border-radius: 99px;
-        cursor: pointer;
-      }
-      .qp-btn:hover { border-color: var(--orange); color: var(--orange); }
 
-      .hero-btns {
+      .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
+        margin-bottom: 22px;
       }
 
-      /* Right Hero Layered Visual Stage */
-      .stage-collage {
-        position: relative;
-        padding: 16px 0 28px;
+      .trust-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--muted);
       }
-      .stage-window {
-        border-radius: 18px;
-        overflow: hidden;
-        background: #16181D;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: var(--shadow-lg);
+      .trust-strip b { color: #FFFFFF; }
+
+      /* Right Hero Interactive Live FACEIT Quick-Scout Card */
+      .quick-scout-deck {
+        background: linear-gradient(160deg, #2A2F3C 0%, #20242E 100%);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42), 0 0 40px rgba(255, 92, 10, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
       }
-      .sw-bar {
-        height: 36px;
-        padding: 0 14px;
-        background: #1E2028;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      .qsd-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 11px;
-        font-weight: 700;
-        color: #A6ADBE;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
       }
-      .sw-dots { display: flex; gap: 6px; }
-      .sw-dots i { width: 9px; height: 9px; border-radius: 50%; background: #3A3F4E; }
-      .sw-dots i:first-child { background: #FF5F56; }
-      .sw-dots i:nth-child(2) { background: #FFBD2E; }
-      .sw-dots i:nth-child(3) { background: #27C93F; }
-      .stage-window img {
+      .qsd-head span:last-child { color: var(--green); }
+
+      .qsd-search {
+        display: flex;
+        gap: 8px;
+      }
+      .qsd-search input {
+        flex: 1;
+        background: #171A21;
+        border: 1px solid var(--line-hi);
+        border-radius: 10px;
+        padding: 10px 13px;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        outline: none;
+      }
+      .qsd-search input:focus { border-color: var(--orange-hi); }
+
+      .qsd-chips {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .qsd-chip {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--line);
+        color: var(--text-2);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 99px;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+      .qsd-chip:hover, .qsd-chip.active {
+        background: rgba(255, 92, 10, 0.22);
+        border-color: var(--orange-hi);
+        color: #FFFFFF;
+      }
+
+      .qsd-card {
+        background:
+          radial-gradient(200px 110px at 0% 50%, rgba(255, 92, 10, 0.22), transparent 80%),
+          #1A1D25;
+        border: 1px solid var(--line-hi);
+        border-radius: 14px;
+        padding: 15px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .qsd-av {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 2px solid var(--orange-hi);
+        flex-shrink: 0;
+      }
+      .qsd-lvl { width: 38px; height: 38px; margin-left: auto; flex-shrink: 0; }
+
+      /* Panoramic Illuminated Match Room Cockpit */
+      .cockpit-shell {
+        background: linear-gradient(180deg, #272B36 0%, #1E222B 100%);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 28px 75px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 92, 10, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        border-radius: 22px;
+        padding: 18px;
+      }
+      .cockpit-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 820px) { .cockpit-tabs { grid-template-columns: repeat(2, 1fr); } }
+      .cp-tab {
+        background: rgba(23, 25, 31, 0.72);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        text-align: left;
+        color: var(--text-2);
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .cp-tab:hover { border-color: var(--line-hi); color: #FFFFFF; }
+      .cp-tab.active {
+        background: linear-gradient(135deg, rgba(255, 92, 10, 0.24), rgba(255, 92, 10, 0.07));
+        border-color: var(--orange-hi);
+        color: #FFFFFF;
+      }
+      .cp-tab small {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--amber);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+      .cp-tab b { font-size: 13.5px; display: block; }
+
+      .cockpit-screen {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: #14161B;
+      }
+      .cockpit-screen img {
         display: block;
         width: 100%;
         height: auto;
       }
-
-      /* Floating Live Player Telemetry Card overlapping bottom-left of window */
-      .float-player-card {
-        position: absolute;
-        left: -18px;
-        bottom: 0;
-        background: var(--surface);
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-lg);
-        border-radius: 15px;
-        padding: 13px 16px;
+      .cockpit-foot {
+        margin-top: 14px;
+        padding: 4px 6px 0;
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
-        min-width: 265px;
+        font-size: 13.5px;
+        color: var(--text-2);
       }
-      @media (max-width: 640px) {
-        .float-player-card { position: relative; left: 0; margin-top: 12px; }
-      }
-      .fp-av {
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 2.5px solid var(--orange);
-      }
-      .fp-lvl { width: 32px; height: 32px; margin-left: auto; }
 
-      .float-veto-pill {
-        position: absolute;
-        right: -12px;
-        top: -4px;
-        background: #171920;
-        color: #FFFFFF;
-        border: 1px solid rgba(255, 85, 0, 0.45);
-        box-shadow: var(--shadow-md);
-        border-radius: 12px;
-        padding: 9px 14px;
-        font-size: 11.5px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      /* ===== SECTIONS ===== */
+      .sec { padding: 74px 0; }
+      .sec-alt {
+        background: var(--bg-2);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
       }
-      @media (max-width: 640px) { .float-veto-pill { display: none; } }
-
-      /* ===== LIVE HORIZONTAL LEADERBOARD & PRO EXPLORER ===== */
-      .sec { padding: 72px 0; }
-      .sec-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-      .sec-head-row {
+      .sec-head {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 18px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
       }
       .kicker {
         font-size: 11.5px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--orange);
+        letter-spacing: 0.11em;
+        color: var(--amber);
         margin-bottom: 6px;
       }
-      .sec-head-row h2 {
+      .sec-head h2 {
         font-size: clamp(26px, 3.2vw, 36px);
         font-weight: 700;
         letter-spacing: -0.025em;
-        line-height: 1.12;
       }
-      .sec-head-row p {
+      .sec-head p {
         font-size: 14.5px;
         color: var(--muted);
         max-width: 520px;
       }
 
-      .pro-explorer-grid {
+      /* ===== 3 VIVID CS2 BANNER PRODUCT CARDS ===== */
+      .pillars-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 960px) { .pillars-3 { grid-template-columns: 1fr; } }
+
+      .pillar-card {
+        background: var(--card);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .pillar-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--orange-hi);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 92, 10, 0.16);
+      }
+      .pc-art {
+        height: 155px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .pc-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(18, 20, 26, 0.12) 0%, rgba(35, 39, 49, 0.96) 100%);
+      }
+      .pc-pill {
+        position: relative;
+        z-index: 2;
+        background: rgba(20, 22, 28, 0.84);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 4px 11px;
+        border-radius: 99px;
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+      .pc-body {
+        padding: 6px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+      .pc-body h3 { font-size: 21px; font-weight: 700; }
+      .pc-body p { font-size: 13.5px; color: var(--text-2); line-height: 1.58; }
+      .pc-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin: 4px 0 8px;
+      }
+      .pc-list li::before {
+        content: "✦";
+        color: var(--orange-hi);
+        margin-right: 8px;
+      }
+      .pc-foot { margin-top: auto; }
+
+      /* ===== 12-COLUMN HIGH-CONTRAST VISUAL BENTO ===== */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+      }
+      .bento-box {
+        background: var(--card);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        border-radius: 20px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      @media (max-width: 960px) { .span-7, .span-5 { grid-column: span 12; } }
+
+      .bento-box h3 { font-size: 21px; font-weight: 700; }
+      .bento-box p { font-size: 13.5px; color: var(--text-2); }
+
+      /* Graphic A: Premade Stack Roster */
+      .stack-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+      }
+      .sd-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #1B1E26;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .sd-row.p1 { border-left: 4px solid var(--orange-hi); }
+      .sd-row.p2 { border-left: 4px solid #38BDF8; }
+      .sd-tag {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 99px;
+      }
+      .sd-tag.o { background: rgba(255, 92, 10, 0.2); color: #FFA270; }
+      .sd-tag.b { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+
+      /* Graphic B: 7-Map Veto with Real Map Thumbnails */
+      .map-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: auto;
+      }
+      .md-row {
+        display: grid;
+        grid-template-columns: 42px 74px 1fr 62px;
+        align-items: center;
+        gap: 10px;
+        background: #1B1E26;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .md-row img {
+        width: 42px;
+        height: 26px;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+      .md-bar {
+        height: 8px;
+        border-radius: 99px;
+        background: #2C313F;
+        overflow: hidden;
+      }
+      .md-bar span { display: block; height: 100%; border-radius: 99px; }
+
+      /* ===== LIVE CS2 LEADERBOARD CARDS ===== */
+      .pro-4 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 16px;
       }
-      @media (max-width: 1060px) { .pro-explorer-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 560px) { .pro-explorer-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 1040px) { .pro-4 { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 540px) { .pro-4 { grid-template-columns: 1fr; } }
 
-      .exp-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        border-radius: 16px;
+      .pro-tile {
+        background: var(--card);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        border-radius: 18px;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease;
       }
-      .exp-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--orange);
-      }
-      .exp-banner {
-        height: 92px;
+      .pro-tile:hover { transform: translateY(-4px); border-color: var(--orange-hi); }
+      .pt-head {
+        height: 96px;
         background-size: cover;
         background-position: center;
         position: relative;
@@ -472,281 +641,102 @@
         align-items: flex-start;
         justify-content: space-between;
       }
-      .exp-banner::after {
+      .pt-head::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.08));
+        background: linear-gradient(180deg, rgba(15,17,22,0.18), rgba(35,39,49,0.92));
       }
-      .exp-map-tag, .exp-rank-tag {
+      .pt-chip {
         position: relative;
         z-index: 2;
-        background: rgba(18, 19, 23, 0.78);
-        backdrop-filter: blur(6px);
-        color: #FFFFFF;
-        font-size: 10px;
-        font-weight: 800;
+        background: rgba(18, 20, 26, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         padding: 3px 9px;
         border-radius: 99px;
-      }
-      .exp-rank-tag { color: #FFB347; }
-
-      .exp-body {
-        padding: 0 16px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .exp-profile-row {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        margin-top: -24px;
-        position: relative;
-        z-index: 3;
-      }
-      .exp-av {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        object-fit: cover;
-        border: 3px solid var(--surface);
-        box-shadow: var(--shadow-sm);
-        background: #222;
-      }
-      .exp-lvl { width: 32px; height: 32px; }
-      .exp-name { font-size: 16px; font-weight: 800; }
-      .exp-elo-bar {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px 11px;
-      }
-      .exp-elo-bar b { font-family: "Space Grotesk", sans-serif; font-size: 20px; color: var(--orange); }
-      .exp-elo-bar span { font-size: 11px; font-weight: 700; color: var(--muted); }
-      .exp-btns { display: flex; gap: 6px; }
-      .exp-btns button {
-        flex: 1;
-        padding: 7px 10px;
-        border-radius: 8px;
-        font-size: 11.5px;
-        font-weight: 700;
-        cursor: pointer;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--ink);
-      }
-      .exp-btns button.pri {
-        background: var(--orange);
-        border-color: var(--orange);
-        color: #FFFFFF;
-      }
-
-      /* ===== 12-COLUMN ASYMMETRIC VISUAL BENTO SUITE ===== */
-      .bento-12 {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 18px;
-      }
-      .b-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        border-radius: 20px;
-        padding: 26px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        overflow: hidden;
-      }
-      .b-span-7 { grid-column: span 7; }
-      .b-span-5 { grid-column: span 5; }
-      @media (max-width: 960px) {
-        .b-span-7, .b-span-5 { grid-column: span 12; }
-      }
-
-      .b-tag {
-        align-self: flex-start;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 4px 10px;
-        border-radius: 99px;
-        background: var(--orange-soft);
-        color: var(--orange);
-      }
-      .b-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-      .b-card p { font-size: 13.5px; color: var(--muted); }
-
-      /* Visual Graphic 1: Interactive Premade Party Roster Diagram */
-      .party-graphic {
-        background: #181A20;
         color: #FFFFFF;
-        border-radius: 14px;
-        padding: 14px;
+      }
+      .pt-body {
+        padding: 0 16px 16px;
         display: flex;
         flex-direction: column;
         gap: 8px;
       }
-      .pg-row {
+      .pt-av-row {
+        margin-top: -26px;
+        position: relative;
+        z-index: 3;
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
-        background: #22252E;
-        border: 1px solid rgba(255,255,255,0.07);
-        border-radius: 9px;
-        padding: 8px 12px;
-        font-size: 12px;
       }
-      .pg-row.stack-a { border-left: 3px solid #FF5500; }
-      .pg-row.stack-b { border-left: 3px solid #38BDF8; }
-      .pg-badge {
-        font-size: 10px;
-        font-weight: 800;
-        padding: 2px 8px;
-        border-radius: 99px;
-      }
-      .pg-badge.orange { background: rgba(255, 85, 0, 0.2); color: #FF8547; }
-      .pg-badge.blue { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
-
-      /* Visual Graphic 2: 7-Map Smart Veto Bars */
-      .veto-graphic {
+      .pt-av {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 2.5px solid var(--orange-hi);
         background: #181A20;
-        color: #FFFFFF;
-        border-radius: 14px;
-        padding: 14px;
+      }
+      .pt-lvl { width: 32px; height: 32px; }
+      .pt-name { font-size: 16px; font-weight: 800; }
+      .pt-elo {
         display: flex;
-        flex-direction: column;
-        gap: 9px;
+        align-items: baseline;
+        justify-content: space-between;
+        background: #1A1D25;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 11px;
       }
-      .vg-item {
-        display: grid;
-        grid-template-columns: 74px 1fr 52px;
-        align-items: center;
-        gap: 10px;
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .vg-track {
-        height: 8px;
-        border-radius: 99px;
-        background: #2B2F3C;
-        overflow: hidden;
-      }
-      .vg-fill { height: 100%; border-radius: 99px; }
+      .pt-elo b { font-family: "Space Grotesk", sans-serif; font-size: 20px; color: var(--amber); }
+      .pt-elo span { font-size: 11px; font-weight: 700; color: var(--muted); }
 
-      /* Visual Graphic 3: QoL Switches & Player Notes */
-      .qol-graphic {
+      /* ===== FAQ & PLATFORMS ===== */
+      .faq-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 9px;
-        margin-top: auto;
-      }
-      .qol-pill {
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        border-radius: 11px;
-        padding: 11px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .qol-dot {
-        width: 32px;
-        height: 18px;
-        border-radius: 99px;
-        background: var(--green);
-        position: relative;
-      }
-      .qol-dot::after {
-        content: "";
-        position: absolute;
-        right: 2px;
-        top: 2px;
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        background: #FFFFFF;
-      }
-
-      /* Visual Graphic 4: Bright CS2 Stream Overlay Banner */
-      .stream-banner-box {
-        position: relative;
-        border-radius: 14px;
-        overflow: hidden;
-        min-height: 148px;
-        background: url("maps/de_mirage.png") center/cover no-repeat;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 14px;
-        padding: 18px 22px;
-        margin-top: auto;
-      }
-      .stream-banner-box::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, rgba(18, 19, 23, 0.82) 0%, rgba(18, 19, 23, 0.45) 100%);
-      }
-      .stream-banner-box > * { position: relative; z-index: 2; }
-
-      /* ===== HORIZONTAL CHANGELOG + 2-COL FAQ ===== */
-      .rel-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
         gap: 16px;
-        margin-bottom: 56px;
+        margin-bottom: 36px;
       }
-      @media (max-width: 860px) { .rel-3 { grid-template-columns: 1fr; } }
-      .rel-box {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
+      @media (max-width: 780px) { .faq-grid { grid-template-columns: 1fr; } }
+      .faq-card {
+        background: var(--card);
+        border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 22px;
-      }
-      .rel-box span {
-        display: inline-block;
-        font-size: 10.5px;
-        font-weight: 800;
-        color: var(--orange);
-        background: var(--orange-soft);
-        padding: 3px 9px;
-        border-radius: 99px;
-        margin-bottom: 10px;
-      }
-      .rel-box h4 { font-size: 17px; margin-bottom: 6px; }
-      .rel-box p { font-size: 13px; color: var(--muted); }
-
-      .faq-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      @media (max-width: 780px) { .faq-2 { grid-template-columns: 1fr; } }
-      .faq-box {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
         padding: 20px 22px;
       }
-      .faq-box h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-      .faq-box p { font-size: 13px; color: var(--muted); }
+      .faq-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+      .faq-card p { font-size: 13px; color: var(--text-2); }
 
-      /* ===== SUBPAGES (EXTENSION / WIDGETS / SCOUT) ===== */
+      .plat-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      @media (max-width: 720px) { .plat-4 { grid-template-columns: repeat(2, 1fr); } }
+      .plat-tile {
+        height: 70px;
+        background: var(--card);
+        border: 1px solid var(--line-hi);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      /* ===== SUBPAGES (WIDGETS / EXTENSION / SCOUT) ===== */
       .sub-pad { padding: 48px 0 72px; }
-      .panel-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-md);
+      .sub-panel {
+        background: var(--card);
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36);
         border-radius: 20px;
         padding: 26px;
         display: flex;
@@ -758,7 +748,7 @@
         font-size: 11px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.08em;
         color: var(--muted);
         margin-bottom: 7px;
       }
@@ -766,30 +756,30 @@
       .inp-row input {
         flex: 1;
         min-width: 220px;
-        background: var(--surface-2);
-        border: 1px solid var(--border-strong);
-        color: var(--ink);
+        background: #171A21;
+        border: 1px solid var(--line-hi);
+        color: #FFFFFF;
         font-family: inherit;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 700;
         padding: 11px 14px;
         border-radius: 10px;
         outline: none;
       }
-      .inp-row input:focus { border-color: var(--orange); }
+      .inp-row input:focus { border-color: var(--orange-hi); }
 
       .m-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
       @media (max-width: 820px) { .m-grid-8 { grid-template-columns: repeat(2, 1fr); } }
       .m-btn {
-        background: var(--surface-2);
-        border: 1px solid var(--border);
+        background: #1A1D25;
+        border: 1px solid var(--line);
         border-radius: 11px;
         padding: 11px 13px;
         text-align: left;
-        color: var(--ink);
+        color: #FFFFFF;
         cursor: pointer;
       }
-      .m-btn.active { border-color: var(--orange); background: var(--orange-soft); }
+      .m-btn.active { border-color: var(--orange-hi); background: rgba(255, 92, 10, 0.18); }
       .m-btn b { display: block; font-size: 13px; }
       .m-btn span { font-size: 11px; color: var(--muted); }
 
@@ -798,9 +788,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        color: var(--ink);
+        background: #1A1D25;
+        border: 1px solid var(--line);
+        color: var(--text-2);
         padding: 7px 12px;
         border-radius: 9px;
         font-size: 12px;
@@ -810,22 +800,17 @@
       .c-pill input { accent-color: var(--orange); }
       .c-pill.active { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
 
-      .st-stage-wrap {
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid var(--border-strong);
-      }
+      .st-stage-wrap { border-radius: 14px; overflow: hidden; border: 1px solid var(--line-hi); }
       .st-stage-head {
         padding: 10px 16px;
-        background: var(--surface-2);
-        border-bottom: 1px solid var(--border);
+        background: #1A1D25;
+        border-bottom: 1px solid var(--line);
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 8px;
         font-size: 12px;
-        font-weight: 600;
         color: var(--muted);
       }
       .st-stage-canvas {
@@ -840,19 +825,19 @@
       }
       .st-stage-canvas.checker {
         background-image:
-          linear-gradient(45deg, #252830 25%, transparent 25%),
-          linear-gradient(-45deg, #252830 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #252830 75%),
-          linear-gradient(-45deg, transparent 75%, #252830 75%);
+          linear-gradient(45deg, #242833 25%, transparent 25%),
+          linear-gradient(-45deg, #242833 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #242833 75%),
+          linear-gradient(-45deg, transparent 75%, #242833 75%);
         background-size: 20px 20px;
         background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-        background-color: #1B1D24;
+        background-color: #1A1D25;
       }
 
       /* FOOTER */
       footer {
-        border-top: 1px solid var(--border);
-        background: var(--surface);
+        border-top: 1px solid var(--line);
+        background: #14161B;
         padding: 34px 0;
         font-size: 12.5px;
         color: var(--muted);
@@ -864,265 +849,332 @@
         justify-content: space-between;
         gap: 16px;
       }
-      .foot-links {
-        display: flex;
-        gap: 22px;
-        font-weight: 700;
-      }
-      .foot-links a:hover, .foot-links button:hover { color: var(--orange); }
+      .foot-links { display: flex; gap: 22px; font-weight: 700; }
+      .foot-links a:hover, .foot-links button:hover { color: #FFFFFF; }
     </style>
   </head>
   <body>
-    <!-- STICKY ARCHITECTURAL HEADER -->
-    <header class="header-outer">
+    <!-- STICKY GLASS COMMAND BAR -->
+    <header class="header-shell">
       <div class="wrap header-in">
-        <div class="brand" data-go="overview">
+        <div class="brand" data-go="platform">
           <img src="assets/icon128.png" alt="ALESSSIN" />
-          <span class="brand-name">ALESSSIN</span>
-          <span class="brand-ver">alesssin.com</span>
+          <div class="brand-txt">
+            <b>ALESSSIN</b>
+            <span>FACEIT CS2 SUITE</span>
+          </div>
         </div>
 
-        <nav class="nav-seg">
-          <button type="button" class="nav-tab active" data-go="overview" data-i18n="nav_1">Overview</button>
-          <button type="button" class="nav-tab" data-go="extension" data-i18n="nav_2">Chrome Extension</button>
-          <button type="button" class="nav-tab" data-go="widgets" data-i18n="nav_3">Stream Widgets</button>
-          <button type="button" class="nav-tab" data-go="scout" data-i18n="nav_4">Player Scout</button>
+        <nav class="nav-pills">
+          <button type="button" class="nav-btn active" data-go="platform" data-i18n="nav_1">Platform</button>
+          <button type="button" class="nav-btn" data-go="extension" data-i18n="nav_2">Match Room Extension</button>
+          <button type="button" class="nav-btn" data-go="widgets" data-i18n="nav_3">Stream Overlays</button>
+          <button type="button" class="nav-btn" data-go="scout" data-i18n="nav_4">Player Scout</button>
         </nav>
 
-        <div class="hdr-actions">
-          <button type="button" class="icon-chip" id="theme-btn" title="Switch Light / Gunmetal">
-            <span id="theme-ico">◐</span>
-            <span id="theme-lbl">Gunmetal</span>
-          </button>
-          <button type="button" class="icon-chip" id="lang-btn" title="Switch Language">
+        <div class="hdr-right">
+          <button type="button" class="lang-chip" id="lang-btn" title="Switch Language">
             <span id="lang-flag">🇬🇧</span>
-            <span id="lang-txt">EN</span>
+            <span id="lang-code">EN</span>
           </button>
           <a
-            class="btn btn-orange"
+            class="btn btn-ember"
             href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Add to Chrome
+            Add to Chrome — Free
           </a>
         </div>
       </div>
     </header>
 
     <!-- =====================================================================
-         VIEW 1: OVERVIEW (100% ORIGINAL BRIGHT ARCHITECTURAL LANDING)
+         VIEW 1: MAIN PLATFORM
          ===================================================================== -->
-    <main class="view-pane active" id="pane-overview">
-      <!-- SPLIT-STAGE HERO -->
+    <main class="pane active" id="pane-platform">
+      <!-- PANORAMIC SHOWROOM HERO -->
       <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <div class="eyebrow"><i></i> Official FACEIT CS2 Suite · 100% Free Forever</div>
-            <h1 data-i18n="hero_title">The Competitive Layer for <span>FACEIT CS2.</span></h1>
-            <p class="hero-lead" data-i18n="hero_sub">
-              Instant Premade Party detection, real Last-30 Match Room stats, Smart 7-Map Veto probabilities, live EU &amp; Country leaderboard scouting, and transparent OBS stream overlays.
-            </p>
+        <div class="wrap">
+          <div class="hero-top-grid">
+            <div>
+              <div class="status-badge"><i></i> CHROME WEB STORE · OFFICIAL RELEASE v1.0.0</div>
+              <h1 data-i18n="hero_h1">Command Every <span>FACEIT CS2</span> Match &amp; Broadcast.</h1>
+              <p class="hero-lead" data-i18n="hero_lead">
+                Uniting our native FACEIT Chrome Extension, real-time EU &amp; Country leaderboard scouting, and transparent OBS stream overlays under one high-contrast, 100% free ecosystem.
+              </p>
 
-            <!-- Instant FACEIT Player Search Bar Right in Hero -->
-            <div class="hero-search-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.4" style="margin-left:6px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="hero-search-inp" placeholder="Scout any FACEIT nickname (e.g. alesssin, donk666)..." />
-              <button type="button" class="btn btn-orange" id="hero-search-btn" style="padding:9px 16px">Scout Live</button>
-            </div>
-            <div class="quick-picks">
-              <span>Try live:</span>
-              <button type="button" class="qp-btn" data-quick="alesssin">alesssin</button>
-              <button type="button" class="qp-btn" data-quick="donk666">donk666</button>
-              <button type="button" class="qp-btn" data-quick="m0NESY">m0NESY</button>
-              <button type="button" class="qp-btn" data-quick="ZywOo">ZywOo</button>
+              <div class="hero-actions">
+                <a
+                  class="btn btn-ember"
+                  href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Install Chrome Extension
+                </a>
+                <button type="button" class="btn btn-slate" data-go="widgets">Open OBS Overlay Studio →</button>
+              </div>
+
+              <div class="trust-strip">
+                <span><b>100% Real</b> FACEIT API Data</span>
+                <span><b>Live</b> EU &amp; Country Ranks</span>
+                <span><b>0 EUR</b> Zero Ads · Zero Paywalls</span>
+              </div>
             </div>
 
-            <div class="hero-btns">
-              <a
-                class="btn btn-orange"
-                href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Install Chrome Extension — Free
-              </a>
-              <button type="button" class="btn btn-surface" data-go="widgets">Open OBS Widget Studio →</button>
+            <!-- Interactive Live Quick-Scout Deck right inside Hero -->
+            <div class="quick-scout-deck">
+              <div class="qsd-head">
+                <span>Instant FACEIT CS2 Telemetry</span>
+                <span>● LIVE API</span>
+              </div>
+
+              <div class="qsd-search">
+                <input id="hero-nick" value="alesssin" placeholder="Type any FACEIT nickname..." />
+                <button type="button" class="btn btn-ember" id="hero-scout-btn" style="padding:10px 16px">Scout</button>
+              </div>
+
+              <div class="qsd-chips">
+                <button type="button" class="qsd-chip active" data-hq="alesssin">alesssin</button>
+                <button type="button" class="qsd-chip" data-hq="donk666">donk666</button>
+                <button type="button" class="qsd-chip" data-hq="m0NESY">m0NESY</button>
+                <button type="button" class="qsd-chip" data-hq="ZywOo">ZywOo</button>
+                <button type="button" class="qsd-chip" data-hq="NiKo">NiKo</button>
+              </div>
+
+              <div class="qsd-card" id="hero-live-card">
+                <img class="qsd-av" src="assets/icon128.png" alt="alesssin" />
+                <div>
+                  <div style="font-size:16px;font-weight:800">alesssin</div>
+                  <div style="font-size:13px;color:var(--amber);font-weight:800">Fetching live FACEIT ELO...</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Layered Multi-Card Product Collage -->
-          <div class="stage-collage">
-            <div class="float-veto-pill">
-              <span style="color:#FF6B1A">★</span> Best Map Pick: <strong style="color:#2ED573">Ancient 62%</strong> · vs 2-Stack Detected
-            </div>
-
-            <div class="stage-window">
-              <div class="sw-bar">
-                <div class="sw-dots"><i></i><i></i><i></i></div>
-                <span>faceit.com · ALESSSIN Match Room Intelligence</span>
-                <span style="color:#2ED573">● ACTIVE</span>
-              </div>
+          <!-- Panoramic Illuminated Match Room Cockpit -->
+          <div class="cockpit-shell">
+            <div class="cockpit-tabs" id="cp-tabs"></div>
+            <div class="cockpit-screen">
               <img src="assets/matchroom-preview.png" alt="ALESSSIN inside FACEIT Match Room" />
             </div>
-
-            <div class="float-player-card" id="hero-float-player">
-              <img class="fp-av" src="assets/icon128.png" alt="alesssin" />
-              <div>
-                <div style="font-size:14px;font-weight:800">alesssin</div>
-                <div style="font-size:12px;color:var(--orange);font-weight:800">Loading live ELO...</div>
-              </div>
+            <div class="cockpit-foot">
+              <span id="cp-caption">Exposes coordinated 2-Stack, 3-Stack, and 5-Stack premades automatically inside every FACEIT Match Room.</span>
+              <button type="button" class="btn btn-slate" style="padding:9px 16px;font-size:12px" data-go="extension">
+                View Full Extension Specs →
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 12-COLUMN VISUAL BENTO FEATURE ARCHITECTURE -->
+      <!-- 3 VIVID CS2 BANNER PRODUCT PILLARS -->
       <section class="sec">
         <div class="wrap">
-          <div class="sec-head-row">
+          <div class="sec-head">
             <div>
-              <div class="kicker">ALESSSIN Architecture</div>
-              <h2>Engineered for Match Rooms &amp; Broadcasts</h2>
+              <div class="kicker">The ALESSSIN Suite</div>
+              <h2>Everything We Build on alesssin.com</h2>
             </div>
-            <p>Every tool on alesssin.com runs on 100% real FACEIT data — zero estimated filler numbers, zero ads, and zero subscriptions.</p>
+            <p>Three focused tools crafted for competitive CS2 grinders and Twitch / Kick streamers.</p>
           </div>
 
-          <div class="bento-12">
-            <!-- Bento 1 (7 cols): Premade Party Stack Detector -->
-            <div class="b-card b-span-7">
-              <span class="b-tag">Match Room Intelligence</span>
-              <h3>Premade Party &amp; Stack Detector</h3>
-              <p>Know immediately when you're facing a coordinated 2-Stack, 3-Stack, or full 5-Stack premade before the map veto even starts.</p>
-              <div class="party-graphic">
-                <div class="pg-row stack-a">
-                  <strong>alesssin · 2,224 ELO</strong>
-                  <span class="pg-badge orange">● Premade 2-Stack (Party A)</span>
-                </div>
-                <div class="pg-row stack-a">
-                  <strong>2kb0t · 2,262 ELO</strong>
-                  <span class="pg-badge orange">● Premade 2-Stack (Party A)</span>
-                </div>
-                <div class="pg-row stack-b">
-                  <strong>xKr0lex · 2,213 ELO</strong>
-                  <span class="pg-badge blue">◆ Enemy 3-Stack (Party B)</span>
+          <div class="pillars-3">
+            <!-- Pillar 1 -->
+            <div class="pillar-card">
+              <div class="pc-art" style="background-image:url('maps/de_dust2.png')">
+                <span class="pc-pill">CHROME EXTENSION · v1.0.0</span>
+              </div>
+              <div class="pc-body">
+                <h3>Match Room &amp; Party Intelligence</h3>
+                <p>Blends seamlessly into FACEIT's native UI with real Last-30 player metrics and premade stack alerts.</p>
+                <ul class="pc-list">
+                  <li>Premade 2/3/4/5-Stack Party Detector</li>
+                  <li>Real Last-30 Win Rate, K/D, ADR, K/R &amp; HS%</li>
+                  <li>Smart 7-Map Veto &amp; 1-Click CS2 Connect</li>
+                  <li>Private Local Player Tags &amp; Auto-Accept</li>
+                </ul>
+                <div class="pc-foot">
+                  <a
+                    class="btn btn-ember"
+                    style="width:100%"
+                    href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Add to Chrome — Free
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- Bento 2 (5 cols): Smart 7-Map Veto -->
-            <div class="b-card b-span-5">
-              <span class="b-tag">Veto Advantage</span>
-              <h3>Smart 7-Map Win Odds</h3>
-              <p>Weighted real CS2 win rates across all 7 active-duty maps so your captain always bans their strongest map.</p>
-              <div class="veto-graphic">
-                <div class="vg-item">
-                  <span>Ancient</span>
-                  <div class="vg-track"><div class="vg-fill" style="width:64%;background:#2ED573"></div></div>
-                  <span style="color:#2ED573;text-align:right">64% Pick</span>
-                </div>
-                <div class="vg-item">
-                  <span>Mirage</span>
-                  <div class="vg-track"><div class="vg-fill" style="width:54%;background:#FF6B1A"></div></div>
-                  <span style="color:#FFB347;text-align:right">54% Even</span>
-                </div>
-                <div class="vg-item">
-                  <span>Inferno</span>
-                  <div class="vg-track"><div class="vg-fill" style="width:38%;background:#FF4757"></div></div>
-                  <span style="color:#FF6B79;text-align:right">38% Ban</span>
+            <!-- Pillar 2 -->
+            <div class="pillar-card">
+              <div class="pc-art" style="background-image:url('maps/de_inferno.png')">
+                <span class="pc-pill" style="color:#5CFFB3">OBS · TWITCH · KICK</span>
+              </div>
+              <div class="pc-body">
+                <h3>Transparent Stream Overlays</h3>
+                <p>Zero-watermark Browser Sources that sync your live ELO, Skill Level crest, and EU/Country rank every 30s.</p>
+                <ul class="pc-list">
+                  <li>Multiple overlay layouts &amp; Auto Level-Glow</li>
+                  <li>Live Regional (EU) &amp; National Rank readout</li>
+                  <li>Automatic session +ELO / -ELO tracking</li>
+                  <li>1-Click Browser Source URL generator</li>
+                </ul>
+                <div class="pc-foot">
+                  <button type="button" class="btn btn-slate" style="width:100%" data-go="widgets">
+                    Open Overlay Studio →
+                  </button>
                 </div>
               </div>
             </div>
 
-            <!-- Bento 3 (5 cols): 1-Click CS2 & Private Notes -->
-            <div class="b-card b-span-5">
-              <span class="b-tag">Workflow &amp; Memory</span>
-              <h3>Auto-Accept, 1-Click CS2 &amp; Notes</h3>
-              <p>Never miss a queue pop, connect directly via <code>steam://connect</code>, and tag teammates privately in your browser.</p>
-              <div class="qol-graphic">
-                <div class="qol-pill"><span>Auto-Accept</span><i class="qol-dot"></i></div>
-                <div class="qol-pill"><span>Auto-Copy IP</span><i class="qol-dot"></i></div>
-                <div class="qol-pill"><span>1-Click CS2</span><span style="color:var(--orange)">READY</span></div>
-                <div class="qol-pill"><span>Player Notes</span><span style="color:var(--green)">LOCAL</span></div>
+            <!-- Pillar 3 -->
+            <div class="pillar-card">
+              <div class="pc-art" style="background-image:url('maps/de_ancient.png')">
+                <span class="pc-pill" style="color:var(--amber)">LIVE TELEMETRY</span>
               </div>
-            </div>
-
-            <!-- Bento 4 (7 cols): OBS / Kick / Twitch Stream Overlays -->
-            <div class="b-card b-span-7">
-              <span class="b-tag">For Content Creators</span>
-              <h3>Transparent OBS, Twitch &amp; Kick Overlays</h3>
-              <p>Zero-watermark Browser Source overlays with live Regional &amp; Country leaderboard ranks and automatic 30-second FACEIT sync.</p>
-              <div class="stream-banner-box">
-                <div style="color:#FFFFFF">
-                  <div style="font-size:11px;font-weight:800;color:#FFB347;letter-spacing:0.08em;text-transform:uppercase">LIVE BROWSER SOURCE</div>
-                  <div style="font-size:19px;font-weight:800;margin-top:2px">100% Transparent · Auto-Refresh 30s</div>
+              <div class="pc-body">
+                <h3>FACEIT Player &amp; Rank Scout</h3>
+                <p>Instant case-insensitive lookup for any CS2 account on FACEIT with live regional &amp; country leaderboards.</p>
+                <ul class="pc-list">
+                  <li>Live FACEIT CS2 ELO &amp; Skill Level 1–10</li>
+                  <li>Real-time EU &amp; Country (#DE, #RO, #KR) rank</li>
+                  <li>Level progression bar &amp; Challenger badge</li>
+                  <li>1-Click jump to OBS Stream Overlay</li>
+                </ul>
+                <div class="pc-foot">
+                  <button type="button" class="btn btn-slate" style="width:100%" data-go="scout">
+                    Launch Player Scout →
+                  </button>
                 </div>
-                <button type="button" class="btn btn-orange" data-go="widgets">Configure Stream Widget →</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- LIVE PRO & COMMUNITY LEADERBOARD EXPLORER -->
+      <!-- HIGH-CONTRAST VISUAL BENTO DEEP-DIVE -->
       <section class="sec sec-alt">
         <div class="wrap">
-          <div class="sec-head-row">
+          <div class="sec-head">
             <div>
-              <div class="kicker">Real-Time FACEIT API</div>
-              <h2>Live CS2 Leaderboard Explorer</h2>
+              <div class="kicker">Tactical Advantage</div>
+              <h2>Built for Pre-Veto Decisions</h2>
             </div>
-            <button type="button" class="btn btn-surface" data-go="scout">Search Any FACEIT Player →</button>
+            <p>Stop guessing who is queued together or which map to ban — verify it in two seconds.</p>
           </div>
 
-          <div class="pro-explorer-grid" id="explorer-grid"></div>
+          <div class="bento-grid">
+            <div class="bento-box span-7">
+              <h3>Instant Premade Stack Radar</h3>
+              <p>Links teammates sharing an active FACEIT <code>partyId</code> or repeated match history so you immediately spot coordinated stacks.</p>
+              <div class="stack-demo">
+                <div class="sd-row p1">
+                  <strong>alesssin · 2,224 ELO</strong>
+                  <span class="sd-tag o">● Premade Duo (Stack A)</span>
+                </div>
+                <div class="sd-row p1">
+                  <strong>2kb0t · 2,262 ELO</strong>
+                  <span class="sd-tag o">● Premade Duo (Stack A)</span>
+                </div>
+                <div class="sd-row p2">
+                  <strong>xKr0lex · 2,213 ELO</strong>
+                  <span class="sd-tag b">◆ Enemy 3-Stack (Stack B)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-box span-5">
+              <h3>7-Map Smart Veto Engine</h3>
+              <p>Weighted CS2 win rates across active-duty maps — zero fake 50% numbers on unplayed maps.</p>
+              <div class="map-demo">
+                <div class="md-row">
+                  <img src="maps/de_ancient.png" alt="Ancient" />
+                  <span>Ancient</span>
+                  <div class="md-bar"><span style="width:64%;background:#2ED573"></span></div>
+                  <span style="color:#2ED573;text-align:right">64% Pick</span>
+                </div>
+                <div class="md-row">
+                  <img src="maps/de_mirage.png" alt="Mirage" />
+                  <span>Mirage</span>
+                  <div class="md-bar"><span style="width:53%;background:#FFB547"></span></div>
+                  <span style="color:#FFB547;text-align:right">53% Even</span>
+                </div>
+                <div class="md-row">
+                  <img src="maps/de_inferno.png" alt="Inferno" />
+                  <span>Inferno</span>
+                  <div class="md-bar"><span style="width:39%;background:#FF4D5E"></span></div>
+                  <span style="color:#FF6B79;text-align:right">39% Ban</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- HORIZONTAL CHANGELOG & 2-COLUMN FAQ -->
+      <!-- LIVE PRO & COMMUNITY LEADERBOARD SPOTLIGHT -->
       <section class="sec">
         <div class="wrap">
-          <div class="sec-head-row">
+          <div class="sec-head">
             <div>
-              <div class="kicker">Platform Milestones</div>
-              <h2>Latest Releases &amp; FAQ</h2>
+              <div class="kicker">Live FACEIT Leaderboard</div>
+              <h2>Real-Time CS2 Profiles</h2>
+            </div>
+            <button type="button" class="btn btn-slate" data-go="scout">Scout Any Nickname →</button>
+          </div>
+
+          <div class="pro-4" id="pro-4-grid"></div>
+        </div>
+      </section>
+
+      <!-- FAQ & COMPATIBLE ECOSYSTEM -->
+      <section class="sec sec-alt">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <div class="kicker">Transparency &amp; Support</div>
+              <h2>Frequently Asked Questions</h2>
             </div>
           </div>
 
-          <div class="rel-3">
-            <div class="rel-box">
-              <span>CHROME STORE · v1.0.0</span>
-              <h4>ALESSSIN Extension Submitted</h4>
-              <p>Full Manifest V3 extension with Premade Party detection, Last-30 Match Room stats, Smart 7-Map Veto, and 3 Match Room themes.</p>
+          <div class="faq-grid">
+            <div class="faq-card">
+              <h4>Is ALESSSIN 100% free?</h4>
+              <p>Yes — 0 EUR forever. Zero monthly subscriptions, zero Match Room ads, and zero watermarks on your OBS stream overlays.</p>
             </div>
-            <div class="rel-box">
-              <span>LIVE TELEMETRY</span>
-              <h4>EU &amp; Country Rank Engine</h4>
-              <p>Real-time regional and national FACEIT leaderboard positions resolved automatically for every player with zero API key setup.</p>
+            <div class="faq-card">
+              <h4>Are all Match Room &amp; Rank stats real?</h4>
+              <p>Every single value comes live from official FACEIT endpoints, including Regional EU ranks, National ranks, and Last-30 telemetry.</p>
             </div>
-            <div class="rel-box">
-              <span>STREAM SUITE</span>
-              <h4>OBS / Twitch / Kick Overlays</h4>
-              <p>Transparent Browser Source generator on alesssin.com/widget with 30s live polling and session ELO delta tracking.</p>
-            </div>
-          </div>
-
-          <div class="faq-2">
-            <div class="faq-box">
-              <h4>Is ALESSSIN completely free?</h4>
-              <p>Yes — 0 EUR forever. There are no paid tiers, no advertisements injected into FACEIT, and no watermarks on stream overlays.</p>
-            </div>
-            <div class="faq-box">
-              <h4>Are all Match Room &amp; Map Veto numbers real?</h4>
-              <p>100%. All stats come directly from official FACEIT endpoints. Maps with 0 matches played never display fake 50% win rates.</p>
-            </div>
-            <div class="faq-box">
-              <h4>Does it slow down FACEIT or trigger rate limits?</h4>
-              <p>No. Our progressive 360ms paced roster engine loads all 10 Match Room players smoothly without HTTP 429 drops.</p>
-            </div>
-            <div class="faq-box">
+            <div class="faq-card">
               <h4>Where are my private Player Notes saved?</h4>
-              <p>Exclusively inside your own local Chrome storage (<code>chrome.storage.local</code>). Zero personal data leaves your browser.</p>
+              <p>Strictly inside your own Chrome browser (<code>chrome.storage.local</code>). Nothing is sent to external tracking servers.</p>
+            </div>
+            <div class="faq-card">
+              <h4>How fast does the OBS Stream Overlay update?</h4>
+              <p>Automatically every 30 seconds on a 100% transparent Browser Source canvas compatible with OBS Studio and Streamlabs.</p>
+            </div>
+          </div>
+
+          <div class="plat-4">
+            <div class="plat-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+              GOOGLE CHROME
+            </div>
+            <div class="plat-tile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a6 6 0 0 0 6 9 6 6 0 0 1-6 9 6 6 0 0 1-6-9 6 6 0 0 0 6-9z"/></svg>
+              OBS STUDIO
+            </div>
+            <div class="plat-tile">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B77BFF" stroke-width="2.1"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></svg>
+              TWITCH
+            </div>
+            <div class="plat-tile">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2ED573" stroke-width="2.4"><path d="M6 4v16M18 4l-8 8 8 8"/></svg>
+              KICK
             </div>
           </div>
         </div>
@@ -1130,17 +1182,17 @@
     </main>
 
     <!-- =====================================================================
-         VIEW 2: CHROME EXTENSION SHOWCASE
+         VIEW 2: EXTENSION DETAILS
          ===================================================================== -->
-    <main class="view-pane sub-pad" id="pane-extension">
+    <main class="pane sub-pad" id="pane-extension">
       <div class="wrap">
-        <div class="sec-head-row">
+        <div class="sec-head">
           <div>
             <div class="kicker">Chrome Web Store · v1.0.0</div>
             <h2>ALESSSIN — FACEIT Stats &amp; Party Detector</h2>
           </div>
           <a
-            class="btn btn-orange"
+            class="btn btn-ember"
             href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
             target="_blank"
             rel="noopener noreferrer"
@@ -1149,37 +1201,37 @@
           </a>
         </div>
 
-        <div class="panel-card">
-          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);background:#141414">
-            <img src="assets/matchroom-preview.png" alt="ALESSSIN Extension Match Room" style="width:100%;display:block" />
+        <div class="sub-panel">
+          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--line-hi)">
+            <img src="assets/matchroom-preview.png" alt="ALESSSIN Match Room Extension" style="width:100%;display:block" />
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-            <span style="font-size:14px;color:var(--muted)">Includes Premade Party Detector · Real Last-30 Stats · Smart 7-Map Veto · 1-Click CS2 · Private Player Notes</span>
-            <a class="btn btn-surface" href="/privacy">Read Privacy Policy</a>
+            <span style="font-size:14px;color:var(--text-2)">Premade Stack Detector · Real Last-30 Stats · Smart 7-Map Veto · 1-Click Launch CS2 · 3 Live Themes</span>
+            <a class="btn btn-slate" href="/privacy">Privacy Policy</a>
           </div>
         </div>
       </div>
     </main>
 
     <!-- =====================================================================
-         VIEW 3: STREAM WIDGETS STUDIO (UNTOUCHED WIDGET ENGINE)
+         VIEW 3: STREAM OVERLAYS STUDIO (WIDGETS UNTOUCHED FOR LATER)
          ===================================================================== -->
-    <main class="view-pane sub-pad" id="pane-widgets">
+    <main class="pane sub-pad" id="pane-widgets">
       <div class="wrap">
-        <div class="sec-head-row">
+        <div class="sec-head">
           <div>
             <div class="kicker">OBS · Streamlabs · Twitch · Kick</div>
-            <h2>Transparent Stream Widget Studio</h2>
+            <h2>Transparent Stream Overlay Studio</h2>
           </div>
         </div>
 
-        <div class="panel-card">
+        <div class="sub-panel">
           <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:end">
             <div>
               <label class="lbl" for="st-nick">FACEIT Nickname</label>
               <div class="inp-row">
                 <input id="st-nick" value="alesssin" placeholder="alesssin, donk666, m0NESY..." />
-                <button type="button" class="btn btn-orange" id="st-load">Load</button>
+                <button type="button" class="btn btn-ember" id="st-load">Load</button>
               </div>
             </div>
             <div>
@@ -1189,7 +1241,7 @@
           </div>
 
           <div>
-            <span class="lbl">Widget Model</span>
+            <span class="lbl">Overlay Model</span>
             <div class="m-grid-8" id="st-models"></div>
           </div>
 
@@ -1216,8 +1268,8 @@
             <span class="lbl" id="st-dim-lbl">OBS Browser Source URL</span>
             <div class="inp-row">
               <input id="st-url" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px" />
-              <button type="button" class="btn btn-orange" id="st-copy">Copy OBS URL</button>
-              <a class="btn btn-surface" id="st-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
+              <button type="button" class="btn btn-ember" id="st-copy">Copy OBS URL</button>
+              <a class="btn btn-slate" id="st-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
             </div>
           </div>
         </div>
@@ -1225,21 +1277,21 @@
     </main>
 
     <!-- =====================================================================
-         VIEW 4: LIVE PLAYER SCOUT
+         VIEW 4: PLAYER SCOUT
          ===================================================================== -->
-    <main class="view-pane sub-pad" id="pane-scout">
+    <main class="pane sub-pad" id="pane-scout">
       <div class="wrap">
-        <div class="sec-head-row">
+        <div class="sec-head">
           <div>
             <div class="kicker">Case-Insensitive Live Lookup</div>
             <h2>FACEIT CS2 Player &amp; Rank Scout</h2>
           </div>
         </div>
 
-        <div class="panel-card">
+        <div class="sub-panel">
           <div class="inp-row">
             <input id="sc-input" value="alesssin" placeholder="Enter any FACEIT nickname (e.g. alesssin, donk666, m0NESY, ZywOo)..." />
-            <button type="button" class="btn btn-orange" id="sc-btn">Search Player</button>
+            <button type="button" class="btn btn-ember" id="sc-btn">Search Player</button>
           </div>
           <div id="sc-out"></div>
         </div>
@@ -1251,13 +1303,13 @@
       <div class="wrap foot-row">
         <div style="display:flex;align-items:center;gap:10px">
           <img src="assets/icon128.png" alt="ALESSSIN" style="width:24px;height:24px;border-radius:6px" />
-          <strong style="color:var(--ink)">alesssin.com</strong>
-          <span>— Independent competitive CS2 &amp; FACEIT tools.</span>
+          <strong style="color:#FFFFFF">alesssin.com</strong>
+          <span>— Competitive CS2 &amp; FACEIT tools. Not affiliated with FACEIT Ltd.</span>
         </div>
         <div class="foot-links">
-          <button type="button" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer" data-go="overview">Overview</button>
+          <button type="button" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer" data-go="platform">Platform</button>
           <button type="button" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer" data-go="extension">Extension</button>
-          <button type="button" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer" data-go="widgets">Widgets</button>
+          <button type="button" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer" data-go="widgets">Overlays</button>
           <a href="/privacy">Privacy Policy</a>
         </div>
       </div>
@@ -1267,53 +1319,14 @@
     <script>
       const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, getLevelProgressPct, fmtRank } = window.ALESSSIN_WIDGETS;
 
-      // ===== THEME SWITCHER (LIGHT TITANIUM DEFAULT <-> WARM GUNMETAL) =====
-      const htmlEl = document.documentElement;
-      document.getElementById("theme-btn").addEventListener("click", () => {
-        const next = htmlEl.getAttribute("data-theme") === "light" ? "gunmetal" : "light";
-        htmlEl.setAttribute("data-theme", next);
-        document.getElementById("theme-ico").textContent = next === "light" ? "◐" : "☀";
-        document.getElementById("theme-lbl").textContent = next === "light" ? "Gunmetal" : "Light";
-      });
-
-      // ===== EN / RO LANGUAGE SWITCHER =====
-      const DICT = {
-        en: {
-          nav_1: "Overview",
-          nav_2: "Chrome Extension",
-          nav_3: "Stream Widgets",
-          nav_4: "Player Scout",
-          hero_title: "The Competitive Layer for <span>FACEIT CS2.</span>",
-          hero_sub: "Instant Premade Party detection, real Last-30 Match Room stats, Smart 7-Map Veto probabilities, live EU & Country leaderboard scouting, and transparent OBS stream overlays.",
-        },
-        ro: {
-          nav_1: "Acasă",
-          nav_2: "Extensie Chrome",
-          nav_3: "Widget-uri OBS",
-          nav_4: "Caută Jucător",
-          hero_title: "Avantajul Competitiv pentru <span>FACEIT CS2.</span>",
-          hero_sub: "Detecție instantă Premade Party, statistici reale Last-30 în Match Room, șanse reale la Smart 7-Map Veto, clasament live EU & Țară și overlay-uri transparente pentru OBS.",
-        },
-      };
-      let lang = "en";
-      document.getElementById("lang-btn").addEventListener("click", () => {
-        lang = lang === "en" ? "ro" : "en";
-        document.getElementById("lang-flag").textContent = lang === "en" ? "🇬🇧" : "🇷🇴";
-        document.getElementById("lang-txt").textContent = lang.toUpperCase();
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (DICT[lang][k]) el.innerHTML = DICT[lang][k];
-        });
-      });
-
-      // ===== VIEW NAVIGATION =====
-      const VIEWS = ["overview", "extension", "widgets", "scout"];
+      // ===== NAVIGATION =====
+      const VIEWS = ["platform", "extension", "widgets", "scout"];
       function goView(id) {
-        const v = VIEWS.includes(id) ? id : "overview";
-        document.querySelectorAll(".view-pane").forEach((p) => p.classList.remove("active"));
+        const v = VIEWS.includes(id) ? id : "platform";
+        document.querySelectorAll(".pane").forEach((p) => p.classList.remove("active"));
         document.getElementById(`pane-${v}`).classList.add("active");
-        document.querySelectorAll(".nav-tab").forEach((t) => {
-          t.classList.toggle("active", t.getAttribute("data-go") === v);
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-go") === v);
         });
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -1321,117 +1334,158 @@
         el.addEventListener("click", () => goView(el.getAttribute("data-go")));
       });
 
-      // ===== HERO SEARCH & FLOATING LIVE CARD =====
-      const heroInp = document.getElementById("hero-search-inp");
-      document.getElementById("hero-search-btn").addEventListener("click", () => {
-        const q = (heroInp.value || "alesssin").trim();
-        goView("scout");
-        runScout(q);
-      });
-      heroInp.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          goView("scout");
-          runScout((heroInp.value || "alesssin").trim());
-        }
-      });
-      document.querySelectorAll("[data-quick]").forEach((b) => {
-        b.addEventListener("click", () => {
-          goView("scout");
-          runScout(b.getAttribute("data-quick"));
+      // ===== EN / RO SWITCHER =====
+      const I18N = {
+        en: {
+          nav_1: "Platform",
+          nav_2: "Match Room Extension",
+          nav_3: "Stream Overlays",
+          nav_4: "Player Scout",
+          hero_h1: "Command Every <span>FACEIT CS2</span> Match &amp; Broadcast.",
+          hero_lead: "Uniting our native FACEIT Chrome Extension, real-time EU & Country leaderboard scouting, and transparent OBS stream overlays under one high-contrast, 100% free ecosystem.",
+        },
+        ro: {
+          nav_1: "Platformă",
+          nav_2: "Extensie Match Room",
+          nav_3: "Overlay-uri OBS",
+          nav_4: "Caută Jucător",
+          hero_h1: "Controlează Fiecare Meci &amp; Stream pe <span>FACEIT CS2</span>.",
+          hero_lead: "Extensia noastră nativă Chrome pentru FACEIT, verificare live în clasamentul EU & Țară și overlay-uri transparente pentru OBS — într-o singură platformă 100% gratuită.",
+        },
+      };
+      let lang = "en";
+      document.getElementById("lang-btn").addEventListener("click", () => {
+        lang = lang === "en" ? "ro" : "en";
+        document.getElementById("lang-flag").textContent = lang === "en" ? "🇬🇧" : "🇷🇴";
+        document.getElementById("lang-code").textContent = lang.toUpperCase();
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
         });
       });
 
-      // ===== LIVE LEADERBOARD EXPLORER =====
-      const EXPLORER = [
+      // ===== HERO LIVE QUICK-SCOUT DECK =====
+      const heroNick = document.getElementById("hero-nick");
+      const heroCard = document.getElementById("hero-live-card");
+
+      async function loadHeroCard(custom) {
+        if (typeof custom === "string" && custom.trim()) heroNick.value = custom.trim();
+        const n = (heroNick.value || "").trim();
+        if (!n) return;
+        document.querySelectorAll("[data-hq]").forEach((c) => {
+          c.classList.toggle("active", c.getAttribute("data-hq").toLowerCase() === n.toLowerCase());
+        });
+        try {
+          const p = await fetchLiveElo(n);
+          const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
+          const icon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+          const av = p.avatar || "assets/icon128.png";
+          const cty = p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country || "CS2";
+          const eu = p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : `Level ${lvl}`;
+
+          heroCard.innerHTML = `
+            <img class="qsd-av" src="${av}" alt="${p.nickname}" />
+            <div style="min-width:0;flex:1">
+              <div style="font-size:16px;font-weight:800;color:#FFF">${p.nickname}</div>
+              <div style="font-size:14px;font-weight:800;color:var(--amber);margin:2px 0">${Number(p.elo).toLocaleString()} ELO</div>
+              <div style="font-size:11.5px;color:var(--text-2);font-weight:700">${cty} · ${eu}</div>
+            </div>
+            <img class="qsd-lvl" src="${icon}" alt="Lvl ${lvl}" />
+          `;
+        } catch (err) {
+          heroCard.innerHTML = `<div style="font-size:13px;color:#FF6B79">${err.message || "Player not found."}</div>`;
+        }
+      }
+
+      document.getElementById("hero-scout-btn").addEventListener("click", () => loadHeroCard());
+      heroNick.addEventListener("keydown", (e) => { if (e.key === "Enter") loadHeroCard(); });
+      document.querySelectorAll("[data-hq]").forEach((b) => {
+        b.addEventListener("click", () => loadHeroCard(b.getAttribute("data-hq")));
+      });
+
+      // ===== COCKPIT INTERACTIVE TABS =====
+      const CP_ITEMS = [
+        { k: "01 · STACK RADAR", t: "Premade Party Detector", d: "Exposes coordinated 2-Stack, 3-Stack, and 5-Stack premades automatically inside every FACEIT Match Room." },
+        { k: "02 · LAST-30 STATS", t: "Real Player Telemetry", d: "Displays Win Rate, K/D Ratio, Avg Damage (ADR), Kills/Round, Avg K/D/A, Headshot %, and ELO delta uniformly under every player." },
+        { k: "03 · MAP VETO", t: "Smart 7-Map Win Odds", d: "Compares weighted real CS2 win rates across all 7 active-duty maps with Best Pick highlights and zero fake 50% rates." },
+        { k: "04 · WORKFLOW", t: "1-Click CS2 & Local Notes", d: "Connect straight to the server via steam://connect, auto-accept queues, auto-copy IP, and tag teammates privately." },
+      ];
+      let cpIdx = 0;
+      function renderCockpit() {
+        document.getElementById("cp-tabs").innerHTML = CP_ITEMS.map(
+          (item, i) => `
+            <button type="button" class="cp-tab ${i === cpIdx ? "active" : ""}" data-cp="${i}">
+              <small>${item.k}</small>
+              <b>${item.t}</b>
+            </button>
+          `
+        ).join("");
+        document.getElementById("cp-caption").textContent = CP_ITEMS[cpIdx].d;
+        document.querySelectorAll("[data-cp]").forEach((b) => {
+          b.addEventListener("click", () => {
+            cpIdx = Number(b.getAttribute("data-cp"));
+            renderCockpit();
+          });
+        });
+      }
+
+      // ===== 4 PRO & COMMUNITY LIVE TILES =====
+      const PROS = [
         { nick: "alesssin", map: "Mirage", img: "maps/de_mirage.png" },
         { nick: "donk666", map: "Inferno", img: "maps/de_inferno.png" },
         { nick: "m0NESY", map: "Dust2", img: "maps/de_dust2.png" },
         { nick: "ZywOo", map: "Nuke", img: "maps/de_nuke.png" },
-        { nick: "NiKo", map: "Ancient", img: "maps/de_ancient.png" },
-        { nick: "ropz", map: "Anubis", img: "maps/de_anubis.png" },
-        { nick: "b1t", map: "Train", img: "maps/de_train.png" },
-        { nick: "jL", map: "Mirage", img: "maps/de_mirage.png" },
       ];
+      const proCache = {};
 
-      const pCache = {};
-      function renderExplorer() {
-        document.getElementById("explorer-grid").innerHTML = EXPLORER.map((item) => {
-          const p = pCache[item.nick] || { nickname: item.nick, elo: 2224, skillLevel: 10, avatar: "assets/icon128.png", region: "EU" };
+      function renderPros() {
+        document.getElementById("pro-4-grid").innerHTML = PROS.map((item) => {
+          const p = proCache[item.nick] || { nickname: item.nick, elo: 2224, skillLevel: 10, avatar: "assets/icon128.png", region: "EU" };
           const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
-          const lvlIcon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+          const icon = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
           const av = p.avatar || "assets/icon128.png";
-          const rankBadge = p.countryRank
-            ? `${p.country} #${Number(p.countryRank).toLocaleString()}`
-            : p.regionRank
-              ? `${p.region || "EU"} #${Number(p.regionRank).toLocaleString()}`
-              : `Level ${lvl}`;
-          const euLine = p.regionRank ? `${p.region || "EU"} #${Number(p.regionRank).toLocaleString()}` : `Skill Lvl ${lvl}`;
-
+          const topRk = p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : `Level ${lvl}`;
+          const euRk = p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : `CS2`;
           return `
-            <div class="exp-card">
-              <div class="exp-banner" style="background-image:url('${item.img}')">
-                <span class="exp-map-tag">CS2 · ${item.map}</span>
-                <span class="exp-rank-tag">${rankBadge}</span>
+            <div class="pro-tile" data-pt="${p.nickname}">
+              <div class="pt-head" style="background-image:url('${item.img}')">
+                <span class="pt-chip">${item.map}</span>
+                <span class="pt-chip" style="color:var(--amber)">${topRk}</span>
               </div>
-              <div class="exp-body">
-                <div class="exp-profile-row">
-                  <img class="exp-av" src="${av}" alt="${p.nickname}" />
-                  <img class="exp-lvl" src="${lvlIcon}" alt="Lvl ${lvl}" />
+              <div class="pt-body">
+                <div class="pt-av-row">
+                  <img class="pt-av" src="${av}" alt="${p.nickname}" />
+                  <img class="pt-lvl" src="${icon}" alt="Lvl ${lvl}" />
                 </div>
-                <div class="exp-name">${p.nickname}</div>
-                <div class="exp-elo-bar">
+                <div class="pt-name">${p.nickname}</div>
+                <div class="pt-elo">
                   <b>${Number(p.elo).toLocaleString()} <small style="font-size:11px">ELO</small></b>
-                  <span>${euLine}</span>
-                </div>
-                <div class="exp-btns">
-                  <button type="button" data-exp-scout="${p.nickname}">Profile</button>
-                  <button type="button" class="pri" data-exp-wid="${p.nickname}">OBS Widget</button>
+                  <span>${euRk}</span>
                 </div>
               </div>
             </div>
           `;
         }).join("");
 
-        document.querySelectorAll("[data-exp-scout]").forEach((b) => {
-          b.addEventListener("click", () => {
+        document.querySelectorAll("[data-pt]").forEach((t) => {
+          t.addEventListener("click", () => {
             goView("scout");
-            runScout(b.getAttribute("data-exp-scout"));
-          });
-        });
-        document.querySelectorAll("[data-exp-wid]").forEach((b) => {
-          b.addEventListener("click", () => {
-            goView("widgets");
-            loadStudioPlayer(b.getAttribute("data-exp-wid"));
+            runScout(t.getAttribute("data-pt"));
           });
         });
       }
 
-      async function initLivePlayers() {
-        renderExplorer();
+      async function initPros() {
+        renderPros();
         await Promise.all(
-          EXPLORER.map(async (item) => {
-            try { pCache[item.nick] = await fetchLiveElo(item.nick); } catch {}
+          PROS.map(async (x) => {
+            try { proCache[x.nick] = await fetchLiveElo(x.nick); } catch {}
           })
         );
-        renderExplorer();
-
-        const me = pCache["alesssin"];
-        if (me) {
-          const lvl = Math.max(1, Math.min(10, Number(me.skillLevel || 10)));
-          const lvlIcon = me.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
-          const rk = me.countryRank ? `${me.country} #${Number(me.countryRank).toLocaleString()}` : `Level ${lvl}`;
-          document.getElementById("hero-float-player").innerHTML = `
-            <img class="fp-av" src="${me.avatar || "assets/icon128.png"}" alt="${me.nickname}" />
-            <div>
-              <div style="font-size:14px;font-weight:800;color:var(--ink)">${me.nickname}</div>
-              <div style="font-size:12.5px;color:var(--orange);font-weight:800">${Number(me.elo).toLocaleString()} ELO · ${rk}</div>
-            </div>
-            <img class="fp-lvl" src="${lvlIcon}" alt="Lvl ${lvl}" />
-          `;
-        }
+        renderPros();
       }
 
-      // ===== WIDGETS SUBPAGE =====
+      // ===== WIDGET STUDIO SUBPAGE =====
       const GLOWS = [
         { id: "auto", label: "Auto Level" },
         { id: "orange", label: "Orange" },
@@ -1559,7 +1613,7 @@
         }
       }
 
-      // ===== PLAYER SCOUT =====
+      // ===== PLAYER SCOUT SUBPAGE =====
       const scInput = document.getElementById("sc-input");
       const scOut = document.getElementById("sc-out");
       async function runScout(custom) {
@@ -1576,25 +1630,25 @@
           const euTxt = p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : `${p.region || "EU"}`;
           const ctyTxt = p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country || "—";
           scOut.innerHTML = `
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:20px;border-radius:16px;background:#1A1D25;border:1px solid var(--line-hi)">
               <div style="display:flex;align-items:center;gap:16px">
-                <img src="${av}" alt="${p.nickname}" style="width:66px;height:66px;border-radius:16px;object-fit:cover;border:2.5px solid var(--orange)" />
+                <img src="${av}" alt="${p.nickname}" style="width:68px;height:68px;border-radius:16px;object-fit:cover;border:2.5px solid var(--orange-hi)" />
                 <div>
                   <div style="display:flex;align-items:center;gap:8px">
                     <h3 style="font-size:22px">${p.nickname}</h3>
                     <img src="${icon}" alt="Lvl ${lvl}" style="width:30px;height:30px" />
                   </div>
-                  <div style="font-size:14px;color:var(--muted);margin-top:2px">
-                    <strong style="color:var(--orange)">${Number(p.elo).toLocaleString()} ELO</strong> ·
-                    <strong style="color:var(--ink)">${euTxt}</strong> ·
-                    <strong style="color:var(--ink)">${ctyTxt}</strong>
+                  <div style="font-size:14px;color:var(--text-2);margin-top:3px">
+                    <strong style="color:var(--amber)">${Number(p.elo).toLocaleString()} ELO</strong> ·
+                    <strong>${euTxt}</strong> ·
+                    <strong>${ctyTxt}</strong>
                   </div>
-                  <div class="aw-prog" style="width:240px;margin-top:8px;background:var(--border)"><span style="width:${pct}%"></span></div>
+                  <div class="aw-prog" style="width:240px;margin-top:9px"><span style="width:${pct}%"></span></div>
                 </div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <button type="button" class="btn btn-orange" id="sc-make-w">Open Stream Widget</button>
-                <a class="btn btn-surface" href="https://www.faceit.com/en/players/${encodeURIComponent(p.nickname)}" target="_blank" rel="noopener noreferrer">FACEIT Profile ↗</a>
+                <button type="button" class="btn btn-ember" id="sc-make-w">Open Stream Overlay</button>
+                <a class="btn btn-slate" href="https://www.faceit.com/en/players/${encodeURIComponent(p.nickname)}" target="_blank" rel="noopener noreferrer">FACEIT Profile ↗</a>
               </div>
             </div>
           `;
@@ -1603,14 +1657,16 @@
             loadStudioPlayer(p.nickname);
           });
         } catch (err) {
-          scOut.innerHTML = `<p style="font-size:14px;color:#E11D48">${err.message || "Player not found."}</p>`;
+          scOut.innerHTML = `<p style="font-size:14px;color:#FF6B79">${err.message || "Player not found."}</p>`;
         }
       }
       document.getElementById("sc-btn").addEventListener("click", () => runScout());
       scInput.addEventListener("keydown", (e) => { if (e.key === "Enter") runScout(); });
 
       // Init
-      initLivePlayers();
+      renderCockpit();
+      loadHeroCard("alesssin");
+      initPros();
       renderStudioControls();
       applyStudioBg();
       loadStudioPlayer();
