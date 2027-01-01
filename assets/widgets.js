@@ -1,10 +1,13 @@
 /**
- * ALESSSIN — 7 Distinct Streamer ELO & CS2 Stats HUD Models
- * Clean dark-glass widgets (NO map images inside widgets!).
- * Paired 1-to-1 with the 7 FACEIT CS2 background stage maps:
- * 1. Pro Stats Box (Mirage)   2. Broadcast Ticker (Inferno)  3. Radial Gauge (Dust2)
- * 4. Clipped CS2 HUD (Nuke)   5. Dual Split (Ancient)        6. Royal Gold (Anubis)
- * 7. Webcam Tower (Train)
+ * ALESSSIN — 7 Radically Distinct Streamer ELO & CS2 Stats HUD Models
+ * Every model has a completely unique shape, silhouette, and visual layout:
+ * 1. Pro Minimal Box (Mirage)       — Frameless matte smoke-black pro box
+ * 2. Velocity Pill Ribbon (Inferno) — 48px stadium capsule single-line ribbon
+ * 3. Tachometer Dial Wing (Dust2)   — Protruding 114px circular dial + gauge wing
+ * 4. Floating Skew HUD (Nuke)       — Detached -11deg floating parallelogram tiles
+ * 5. Bento Glass Card (Ancient)     — 2-col frosted portrait + horizontal bar rows
+ * 6. Royal Trophy Shield (Anubis)   — Symmetric beveled gold crest + flanking wings
+ * 7. Scoreboard Ladder (Train)      — Slim vertical 1-column scoreboard ladder
  */
 (function () {
   const LEVEL_FILES = {
@@ -32,70 +35,55 @@
     [9, 1751, 2000],
   ];
 
-  // 7 Distinct Widget Designs — each paired with one of the 7 CS2 background maps!
   const WIDGET_MODELS = [
     {
       id: "probox",
       mapName: "Mirage",
       mapImg: "maps/de_mirage.png",
-      name: "Pro Stats Box",
-      tag: "Compact Streamer",
-      width: 346,
-      height: 150,
+      name: "Pro Minimal Box",
+      tag: "Frameless Matte",
     },
     {
       id: "ticker",
       mapName: "Inferno",
       mapImg: "maps/de_inferno.png",
-      name: "Broadcast Strip",
-      tag: "Single-Line Bar",
-      width: 584,
-      height: 88,
+      name: "Velocity Ribbon",
+      tag: "Capsule Strip",
     },
     {
       id: "radial",
       mapName: "Dust2",
       mapImg: "maps/de_dust2.png",
-      name: "Radial Ring Pod",
-      tag: "Circular Gauge",
-      width: 406,
-      height: 158,
+      name: "Tachometer Dial",
+      tag: "Round Gauge Wing",
     },
     {
       id: "cyber",
       mapName: "Nuke",
       mapImg: "maps/de_nuke.png",
-      name: "Tactical CS2 HUD",
-      tag: "Clipped Corners",
-      width: 392,
-      height: 164,
+      name: "Floating Skew HUD",
+      tag: "Detached Tiles",
     },
     {
       id: "split",
       mapName: "Ancient",
       mapImg: "maps/de_ancient.png",
-      name: "Dual Split Card",
-      tag: "2×2 Chamber",
-      width: 452,
-      height: 148,
+      name: "Bento Glass Card",
+      tag: "Portrait + Bars",
     },
     {
       id: "royal",
       mapName: "Anubis",
       mapImg: "maps/de_anubis.png",
-      name: "Challenger Gold",
-      tag: "Prestige Crest",
-      width: 368,
-      height: 160,
+      name: "Trophy Shield",
+      tag: "Symmetric Gold Crest",
     },
     {
       id: "tower",
       mapName: "Train",
       mapImg: "maps/de_train.png",
-      name: "Facecam Tower",
-      tag: "Vertical 2×2",
-      width: 252,
-      height: 280,
+      name: "Scoreboard Ladder",
+      tag: "1-Col Sidebar",
     },
   ];
 
@@ -142,11 +130,11 @@
 
   function getLevelProgressPct(elo) {
     if (elo >= 2001) {
-      return Math.max(22, Math.min(100, Math.round(((elo - 2000) / 1500) * 100)));
+      return Math.max(26, Math.min(100, Math.round(((elo - 2000) / 1500) * 100)));
     }
     for (const [, lo, hi] of LEVEL_BANDS) {
       if (elo <= hi) {
-        return Math.max(6, Math.min(100, Math.round(((elo - lo) / (hi - lo)) * 100)));
+        return Math.max(10, Math.min(100, Math.round(((elo - lo) / (hi - lo)) * 100)));
       }
     }
     return 100;
@@ -177,44 +165,62 @@
     return json;
   }
 
-  function buildRanksPairHtml(data, effectiveCountry) {
+  function buildRankTokens(data, effectiveCountry) {
     const cty = (effectiveCountry || data.country || "DE").toLowerCase();
     const reg = (data.region || "EU").toUpperCase();
     const regFlagCode = reg === "NA" ? "us" : reg === "SA" ? "br" : "eu";
 
-    const parts = [];
-    if (data.countryRank && data.countryRank > 0) {
-      parts.push(`<span class="aw-rk-item">${Number(data.countryRank).toLocaleString()}${flagImgHtml(cty)}</span>`);
-    } else if (cty) {
-      parts.push(`<span class="aw-rk-item">${flagImgHtml(cty)}</span>`);
-    }
+    const countryToken =
+      data.countryRank && data.countryRank > 0
+        ? `<span class="aw-rk-item">${Number(data.countryRank).toLocaleString()}${flagImgHtml(cty)}</span>`
+        : `<span class="aw-rk-item">${esc(cty.toUpperCase())}${flagImgHtml(cty)}</span>`;
 
-    if (data.regionRank && data.regionRank > 0) {
-      parts.push(`<span class="aw-rk-item">${Number(data.regionRank).toLocaleString()}${flagImgHtml(regFlagCode)}</span>`);
-    } else {
-      parts.push(`<span class="aw-rk-item">${esc(reg)}${flagImgHtml(regFlagCode)}</span>`);
-    }
-    return `<div class="aw-ranks-pair">${parts.join("")}</div>`;
+    const regionToken =
+      data.regionRank && data.regionRank > 0
+        ? `<span class="aw-rk-item">${Number(data.regionRank).toLocaleString()}${flagImgHtml(regFlagCode)}</span>`
+        : `<span class="aw-rk-item">${esc(reg)}${flagImgHtml(regFlagCode)}</span>`;
+
+    return {
+      countryToken,
+      regionToken,
+      pairHtml: `<div class="aw-ranks-pair">${countryToken}${regionToken}</div>`,
+    };
+  }
+
+  function clampPct(v) {
+    if (!Number.isFinite(v) || v <= 0) return 0;
+    return Math.max(12, Math.min(100, Math.round(v)));
   }
 
   function buildCombatFour(data, previewSample) {
     const hasRealV4 = data.avgKills > 0 || data.kdRatio > 0 || data.hsPercent > 0 || data.krRatio > 0;
     if (hasRealV4) {
+      const avgNum = Number(data.avgKills || 0);
+      const hsNum = Number(data.hsPercent || 0);
+      const kdNum = Number(data.kdRatio || 0);
+      const krNum = Number(data.krRatio || 0);
       return {
-        avg: data.avgKills > 0 ? Number(data.avgKills).toFixed(2) : "—",
-        hs: data.hsPercent > 0 ? `${data.hsPercent}%` : "—",
-        kd: data.kdRatio > 0 ? Number(data.kdRatio).toFixed(2) : "—",
-        kr: data.krRatio > 0 ? Number(data.krRatio).toFixed(2) : "—",
+        avg: avgNum > 0 ? avgNum.toFixed(2) : "—",
+        hs: hsNum > 0 ? `${hsNum}%` : "—",
+        kd: kdNum > 0 ? kdNum.toFixed(2) : "—",
+        kr: krNum > 0 ? krNum.toFixed(2) : "—",
+        avgPct: clampPct((avgNum / 26) * 100),
+        hsPct: clampPct(hsNum),
+        kdPct: clampPct((kdNum / 1.8) * 100),
+        krPct: clampPct((krNum / 1.15) * 100),
         wl: Array.isArray(data.recentResults) && data.recentResults.length ? data.recentResults.slice(0, 5) : [],
       };
     }
     if (previewSample) {
-      // Used ONLY inside the website preview stage when user hasn't pasted an API key yet
       return {
         avg: "19.37",
         hs: "52%",
         kd: "1.27",
         kr: "0.86",
+        avgPct: 75,
+        hsPct: 52,
+        kdPct: 71,
+        krPct: 75,
         wl: ["W", "W", "L", "W", "L"],
       };
     }
@@ -223,6 +229,10 @@
       hs: "—",
       kd: "—",
       kr: "—",
+      avgPct: 0,
+      hsPct: 0,
+      kdPct: 0,
+      krPct: 0,
       wl: [],
     };
   }
@@ -234,11 +244,19 @@
       .join("")}</div>`;
   }
 
+  function renderWlPills(wl) {
+    if (!wl || !wl.length) return "";
+    return `<div class="aw-wl-pills">${wl
+      .map((r) => `<span class="${r === "W" ? "w" : "l"}">${r}</span>`)
+      .join("")}</div>`;
+  }
+
   function renderWidget(data, opts) {
     const meta = resolveModelMeta(opts?.model || "probox");
     const model = meta.id;
     const lvl = Math.max(1, Math.min(10, Number(data.skillLevel || 1)));
     const eloNum = Number(data.elo || 0);
+    const eloFmt = eloNum.toLocaleString();
 
     const customAccent = opts?.accent && opts.accent !== "auto" ? opts.accent : "";
     const accent = ["orange", "gold", "red", "green", "cyan"].includes(customAccent)
@@ -250,184 +268,248 @@
 
     const flashCls = opts?.flash === "gain" ? "aw-flash-gain" : opts?.flash === "loss" ? "aw-flash-loss" : "";
     const iconSrc = eloNum >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+    const avatarSrc = data.avatar || "assets/icon128.png";
     const progPct = getLevelProgressPct(eloNum);
 
-    const ranksHtml = buildRanksPairHtml(data, effectiveCountry);
+    const rk = buildRankTokens(data, effectiveCountry);
     const st = buildCombatFour(data, Boolean(opts?.previewSample));
-    const wlHtml = renderWlLetters(st.wl);
+    const wlLetters = renderWlLetters(st.wl);
+    const wlPills = renderWlPills(st.wl);
 
-    // 1. PROBOX — Classic Compact Streamer Stats Box (exact spirit of user's reference!)
+    // 1. PROBOX (Mirage) — Pure Frameless Matte Pro Box (-HHH- 4083 Classic)
     if (model === "probox") {
       return `
         <div class="aw-card aw-m-probox ${flashCls}" data-accent="${accent}">
-          <div class="aw-pb-top">
-            <span class="aw-pb-nick">${esc(data.nickname)}</span>
-            <div class="aw-pb-elo-wrap">
-              <span class="aw-pb-elo">${eloNum}</span>
+          <div class="aw-pb-head">
+            <span class="aw-nick">${esc(data.nickname)}</span>
+            <div class="aw-pb-elo-box">
+              <span class="aw-elo-num">${eloNum}</span>
               <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
             </div>
           </div>
-          <div class="aw-4cols">
-            <div class="aw-scol"><span>AVG</span><b>${esc(st.avg)}</b></div>
-            <div class="aw-scol"><span>HS</span><b>${esc(st.hs)}</b></div>
-            <div class="aw-scol"><span>K/D</span><b>${esc(st.kd)}</b></div>
-            <div class="aw-scol"><span>K/R</span><b>${esc(st.kr)}</b></div>
+          <div class="aw-pb-naked-cols">
+            <div><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>
+            <div><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div>
+            <div><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val">${esc(st.kd)}</b></div>
+            <div><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
           </div>
-          <div class="aw-pb-bot">
-            ${ranksHtml}
-            ${wlHtml}
+          <div class="aw-pb-foot">
+            ${rk.pairHtml}
+            ${wlLetters}
           </div>
         </div>
       `;
     }
 
-    // 2. TICKER — Wide Horizontal Broadcast Strip
+    // 2. TICKER (Inferno) — 48px Stadium Capsule Single-Line Broadcast Ribbon
     if (model === "ticker") {
       return `
         <div class="aw-card aw-m-ticker ${flashCls}" data-accent="${accent}">
-          <div class="aw-tk-id">
-            <img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:28px;height:28px" />
-            <span class="aw-tk-nick">${esc(data.nickname)}</span>
-            <span class="aw-tk-elo">${eloNum}</span>
+          <div class="aw-tk-cap">
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+            <span class="aw-elo-num">${eloFmt}</span>
           </div>
-          <span class="aw-tk-sep"></span>
-          <div class="aw-tk-stats">
-            <div class="aw-scol"><span>AVG</span><b>${esc(st.avg)}</b></div>
-            <div class="aw-scol"><span>HS</span><b>${esc(st.hs)}</b></div>
-            <div class="aw-scol"><span>K/D</span><b>${esc(st.kd)}</b></div>
-            <div class="aw-scol"><span>K/R</span><b>${esc(st.kr)}</b></div>
+          <span class="aw-tk-nick">${esc(data.nickname)}</span>
+          <span class="aw-tk-dot-sep"></span>
+          <div class="aw-tk-inline-stats">
+            <span class="aw-tk-pair"><span>AVG</span><b>${esc(st.avg)}</b></span>
+            <span class="aw-tk-pair"><span>HS</span><b>${esc(st.hs)}</b></span>
+            <span class="aw-tk-pair"><span>K/D</span><b>${esc(st.kd)}</b></span>
+            <span class="aw-tk-pair"><span>K/R</span><b>${esc(st.kr)}</b></span>
           </div>
-          <span class="aw-tk-sep"></span>
-          ${ranksHtml}
-          ${wlHtml}
+          <span class="aw-tk-dot-sep"></span>
+          ${rk.pairHtml}
+          ${wlPills ? `<span class="aw-tk-dot-sep"></span>${wlPills}` : ""}
         </div>
       `;
     }
 
-    // 3. RADIAL — Circular SVG Gauge + Stats Pod
+    // 3. RADIAL (Dust2) — Oversized Protruding Tachometer Dial + Gauge Wing
     if (model === "radial") {
-      const r = 35;
-      const circ = Number((2 * Math.PI * r).toFixed(1));
-      const offset = Number((circ - (progPct / 100) * circ).toFixed(1));
+      const r = 44;
+      const fullCirc = 2 * Math.PI * r;
+      const sweep = Number((fullCirc * 0.75).toFixed(1)); // 270-degree speedometer arc!
+      const filled = Number(((progPct / 100) * sweep).toFixed(1));
       return `
         <div class="aw-card aw-m-radial ${flashCls}" data-accent="${accent}">
-          <div class="aw-rad-ring">
-            <svg viewBox="0 0 82 82">
-              <circle class="aw-rad-bg" cx="41" cy="41" r="${r}"></circle>
-              <circle class="aw-rad-fg" cx="41" cy="41" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+          <div class="aw-dial-pod">
+            <svg viewBox="0 0 100 100">
+              <circle class="aw-dial-track" cx="50" cy="50" r="${r}" stroke-dasharray="${sweep} ${fullCirc.toFixed(1)}"></circle>
+              <circle class="aw-dial-arc" cx="50" cy="50" r="${r}" stroke-dasharray="${filled} ${fullCirc.toFixed(1)}"></circle>
             </svg>
-            <img src="${iconSrc}" alt="Level ${lvl}" />
-            <b>${eloNum}</b>
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+            <span class="aw-elo-num">${eloNum}</span>
+            <small>ELO</small>
           </div>
-          <div class="aw-rad-body">
-            <div class="aw-pb-top">
-              <span class="aw-pb-nick" style="font-size:17px">${esc(data.nickname)}</span>
-              ${wlHtml}
+          <div class="aw-dial-wing">
+            <div class="aw-wing-top">
+              <span class="aw-nick">${esc(data.nickname)}</span>
+              ${wlLetters}
             </div>
-            <div class="aw-4cols">
-              <div class="aw-scol"><span>AVG</span><b>${esc(st.avg)}</b></div>
-              <div class="aw-scol"><span>HS</span><b>${esc(st.hs)}</b></div>
-              <div class="aw-scol"><span>K/D</span><b>${esc(st.kd)}</b></div>
-              <div class="aw-scol"><span>K/R</span><b>${esc(st.kr)}</b></div>
+            <div class="aw-wing-gauges">
+              <div class="aw-wg-item">
+                <div class="aw-wg-row"><span>AVG</span><b>${esc(st.avg)}</b></div>
+                <div class="aw-wg-bar"><i style="width:${st.avgPct}%"></i></div>
+              </div>
+              <div class="aw-wg-item">
+                <div class="aw-wg-row"><span>HS</span><b>${esc(st.hs)}</b></div>
+                <div class="aw-wg-bar"><i style="width:${st.hsPct}%"></i></div>
+              </div>
+              <div class="aw-wg-item">
+                <div class="aw-wg-row"><span>K/D</span><b>${esc(st.kd)}</b></div>
+                <div class="aw-wg-bar"><i style="width:${st.kdPct}%"></i></div>
+              </div>
+              <div class="aw-wg-item">
+                <div class="aw-wg-row"><span>K/R</span><b>${esc(st.kr)}</b></div>
+                <div class="aw-wg-bar"><i style="width:${st.krPct}%"></i></div>
+              </div>
             </div>
-            <div>${ranksHtml}</div>
+            <div>${rk.pairHtml}</div>
           </div>
         </div>
       `;
     }
 
-    // 4. CYBER — Clipped CS2 Tactical HUD
+    // 4. CYBER (Nuke) — Detached Multi-Module Floating Slanted CS2 HUD
     if (model === "cyber") {
       return `
         <div class="aw-card aw-m-cyber ${flashCls}" data-accent="${accent}">
-          <div class="aw-pb-top">
-            <span class="aw-pb-nick" style="font-size:18px;text-transform:uppercase;letter-spacing:0.04em">${esc(data.nickname)}</span>
-            <div class="aw-pb-elo-wrap">
-              <span class="aw-pb-elo">${eloNum}</span>
-              <img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" />
+          <div class="aw-skew-top-row">
+            <div class="aw-skew-plate">
+              <div class="aw-skew-unskew">
+                <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:26px;height:26px" />
+                <span class="aw-nick">${esc(data.nickname)}</span>
+                <span class="aw-elo-num">${eloFmt}</span>
+              </div>
             </div>
+            ${
+              wlLetters
+                ? `<div class="aw-skew-plate" style="border-left-width:1px;border-right:3px solid var(--aw-accent)"><div class="aw-skew-unskew">${wlLetters}</div></div>`
+                : ""
+            }
           </div>
-          <div class="aw-cy-cells">
-            <div class="aw-cy-cell"><span>AVG</span><b>${esc(st.avg)}</b></div>
-            <div class="aw-cy-cell"><span>HS</span><b>${esc(st.hs)}</b></div>
-            <div class="aw-cy-cell"><span>K/D</span><b>${esc(st.kd)}</b></div>
-            <div class="aw-cy-cell"><span>K/R</span><b>${esc(st.kr)}</b></div>
+          <div class="aw-skew-tiles">
+            <div class="aw-skew-tile"><div class="aw-skew-tile-in"><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div></div>
+            <div class="aw-skew-tile"><div class="aw-skew-tile-in"><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div></div>
+            <div class="aw-skew-tile"><div class="aw-skew-tile-in"><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val">${esc(st.kd)}</b></div></div>
+            <div class="aw-skew-tile"><div class="aw-skew-tile-in"><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div></div>
           </div>
-          <div class="aw-pb-bot">
-            ${ranksHtml}
-            ${wlHtml}
+          <div class="aw-skew-bot-row">
+            <div class="aw-skew-tag">
+              <div class="aw-skew-unskew">${rk.pairHtml}</div>
+            </div>
           </div>
         </div>
       `;
     }
 
-    // 5. SPLIT — Dual-Chamber Stream Capsule
+    // 5. SPLIT (Ancient) — Asymmetric 2-Col Frosted Bento + Horizontal Bar Chart
     if (model === "split") {
       return `
         <div class="aw-card aw-m-split ${flashCls}" data-accent="${accent}">
-          <div class="aw-sp-l">
-            <div class="aw-pb-top">
-              <span class="aw-pb-nick" style="font-size:17px">${esc(data.nickname)}</span>
-              <img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:28px;height:28px" />
+          <div class="aw-bento-left">
+            <div class="aw-bento-av">
+              <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
             </div>
-            <div class="aw-pb-elo" style="font-size:28px">${eloNum}</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-              ${ranksHtml}
+            <span class="aw-nick">${esc(data.nickname)}</span>
+            <span class="aw-elo-num">${eloFmt}</span>
+            <div class="aw-bento-ranks-stack">
+              <div class="aw-bento-rk-pill">${rk.countryToken}</div>
+              <div class="aw-bento-rk-pill">${rk.regionToken}</div>
             </div>
           </div>
-          <div class="aw-sp-r">
-            <div class="aw-sp-box"><span>AVG</span><b>${esc(st.avg)}</b></div>
-            <div class="aw-sp-box"><span>HS</span><b>${esc(st.hs)}</b></div>
-            <div class="aw-sp-box"><span>K/D</span><b>${esc(st.kd)}</b></div>
-            <div class="aw-sp-box"><span>K/R</span><b>${esc(st.kr)}</b></div>
-            ${wlHtml ? `<div style="grid-column:1/-1;text-align:right;padding-top:1px">${wlHtml}</div>` : ""}
+          <div class="aw-bento-right">
+            <div class="aw-bento-row">
+              <span>AVG</span>
+              <div class="aw-bento-bar"><i style="width:${st.avgPct}%"></i></div>
+              <b>${esc(st.avg)}</b>
+            </div>
+            <div class="aw-bento-row">
+              <span>HS</span>
+              <div class="aw-bento-bar"><i style="width:${st.hsPct}%"></i></div>
+              <b>${esc(st.hs)}</b>
+            </div>
+            <div class="aw-bento-row">
+              <span>K/D</span>
+              <div class="aw-bento-bar"><i style="width:${st.kdPct}%"></i></div>
+              <b>${esc(st.kd)}</b>
+            </div>
+            <div class="aw-bento-row">
+              <span>K/R</span>
+              <div class="aw-bento-bar"><i style="width:${st.krPct}%"></i></div>
+              <b>${esc(st.kr)}</b>
+            </div>
+            ${
+              wlPills
+                ? `<div class="aw-bento-wl"><small>RECENT FORM</small>${wlPills}</div>`
+                : ""
+            }
           </div>
         </div>
       `;
     }
 
-    // 6. ROYAL — Challenger Gold Prestige Box
+    // 6. ROYAL (Anubis) — Symmetric Beveled Gold Championship Shield / Emblem
     if (model === "royal") {
       return `
         <div class="aw-card aw-m-royal ${flashCls}" data-accent="${accent}">
-          <div class="aw-pb-top">
-            <span class="aw-pb-nick" style="color:#FFF2CC">${esc(data.nickname)}</span>
-            <div class="aw-pb-elo-wrap">
-              <span class="aw-pb-elo">${eloNum}</span>
-              <img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" />
+          <div class="aw-sh-inner">
+            <div class="aw-sh-crown">
+              <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+              <span class="aw-nick">${esc(data.nickname)}</span>
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
             </div>
-          </div>
-          <div class="aw-royal-div"></div>
-          <div class="aw-4cols">
-            <div class="aw-scol"><span>AVG</span><b>${esc(st.avg)}</b></div>
-            <div class="aw-scol"><span>HS</span><b>${esc(st.hs)}</b></div>
-            <div class="aw-scol"><span>K/D</span><b>${esc(st.kd)}</b></div>
-            <div class="aw-scol"><span>K/R</span><b>${esc(st.kr)}</b></div>
-          </div>
-          <div class="aw-pb-bot">
-            ${ranksHtml}
-            ${wlHtml}
+            <div class="aw-sh-trio">
+              <div class="aw-sh-wing-l">${rk.countryToken}</div>
+              <div class="aw-sh-elo-center">
+                <span class="aw-elo-num">${eloFmt}</span>
+                <small>${eloNum >= 3500 ? "CHALLENGER" : `LEVEL ${lvl} ELO`}</small>
+              </div>
+              <div class="aw-sh-wing-r">${rk.regionToken}</div>
+            </div>
+            <div class="aw-sh-stats">
+              <div><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>
+              <div><span class="aw-stat-lbl">HS</span><b class="aw-stat-val">${esc(st.hs)}</b></div>
+              <div><span class="aw-stat-lbl">K/D</span><b class="aw-stat-val">${esc(st.kd)}</b></div>
+              <div><span class="aw-stat-lbl">K/R</span><b class="aw-stat-val">${esc(st.kr)}</b></div>
+            </div>
+            ${wlPills}
           </div>
         </div>
       `;
     }
 
-    // 7. TOWER — Vertical Facecam Stats Tower
+    // 7. TOWER (Train) — Slim 1-Column Vertical Esports Scoreboard Ladder
     return `
       <div class="aw-card aw-m-tower ${flashCls}" data-accent="${accent}">
-        <div style="display:flex;align-items:center;gap:8px">
-          <img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:36px;height:36px" />
-          <span class="aw-pb-elo" style="font-size:28px">${eloNum}</span>
+        <div class="aw-ld-banner">
+          <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
+          <div class="aw-ld-id">
+            <span class="aw-nick">${esc(data.nickname)}</span>
+            <div class="aw-ld-elo-row">
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
+              <span class="aw-elo-num">${eloFmt}</span>
+            </div>
+          </div>
         </div>
-        <div class="aw-pb-nick" style="font-size:17px">${esc(data.nickname)}</div>
-        ${ranksHtml}
-        <div class="aw-tw-grid">
-          <div class="aw-tw-cell"><span>AVG</span><b>${esc(st.avg)}</b></div>
-          <div class="aw-tw-cell"><span>HS</span><b>${esc(st.hs)}</b></div>
-          <div class="aw-tw-cell"><span>K/D</span><b>${esc(st.kd)}</b></div>
-          <div class="aw-tw-cell"><span>K/R</span><b>${esc(st.kr)}</b></div>
+        <div class="aw-ld-ladder">
+          <div class="aw-ld-rung"><span class="aw-ld-lbl">AVG Kills</span><b>${esc(st.avg)}</b></div>
+          <div class="aw-ld-rung"><span class="aw-ld-lbl">Headshots</span><b>${esc(st.hs)}</b></div>
+          <div class="aw-ld-rung"><span class="aw-ld-lbl">K/D Ratio</span><b>${esc(st.kd)}</b></div>
+          <div class="aw-ld-rung"><span class="aw-ld-lbl">K/R Ratio</span><b>${esc(st.kr)}</b></div>
         </div>
-        ${wlHtml}
+        <div class="aw-ld-ranks">
+          ${rk.countryToken}
+          ${rk.regionToken}
+        </div>
+        ${
+          st.wl.length
+            ? `<div class="aw-ld-wl">${st.wl
+                .map((r) => `<span class="${r === "W" ? "w" : "l"}">${r}</span>`)
+                .join("")}</div>`
+            : ""
+        }
       </div>
     `;
   }

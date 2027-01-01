@@ -12,10 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css" />
+    <link rel="stylesheet" href="assets/widgets.css?v=3" />
     <style>
       :root {
         --bg: #121214;
@@ -35,6 +35,7 @@
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; }
+      section[id] { scroll-margin-top: 96px; }
       body {
         font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         background: var(--bg);
@@ -470,7 +471,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(10,10,14,0.35) 0%, rgba(10,10,14,0.88) 100%);
+        background: linear-gradient(180deg, rgba(8,9,13,0.58) 0%, rgba(8,9,13,0.93) 100%);
       }
       .map-model-card > * { position: relative; z-index: 2; }
       .map-model-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.32); }
@@ -485,22 +486,34 @@
         gap: 4px;
       }
       .mmc-map {
-        font-family: "Oxanium", sans-serif;
-        font-size: 11px;
+        font-family: "Inter", sans-serif;
+        font-size: 10px;
         font-weight: 800;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: #FFB380;
+        color: #FFB98A;
+        background: rgba(10, 11, 15, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 2px 6px;
+        border-radius: 5px;
       }
       .mmc-bot b {
-        font-family: "Play", sans-serif;
+        font-family: "Inter", sans-serif;
         font-size: 12px;
+        font-weight: 700;
         display: block;
-        line-height: 1.1;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .mmc-bot small {
-        font-size: 9.5px;
-        color: #B8BAC6;
+        font-size: 10px;
+        color: #B4B8C6;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       /* Flag Selector Bar + Glows + API Key Unlocker + OBS URL */
@@ -578,7 +591,7 @@
         padding: 8px 11px;
         color: #E2E4EC;
         font-size: 11.5px;
-        width: 210px;
+        width: 268px;
         outline: none;
       }
       .key-mini input:focus { border-color: var(--orange); }
@@ -1096,7 +1109,7 @@
 
           <div class="ot-export-bar">
             <div class="key-mini">
-              <input id="v4-key-inp" type="password" placeholder="Optional FACEIT API Key (live AVG, HS%, K/D, K/R, W/L)" />
+              <input id="v4-key-inp" type="password" placeholder="FACEIT API Key (live AVG, HS, K/D)" />
               <button type="button" class="flag-btn" id="v4-key-save" style="padding:7px 11px">Apply Key</button>
             </div>
 
@@ -1213,7 +1226,7 @@
       </div>
     </footer>
 
-    <script src="assets/widgets.js"></script>
+    <script src="assets/widgets.js?v=3"></script>
     <script>
       const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, fmtRank, flagUrl } = window.ALESSSIN_WIDGETS;
 
@@ -1346,7 +1359,7 @@
               </div>
               <div class="mmc-bot">
                 <b>${m.name}</b>
-                <small>${m.width} × ${m.height}</small>
+                <small>${m.tag}</small>
               </div>
             </button>
           `;
