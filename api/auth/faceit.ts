@@ -19,7 +19,7 @@ export default function handler(
 
   const clientId = (process.env.FACEIT_CLIENT_ID || "").trim();
   if (!clientId) {
-    res.setHeader("Location", `${origin}/?faceit_setup=1`);
+    res.setHeader("Location", `${origin}/?faceit_oauth_config=1`);
     res.status(302).end();
     return;
   }

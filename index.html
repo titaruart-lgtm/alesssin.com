@@ -1932,7 +1932,7 @@
     </div>
 
     <!-- =====================================================================
-         LOGIN WITH FACEIT & REAL OBS STATS ACTIVATION MODAL
+         ADMIN ONE-TIME OAUTH2 / API KEY SETUP MODAL (SHOWN ONLY IF OAUTH NOT SET YET)
          ===================================================================== -->
     <div class="studio-modal" id="faceit-auth-modal" hidden>
       <div class="auth-card">
@@ -1940,46 +1940,27 @@
           <div style="display:flex;align-items:center;gap:10px">
             <span class="faceit-bolt" style="width:26px;height:26px;font-size:14px">F</span>
             <div>
-              <strong style="font-family:'Play',sans-serif;font-size:17px;letter-spacing:0.04em;text-transform:uppercase">Login with FACEIT</strong>
-              <div style="font-size:11.5px;color:#9CA3B4">Connect your FACEIT profile &amp; activate 100% real AVG / HS / K/D / K/R in OBS</div>
+              <strong style="font-family:'Play',sans-serif;font-size:17px;letter-spacing:0.04em;text-transform:uppercase">FACEIT Connect OAuth2 Setup</strong>
+              <div style="font-size:11.5px;color:#9CA3B4">One-time developer setup so "Login with FACEIT" redirects straight to faceit.com</div>
             </div>
           </div>
           <button type="button" class="st-close" id="auth-close">✕</button>
         </div>
 
-        <!-- Option 1: Official FACEIT Connect OAuth2 + Quick Profile Sign-In -->
-        <div class="auth-box">
-          <a href="/api/auth/faceit" class="auth-oauth-btn" id="auth-oauth-link">
-            <span class="faceit-bolt" style="background:#111;color:#FF5500">F</span>
-            <span>Continue with Official FACEIT Connect (OAuth2)</span>
-          </a>
-          <div style="display:flex;gap:8px;margin-top:4px">
-            <input class="auth-inp" id="auth-quick-nick" placeholder="Or sign in instantly with FACEIT nickname (e.g. alesssin)..." />
-            <button type="button" class="btn-cut ghost" id="auth-quick-btn" style="padding:9px 15px;font-size:11.5px;white-space:nowrap">Connect Profile</button>
-          </div>
-          <div id="auth-user-banner" style="font-size:12px;color:#34D399;display:none"></div>
-        </div>
-
-        <!-- Option 2: 1-Time Free FACEIT Server API Key for Real OBS Stats (0 EUR) -->
         <div class="auth-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <strong style="font-size:12.5px;color:#FFD666;text-transform:uppercase;letter-spacing:0.06em">Real Match Stats in OBS (AVG · HS% · K/D · K/R · W/L)</strong>
+            <strong style="font-size:12.5px;color:#FFD666;text-transform:uppercase;letter-spacing:0.06em">FACEIT App Studio Credentials (0 EUR Free)</strong>
             <a href="https://developers.faceit.com" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:#FF8547;font-weight:700;text-decoration:underline">Open developers.faceit.com ↗</a>
           </div>
-          <p style="font-size:11.5px;color:#A6ADBE;line-height:1.5">
-            OBS Studio runs without browser cookies. Paste a free <b>Server Side API Key</b> from <b>developers.faceit.com → App Studio → API Keys</b> (0 EUR) so every player's real stats load automatically in OBS:
+          <p style="font-size:11.5px;color:#A6ADBE;line-height:1.55">
+            Create a free app on <b>developers.faceit.com → App Studio</b>, set Callback URL to <code style="color:#FFF;background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:4px" id="oauth-cb-hint">/api/auth/callback</code>, and paste your Client ID, Client Secret &amp; Server API Key (on Vercel, add them in <b>Environment Variables</b>):
           </p>
-          <input class="auth-inp" id="auth-v4-key" type="password" placeholder="Paste free FACEIT Server API Key (UUID)..." />
-          <details style="font-size:11.5px;color:#9CA3B4">
-            <summary style="cursor:pointer;font-weight:600;color:#CBD5E1">Optional: FACEIT Connect OAuth2 Client ID &amp; Secret</summary>
-            <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
-              <input class="auth-inp" id="auth-client-id" placeholder="FACEIT OAuth2 Client ID (Redirect: /api/auth/callback)" />
-              <input class="auth-inp" id="auth-client-secret" type="password" placeholder="FACEIT OAuth2 Client Secret" />
-            </div>
-          </details>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px">
+          <input class="auth-inp" id="auth-client-id" placeholder="FACEIT_CLIENT_ID (for direct accounts.faceit.com redirect)" />
+          <input class="auth-inp" id="auth-client-secret" type="password" placeholder="FACEIT_CLIENT_SECRET (for 7-day OAuth2 session)" />
+          <input class="auth-inp" id="auth-v4-key" type="password" placeholder="FACEIT_API_KEY (Server API Key — keeps stats live even when logged out)" />
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px">
             <span id="auth-save-msg" style="font-size:11.5px;color:#9CA3B4"></span>
-            <button type="button" class="btn-cut primary" id="auth-save-btn" style="padding:9px 18px;font-size:11.5px">Activate Real OBS Stats</button>
+            <button type="button" class="btn-cut primary" id="auth-save-btn" style="padding:10px 18px;font-size:11.5px">Save &amp; Redirect to FACEIT</button>
           </div>
         </div>
       </div>
@@ -2207,8 +2188,13 @@
         if (!n) return;
         try {
           activePlayer = await fetchLiveElo(n);
+          // Persist last active player's stats target so stats remain even after 7-day auto-logout!
+          localStorage.setItem("alesssin_active_nick", activePlayer.nickname);
           renderTheatreControls();
           renderTheatreWidget();
+          if (currentOAuthSession && currentOAuthSession.nickname.toLowerCase() === activePlayer.nickname.toLowerCase()) {
+            renderHeaderAuthState();
+          }
           if (n.toLowerCase() === "alesssin" || !document.getElementById("hero-wing-widget").innerHTML) {
             document.getElementById("hero-wing-widget").innerHTML = renderWidget(activePlayer, {
               model: "probox",
@@ -2550,67 +2536,120 @@
         setTimeout(() => { btn.textContent = "Copy Custom OBS Link"; }, 1800);
       });
       thNick.addEventListener("keydown", (e) => { if (e.key === "Enter") syncTheatrePlayer(); });
-      // ===== LOGIN WITH FACEIT & SERVER REAL OBS STATS ACTIVATION =====
+      // ===== DIRECT OFFICIAL FACEIT CONNECT REDIRECT + 7-DAY AUTO-EXPIRING SESSION =====
+      // Clean up legacy local-only user key so button only shows logged-in for real OAuth2 sessions
+      localStorage.removeItem("alesssin_faceit_user");
+
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
       const authModal = document.getElementById("faceit-auth-modal");
       const navFaceitBtn = document.getElementById("nav-faceit-login");
       const otFaceitBtn = document.getElementById("ot-faceit-btn");
       const otFaceitStatus = document.getElementById("ot-faceit-status");
+      let currentOAuthSession = null;
+      let sessionExpiryTimer = null;
 
-      function updateLoggedUserUI(nick, avatar, elo) {
-        if (!nick) return;
-        localStorage.setItem("alesssin_faceit_user", JSON.stringify({ nick, avatar: avatar || "", elo: elo || 0 }));
-        navFaceitBtn.innerHTML = `${avatar ? `<img src="${avatar}" alt="${nick}" />` : `<span class="faceit-bolt">F</span>`}<span>${nick}${elo ? ` · ${elo}` : ""}</span>`;
+      document.getElementById("oauth-cb-hint").textContent = `${window.location.origin}/api/auth/callback`;
+
+      function renderHeaderAuthState() {
+        if (currentOAuthSession && Date.now() < currentOAuthSession.expiresAt) {
+          const nick = currentOAuthSession.nickname;
+          const av = currentOAuthSession.avatar || (activePlayer?.nickname?.toLowerCase() === nick.toLowerCase() ? activePlayer.avatar : "");
+          const elo = activePlayer?.nickname?.toLowerCase() === nick.toLowerCase() ? activePlayer.elo : "";
+          const daysLeft = Math.max(1, Math.ceil((currentOAuthSession.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
+          navFaceitBtn.title = `Connected via FACEIT (${daysLeft}d left) — Click to disconnect`;
+          navFaceitBtn.innerHTML = `${av ? `<img src="${av}" alt="${nick}" />` : `<span class="faceit-bolt">F</span>`}<span>${nick}${elo ? ` · ${elo}` : ""}</span><span style="opacity:0.65;font-size:11px;margin-left:2px">✕</span>`;
+        } else {
+          currentOAuthSession = null;
+          navFaceitBtn.title = "Redirect to FACEIT Connect";
+          navFaceitBtn.innerHTML = `<span class="faceit-bolt">F</span><span id="nav-faceit-txt">Login with FACEIT</span>`;
+        }
       }
 
-      async function checkServerAuthStatus() {
+      async function performAutoOrManualLogout() {
+        if (sessionExpiryTimer) {
+          clearTimeout(sessionExpiryTimer);
+          sessionExpiryTimer = null;
+        }
+        currentOAuthSession = null;
+        await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+        renderHeaderAuthState();
+        // NOTE: Stats & active player (`alesssin_active_nick`, `activePlayer`, `/api/elo`) intentionally remain 100% active!
+      }
+
+      function scheduleSevenDayAutoLogout(expiresAt) {
+        if (sessionExpiryTimer) clearTimeout(sessionExpiryTimer);
+        const remainingMs = Math.max(0, expiresAt - Date.now());
+        if (remainingMs === 0) {
+          performAutoOrManualLogout();
+          return;
+        }
+        // Safe setTimeout cap (max 24h chunk, re-evaluated periodically)
+        sessionExpiryTimer = setTimeout(() => {
+          if (!currentOAuthSession || Date.now() >= currentOAuthSession.expiresAt) {
+            performAutoOrManualLogout();
+          } else {
+            scheduleSevenDayAutoLogout(currentOAuthSession.expiresAt);
+          }
+        }, Math.min(remainingMs, 12 * 60 * 60 * 1000));
+      }
+
+      async function refreshFaceitSession() {
         try {
-          const r = await fetch("/api/auth/status");
-          if (!r.ok) return;
-          const st = await r.json();
-          serverHasApiKey = Boolean(st.hasApiKey);
-          serverHasOAuth = Boolean(st.hasOAuth);
+          const [stRes, meRes] = await Promise.all([
+            fetch("/api/auth/status"),
+            fetch("/api/auth/me"),
+          ]);
+          if (stRes.ok) {
+            const st = await stRes.json();
+            serverHasApiKey = Boolean(st.hasApiKey);
+            serverHasOAuth = Boolean(st.hasOAuth);
+          }
+          if (meRes.ok) {
+            const me = await meRes.json();
+            if (me.authenticated && me.user && Date.now() < Number(me.user.expiresAt)) {
+              currentOAuthSession = {
+                nickname: me.user.nickname,
+                avatar: me.user.avatar || "",
+                expiresAt: Number(me.user.expiresAt),
+              };
+              localStorage.setItem("alesssin_active_nick", me.user.nickname);
+              scheduleSevenDayAutoLogout(currentOAuthSession.expiresAt);
+              renderHeaderAuthState();
+              if ((thNick.value || "").toLowerCase() !== me.user.nickname.toLowerCase()) {
+                syncTheatrePlayer(me.user.nickname);
+              }
+            } else {
+              currentOAuthSession = null;
+              renderHeaderAuthState();
+            }
+          }
           const hasBrowserKey = Boolean((localStorage.getItem("alesssin_v4_key") || "").trim());
           if (serverHasApiKey || hasBrowserKey) {
-            otFaceitStatus.innerHTML = `<span style="color:#34D399">● Real FACEIT Match Stats Active in OBS</span>`;
+            otFaceitStatus.innerHTML = `<span style="color:#34D399">● Live FACEIT Stats Active (Even Logged Out)</span>`;
+          } else if (currentOAuthSession) {
+            otFaceitStatus.innerHTML = `<span style="color:#34D399">● Connected as ${currentOAuthSession.nickname}</span>`;
           } else {
-            otFaceitStatus.textContent = "Login with FACEIT · Unlock Real OBS Stats";
+            otFaceitStatus.textContent = "Connect with FACEIT";
           }
         } catch {}
       }
 
-      function openAuthModal() {
-        const savedKey = localStorage.getItem("alesssin_v4_key") || "";
-        if (savedKey) document.getElementById("auth-v4-key").value = savedKey;
-        document.getElementById("auth-quick-nick").value = thNick.value || "alesssin";
-        authModal.hidden = false;
-      }
-      function closeAuthModal() {
-        authModal.hidden = true;
-      }
-
-      navFaceitBtn.addEventListener("click", openAuthModal);
-      otFaceitBtn.addEventListener("click", openAuthModal);
-      document.getElementById("auth-close").addEventListener("click", closeAuthModal);
-      authModal.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
-
-      document.getElementById("auth-quick-btn").addEventListener("click", async () => {
-        const n = (document.getElementById("auth-quick-nick").value || "").trim();
-        if (!n) return;
-        const banner = document.getElementById("auth-user-banner");
-        banner.style.display = "block";
-        banner.style.color = "#CBD5E1";
-        banner.textContent = `Verifying ${n} on FACEIT...`;
-        try {
-          const p = await fetchLiveElo(n);
-          updateLoggedUserUI(p.nickname, p.avatar, p.elo);
-          await syncTheatrePlayer(p.nickname);
-          banner.style.color = "#34D399";
-          banner.textContent = `Connected as ${p.nickname} (${p.elo} ELO · Level ${p.skillLevel})!`;
-        } catch (err) {
-          banner.style.color = "#F87171";
-          banner.textContent = err.message || "FACEIT player not found.";
+      function handleFaceitConnectClick() {
+        // If currently logged in (< 7 days), clicking disconnects session while keeping all stats active!
+        if (currentOAuthSession && Date.now() < currentOAuthSession.expiresAt) {
+          performAutoOrManualLogout();
+          return;
         }
+        // Direct redirect to FACEIT Connect OAuth2!
+        window.location.href = "/api/auth/faceit";
+      }
+
+      navFaceitBtn.addEventListener("click", handleFaceitConnectClick);
+      otFaceitBtn.addEventListener("click", () => {
+        window.location.href = "/api/auth/faceit";
       });
+      document.getElementById("auth-close").addEventListener("click", () => { authModal.hidden = true; });
+      authModal.addEventListener("click", (e) => { if (e.target === authModal) authModal.hidden = true; });
 
       document.getElementById("auth-save-btn").addEventListener("click", async () => {
         const apiKey = (document.getElementById("auth-v4-key").value || "").trim();
@@ -2618,7 +2657,7 @@
         const clientSecret = (document.getElementById("auth-client-secret").value || "").trim();
         const msg = document.getElementById("auth-save-msg");
         msg.style.color = "#CBD5E1";
-        msg.textContent = "Validating with FACEIT Data API v4...";
+        msg.textContent = "Saving credentials...";
 
         try {
           const resp = await fetch("/api/auth/local-config", {
@@ -2626,59 +2665,46 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ faceitApiKey: apiKey, faceitClientId: clientId, faceitClientSecret: clientSecret }),
           });
+          const json = await resp.json().catch(() => ({}));
           if (resp.ok) {
             if (apiKey) localStorage.setItem("alesssin_v4_key", apiKey);
-            await checkServerAuthStatus();
+            await refreshFaceitSession();
             await syncTheatrePlayer();
+            if (json.hasOAuth) {
+              msg.style.color = "#34D399";
+              msg.textContent = "Redirecting to FACEIT Connect...";
+              window.location.href = "/api/auth/faceit";
+              return;
+            }
             msg.style.color = "#34D399";
-            msg.textContent = "Activated! Real AVG / HS / K/D / K/R are now live in OBS.";
-            return;
-          }
-          const errJson = await resp.json().catch(() => ({}));
-          if (resp.status === 404 && apiKey) {
-            // Hosted static/serverless fallback: store key locally & embed in OBS link
-            localStorage.setItem("alesssin_v4_key", apiKey);
-            await checkServerAuthStatus();
-            await syncTheatrePlayer();
-            msg.style.color = "#34D399";
-            msg.textContent = "Saved! Copy your updated OBS Link (or set FACEIT_API_KEY in Vercel).";
+            msg.textContent = "API Key saved! Add Client ID & Secret to enable FACEIT OAuth redirect.";
             return;
           }
           msg.style.color = "#F87171";
-          msg.textContent = errJson.error || "Invalid FACEIT API key.";
+          msg.textContent = json.error || "On Vercel, set FACEIT_CLIENT_ID, FACEIT_CLIENT_SECRET & FACEIT_API_KEY in Project Environment Variables.";
         } catch {
-          if (apiKey) {
-            localStorage.setItem("alesssin_v4_key", apiKey);
-            await checkServerAuthStatus();
-            await syncTheatrePlayer();
-            msg.style.color = "#34D399";
-            msg.textContent = "Key saved for live stats!";
-          }
+          msg.style.color = "#F87171";
+          msg.textContent = "Set FACEIT_CLIENT_ID, FACEIT_CLIENT_SECRET & FACEIT_API_KEY in Vercel Environment Variables.";
         }
       });
 
-      // Handle OAuth2 callback query (?faceit_login=... or ?faceit_setup=1)
-      (function handleFaceitQueryReturn() {
-        const qp = new URLSearchParams(window.location.search);
-        const loggedNick = qp.get("faceit_login");
-        const loggedPic = qp.get("faceit_pic");
-        const wantSetup = qp.get("faceit_setup");
-        if (loggedNick) {
-          updateLoggedUserUI(loggedNick, loggedPic || "", 0);
-          setTimeout(() => syncTheatrePlayer(loggedNick), 150);
-          window.history.replaceState({}, "", window.location.pathname);
-        } else {
-          try {
-            const savedUser = JSON.parse(localStorage.getItem("alesssin_faceit_user") || "null");
-            if (savedUser?.nick) updateLoggedUserUI(savedUser.nick, savedUser.avatar, savedUser.elo);
-          } catch {}
+      // Check 7-day expiration every 60s so long-open tabs auto-disconnect right on schedule
+      setInterval(() => {
+        if (currentOAuthSession && Date.now() >= currentOAuthSession.expiresAt) {
+          performAutoOrManualLogout();
         }
-        if (wantSetup) {
-          openAuthModal();
+      }, 60000);
+
+      // Handle return from /api/auth/faceit if FACEIT_CLIENT_ID isn't configured yet on server
+      (function checkOAuthQueryFlags() {
+        const qp = new URLSearchParams(window.location.search);
+        if (qp.get("faceit_oauth_config")) {
+          authModal.hidden = false;
+          window.history.replaceState({}, "", window.location.pathname);
+        } else if (qp.get("faceit_error")) {
           window.history.replaceState({}, "", window.location.pathname);
         }
       })();
-      checkServerAuthStatus();
       document.getElementById("th-copy").addEventListener("click", () => {
         navigator.clipboard?.writeText(thUrl.value).catch(() => {});
         const btn = document.getElementById("th-copy");
@@ -2863,9 +2889,11 @@
       document.getElementById("scout-btn").addEventListener("click", runInlineScout);
       scInp.addEventListener("keydown", (e) => { if (e.key === "Enter") runInlineScout(); });
 
-      // Boot
+      // Boot — preserve last active player's stats even when logged out!
+      const bootNick = localStorage.getItem("alesssin_active_nick") || "alesssin";
       renderTheatreControls();
-      syncTheatrePlayer("alesssin");
+      syncTheatrePlayer(bootNick);
+      refreshFaceitSession();
       loadPodiumAndLadder();
     </script>
   </body>
