@@ -498,7 +498,8 @@
     const model = isCustomModel ? "custom" : meta.id;
     const lvl = Math.max(1, Math.min(10, Number(data.skillLevel || 1)));
     const eloNum = Number(data.elo || 0);
-    const eloFmt = eloNum.toLocaleString();
+    // Authentic raw FACEIT CS2 ELO digits (e.g. "2224", "4083", never "2,224"!)
+    const eloFmt = String(eloNum);
 
     const customAccent = opts?.accent && opts.accent !== "auto" ? opts.accent : "";
     const accent = ["orange", "gold", "red", "green", "cyan"].includes(customAccent)
@@ -572,8 +573,8 @@
               ${c.nick ? `<span class="aw-nick" style="font-size:14px;max-width:120px">${esc(data.nickname)}</span>` : ""}
             </div>
             <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px">
-              ${avHtml && c.lvl ? `<img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:25px;height:25px" />` : ""}
               <span class="aw-elo-num" style="font-size:29px">${eloFmt}</span>
+              ${avHtml && c.lvl ? `<img class="aw-crest" src="${iconSrc}" alt="Lvl ${lvl}" style="width:25px;height:25px" />` : ""}
             </div>
             ${
               enabledStats.length
@@ -854,8 +855,8 @@
             <span class="aw-nick">${esc(data.nickname)}</span>
           </div>
           <div class="aw-rad-z aw-rad-center">
-            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
             <span class="aw-elo-num">${eloFmt}</span>
+            <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
           </div>
           <div class="aw-rad-z aw-rad-quads">
             <div class="aw-rad-q"><span>AVG</span><b>${esc(st.avg)}</b></div>
@@ -931,13 +932,13 @@
       `;
     }
 
-    // 11. MINIMALBAR (Inferno — Ultra-Slim 40px Transparent Top-Bezel Tape)
+    // 11. MINIMALBAR (Inferno — Ultra-Slim 40px Top-Bezel Tape)
     if (model === "minimalbar") {
       return `
         <div class="aw-card aw-m-minimalbar ${flashCls}" data-accent="${accent}">
-          <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:22px;height:22px" />
           <span class="aw-nick" style="font-size:14px;max-width:130px">${esc(data.nickname)}</span>
-          <span class="aw-elo-num" style="font-size:16px;color:var(--aw-accent)">${eloFmt}</span>
+          <span class="aw-elo-num" style="font-size:16.5px;color:var(--aw-accent)">${eloFmt}</span>
+          <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:22px;height:22px" />
           <span class="aw-mb-dot"></span>
           <span class="aw-mb-kv"><span>AVG</span><b>${esc(st.avg)}</b></span>
           <span class="aw-mb-kv"><span>HS</span><b>${esc(st.hs)}</b></span>
@@ -987,8 +988,8 @@
               <img class="aw-avatar" src="${esc(avatarSrc)}" alt="${esc(data.nickname)}" />
               <span class="aw-nick">${esc(data.nickname)}</span>
               <div class="aw-vn-elo-line">
-                <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
                 <span class="aw-elo-num">${eloFmt}</span>
+                <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" />
               </div>
               ${deltaHtml}
             </div>
@@ -1049,10 +1050,10 @@
           </div>
           <div class="aw-sb-core">
             <div class="aw-sb-core-top">
-              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:28px;height:28px" />
               <span class="aw-elo-num">${eloFmt}</span>
+              <img class="aw-crest" src="${iconSrc}" alt="Level ${lvl}" style="width:28px;height:28px" />
             </div>
-            ${wlClean}
+            ${wlClean || `<span class="aw-sb-core-sub">${eloNum >= 3500 ? "CHALLENGER" : `FACEIT LVL ${lvl}`}</span>`}
           </div>
           <div class="aw-sb-wing right">
             <div style="text-align:center"><span class="aw-stat-lbl">AVG</span><b class="aw-stat-val">${esc(st.avg)}</b></div>

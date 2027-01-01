@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css?v=7" />
+    <link rel="stylesheet" href="assets/widgets.css?v=8" />
     <style>
       :root {
         --bg: #121214;
@@ -129,6 +129,102 @@
         transition: background 0.15s ease, transform 0.12s ease;
       }
       .nav-cta:hover { background: var(--orange-hi); transform: translateY(-1px); }
+
+      .nav-faceit-btn {
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: rgba(255, 85, 0, 0.14);
+        border: 1.5px solid rgba(255, 102, 26, 0.72);
+        color: #FFFFFF;
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .nav-faceit-btn:hover {
+        background: rgba(255, 85, 0, 0.28);
+        border-color: #FF8547;
+      }
+      .nav-faceit-btn img {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .faceit-bolt {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: #FF5500;
+        color: #FFF;
+        font-family: "Oxanium", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      /* Login with FACEIT Modal */
+      .auth-card {
+        width: 100%;
+        max-width: 540px;
+        background: #14161D;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .auth-oauth-btn {
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 165, 110, 0.55);
+        background: linear-gradient(135deg, #FF5500, #D93B00);
+        color: #FFFFFF;
+        font-family: "Play", "Inter", sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 10px 26px rgba(255, 85, 0, 0.35);
+      }
+      .auth-oauth-btn:hover { filter: brightness(1.08); }
+      .auth-box {
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .auth-inp {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0C0E13;
+        color: #FFF;
+        font-size: 12.5px;
+        outline: none;
+      }
+      .auth-inp:focus { border-color: var(--orange); }
 
       /* =====================================================================
          ACT I — CENTERED MONUMENTAL ARENA + 3D PARALLAX FLOATING STAGE
@@ -1362,14 +1458,20 @@
           <a href="#matchroom">Matchroom HUD</a>
           <a href="#podium">Live Top 10</a>
         </nav>
-        <a
-          class="nav-cta"
-          href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Add to Chrome
-        </a>
+        <div style="display:inline-flex;align-items:center;gap:8px">
+          <button type="button" class="nav-faceit-btn" id="nav-faceit-login">
+            <span class="faceit-bolt">F</span>
+            <span id="nav-faceit-txt">Login with FACEIT</span>
+          </button>
+          <a
+            class="nav-cta"
+            href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Add to Chrome
+          </a>
+        </div>
       </header>
     </div>
 
@@ -1450,10 +1552,10 @@
           </div>
 
           <div class="ot-export-bar">
-            <div class="key-mini">
-              <input id="v4-key-inp" type="password" placeholder="FACEIT API Key (live AVG, HS, K/D)" />
-              <button type="button" class="flag-btn" id="v4-key-save" style="padding:7px 11px">Apply Key</button>
-            </div>
+            <button type="button" class="nav-faceit-btn" id="ot-faceit-btn" style="height:36px;padding:0 14px">
+              <span class="faceit-bolt">F</span>
+              <span id="ot-faceit-status">Login with FACEIT · Unlock Real OBS Stats</span>
+            </button>
 
             <div class="ot-url-group">
               <input id="th-url" readonly />
@@ -1730,6 +1832,60 @@
       </div>
     </div>
 
+    <!-- =====================================================================
+         LOGIN WITH FACEIT & REAL OBS STATS ACTIVATION MODAL
+         ===================================================================== -->
+    <div class="studio-modal" id="faceit-auth-modal" hidden>
+      <div class="auth-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="faceit-bolt" style="width:26px;height:26px;font-size:14px">F</span>
+            <div>
+              <strong style="font-family:'Play',sans-serif;font-size:17px;letter-spacing:0.04em;text-transform:uppercase">Login with FACEIT</strong>
+              <div style="font-size:11.5px;color:#9CA3B4">Connect your FACEIT profile &amp; activate 100% real AVG / HS / K/D / K/R in OBS</div>
+            </div>
+          </div>
+          <button type="button" class="st-close" id="auth-close">✕</button>
+        </div>
+
+        <!-- Option 1: Official FACEIT Connect OAuth2 + Quick Profile Sign-In -->
+        <div class="auth-box">
+          <a href="/api/auth/faceit" class="auth-oauth-btn" id="auth-oauth-link">
+            <span class="faceit-bolt" style="background:#111;color:#FF5500">F</span>
+            <span>Continue with Official FACEIT Connect (OAuth2)</span>
+          </a>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <input class="auth-inp" id="auth-quick-nick" placeholder="Or sign in instantly with FACEIT nickname (e.g. alesssin)..." />
+            <button type="button" class="btn-cut ghost" id="auth-quick-btn" style="padding:9px 15px;font-size:11.5px;white-space:nowrap">Connect Profile</button>
+          </div>
+          <div id="auth-user-banner" style="font-size:12px;color:#34D399;display:none"></div>
+        </div>
+
+        <!-- Option 2: 1-Time Free FACEIT Server API Key for Real OBS Stats (0 EUR) -->
+        <div class="auth-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <strong style="font-size:12.5px;color:#FFD666;text-transform:uppercase;letter-spacing:0.06em">Real Match Stats in OBS (AVG · HS% · K/D · K/R · W/L)</strong>
+            <a href="https://developers.faceit.com" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:#FF8547;font-weight:700;text-decoration:underline">Open developers.faceit.com ↗</a>
+          </div>
+          <p style="font-size:11.5px;color:#A6ADBE;line-height:1.5">
+            OBS Studio runs without browser cookies. Paste a free <b>Server Side API Key</b> from <b>developers.faceit.com → App Studio → API Keys</b> (0 EUR) so every player's real stats load automatically in OBS:
+          </p>
+          <input class="auth-inp" id="auth-v4-key" type="password" placeholder="Paste free FACEIT Server API Key (UUID)..." />
+          <details style="font-size:11.5px;color:#9CA3B4">
+            <summary style="cursor:pointer;font-weight:600;color:#CBD5E1">Optional: FACEIT Connect OAuth2 Client ID &amp; Secret</summary>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+              <input class="auth-inp" id="auth-client-id" placeholder="FACEIT OAuth2 Client ID (Redirect: /api/auth/callback)" />
+              <input class="auth-inp" id="auth-client-secret" type="password" placeholder="FACEIT OAuth2 Client Secret" />
+            </div>
+          </details>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px">
+            <span id="auth-save-msg" style="font-size:11.5px;color:#9CA3B4"></span>
+            <button type="button" class="btn-cut primary" id="auth-save-btn" style="padding:9px 18px;font-size:11.5px">Activate Real OBS Stats</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer>
       <div class="ft-wrap">
         <div style="display:flex;align-items:center;gap:10px">
@@ -1746,7 +1902,7 @@
       </div>
     </footer>
 
-    <script src="assets/widgets.js?v=7"></script>
+    <script src="assets/widgets.js?v=8"></script>
     <script>
       const { MODELS, LEVEL_FILES, DEFAULT_CUSTOM, serializeCustomParams, fetchLiveElo, renderWidget, fmtRank, flagUrl } = window.ALESSSIN_WIDGETS;
 
@@ -1835,11 +1991,8 @@
       const thStage = document.getElementById("th-stage");
       const thUrl = document.getElementById("th-url");
       const thOpen = document.getElementById("th-open");
-      const v4KeyInp = document.getElementById("v4-key-inp");
-
-      if (localStorage.getItem("alesssin_v4_key")) {
-        v4KeyInp.value = localStorage.getItem("alesssin_v4_key");
-      }
+      let serverHasApiKey = false;
+      let serverHasOAuth = false;
 
       function currentMapFlag() {
         return flagByMap[activeModel] || "auto";
@@ -1853,7 +2006,7 @@
         const fl = currentMapFlag();
         if (fl !== "auto") p.set("flag", fl);
         const savedKey = (localStorage.getItem("alesssin_v4_key") || "").trim();
-        if (savedKey) p.set("key", savedKey);
+        if (savedKey && !serverHasApiKey) p.set("key", savedKey);
         return `${window.location.origin}/widget?${p.toString()}`;
       }
 
@@ -2021,7 +2174,7 @@
         const fl = flagByMap[activeVaultModel] || "auto";
         if (fl !== "auto") p.set("flag", fl);
         const savedKey = (localStorage.getItem("alesssin_v4_key") || "").trim();
-        if (savedKey) p.set("key", savedKey);
+        if (savedKey && !serverHasApiKey) p.set("key", savedKey);
         return `${window.location.origin}/widget?${p.toString()}`;
       }
 
@@ -2033,7 +2186,7 @@
         if (fl !== "auto") p.set("flag", fl);
         serializeCustomParams(customState, p);
         const savedKey = (localStorage.getItem("alesssin_v4_key") || "").trim();
-        if (savedKey) p.set("key", savedKey);
+        if (savedKey && !serverHasApiKey) p.set("key", savedKey);
         return `${window.location.origin}/widget?${p.toString()}`;
       }
 
@@ -2298,12 +2451,135 @@
         setTimeout(() => { btn.textContent = "Copy Custom OBS Link"; }, 1800);
       });
       thNick.addEventListener("keydown", (e) => { if (e.key === "Enter") syncTheatrePlayer(); });
-      document.getElementById("v4-key-save").addEventListener("click", () => {
-        const k = (v4KeyInp.value || "").trim();
-        if (k) localStorage.setItem("alesssin_v4_key", k);
-        else localStorage.removeItem("alesssin_v4_key");
-        syncTheatrePlayer();
+      // ===== LOGIN WITH FACEIT & SERVER REAL OBS STATS ACTIVATION =====
+      const authModal = document.getElementById("faceit-auth-modal");
+      const navFaceitBtn = document.getElementById("nav-faceit-login");
+      const otFaceitBtn = document.getElementById("ot-faceit-btn");
+      const otFaceitStatus = document.getElementById("ot-faceit-status");
+
+      function updateLoggedUserUI(nick, avatar, elo) {
+        if (!nick) return;
+        localStorage.setItem("alesssin_faceit_user", JSON.stringify({ nick, avatar: avatar || "", elo: elo || 0 }));
+        navFaceitBtn.innerHTML = `${avatar ? `<img src="${avatar}" alt="${nick}" />` : `<span class="faceit-bolt">F</span>`}<span>${nick}${elo ? ` · ${elo}` : ""}</span>`;
+      }
+
+      async function checkServerAuthStatus() {
+        try {
+          const r = await fetch("/api/auth/status");
+          if (!r.ok) return;
+          const st = await r.json();
+          serverHasApiKey = Boolean(st.hasApiKey);
+          serverHasOAuth = Boolean(st.hasOAuth);
+          const hasBrowserKey = Boolean((localStorage.getItem("alesssin_v4_key") || "").trim());
+          if (serverHasApiKey || hasBrowserKey) {
+            otFaceitStatus.innerHTML = `<span style="color:#34D399">● Real FACEIT Match Stats Active in OBS</span>`;
+          } else {
+            otFaceitStatus.textContent = "Login with FACEIT · Unlock Real OBS Stats";
+          }
+        } catch {}
+      }
+
+      function openAuthModal() {
+        const savedKey = localStorage.getItem("alesssin_v4_key") || "";
+        if (savedKey) document.getElementById("auth-v4-key").value = savedKey;
+        document.getElementById("auth-quick-nick").value = thNick.value || "alesssin";
+        authModal.hidden = false;
+      }
+      function closeAuthModal() {
+        authModal.hidden = true;
+      }
+
+      navFaceitBtn.addEventListener("click", openAuthModal);
+      otFaceitBtn.addEventListener("click", openAuthModal);
+      document.getElementById("auth-close").addEventListener("click", closeAuthModal);
+      authModal.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
+
+      document.getElementById("auth-quick-btn").addEventListener("click", async () => {
+        const n = (document.getElementById("auth-quick-nick").value || "").trim();
+        if (!n) return;
+        const banner = document.getElementById("auth-user-banner");
+        banner.style.display = "block";
+        banner.style.color = "#CBD5E1";
+        banner.textContent = `Verifying ${n} on FACEIT...`;
+        try {
+          const p = await fetchLiveElo(n);
+          updateLoggedUserUI(p.nickname, p.avatar, p.elo);
+          await syncTheatrePlayer(p.nickname);
+          banner.style.color = "#34D399";
+          banner.textContent = `Connected as ${p.nickname} (${p.elo} ELO · Level ${p.skillLevel})!`;
+        } catch (err) {
+          banner.style.color = "#F87171";
+          banner.textContent = err.message || "FACEIT player not found.";
+        }
       });
+
+      document.getElementById("auth-save-btn").addEventListener("click", async () => {
+        const apiKey = (document.getElementById("auth-v4-key").value || "").trim();
+        const clientId = (document.getElementById("auth-client-id").value || "").trim();
+        const clientSecret = (document.getElementById("auth-client-secret").value || "").trim();
+        const msg = document.getElementById("auth-save-msg");
+        msg.style.color = "#CBD5E1";
+        msg.textContent = "Validating with FACEIT Data API v4...";
+
+        try {
+          const resp = await fetch("/api/auth/local-config", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ faceitApiKey: apiKey, faceitClientId: clientId, faceitClientSecret: clientSecret }),
+          });
+          if (resp.ok) {
+            if (apiKey) localStorage.setItem("alesssin_v4_key", apiKey);
+            await checkServerAuthStatus();
+            await syncTheatrePlayer();
+            msg.style.color = "#34D399";
+            msg.textContent = "Activated! Real AVG / HS / K/D / K/R are now live in OBS.";
+            return;
+          }
+          const errJson = await resp.json().catch(() => ({}));
+          if (resp.status === 404 && apiKey) {
+            // Hosted static/serverless fallback: store key locally & embed in OBS link
+            localStorage.setItem("alesssin_v4_key", apiKey);
+            await checkServerAuthStatus();
+            await syncTheatrePlayer();
+            msg.style.color = "#34D399";
+            msg.textContent = "Saved! Copy your updated OBS Link (or set FACEIT_API_KEY in Vercel).";
+            return;
+          }
+          msg.style.color = "#F87171";
+          msg.textContent = errJson.error || "Invalid FACEIT API key.";
+        } catch {
+          if (apiKey) {
+            localStorage.setItem("alesssin_v4_key", apiKey);
+            await checkServerAuthStatus();
+            await syncTheatrePlayer();
+            msg.style.color = "#34D399";
+            msg.textContent = "Key saved for live stats!";
+          }
+        }
+      });
+
+      // Handle OAuth2 callback query (?faceit_login=... or ?faceit_setup=1)
+      (function handleFaceitQueryReturn() {
+        const qp = new URLSearchParams(window.location.search);
+        const loggedNick = qp.get("faceit_login");
+        const loggedPic = qp.get("faceit_pic");
+        const wantSetup = qp.get("faceit_setup");
+        if (loggedNick) {
+          updateLoggedUserUI(loggedNick, loggedPic || "", 0);
+          setTimeout(() => syncTheatrePlayer(loggedNick), 150);
+          window.history.replaceState({}, "", window.location.pathname);
+        } else {
+          try {
+            const savedUser = JSON.parse(localStorage.getItem("alesssin_faceit_user") || "null");
+            if (savedUser?.nick) updateLoggedUserUI(savedUser.nick, savedUser.avatar, savedUser.elo);
+          } catch {}
+        }
+        if (wantSetup) {
+          openAuthModal();
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      })();
+      checkServerAuthStatus();
       document.getElementById("th-copy").addEventListener("click", () => {
         navigator.clipboard?.writeText(thUrl.value).catch(() => {});
         const btn = document.getElementById("th-copy");
@@ -2394,7 +2670,7 @@
                       <span class="mono-nick">${p.nickname}</span>
                     </div>
                     <div class="mono-elo-pill">
-                      <span class="mono-elo">${Number(p.elo).toLocaleString()} <small style="font-size:11px;color:var(--orange-hi)">ELO</small></span>
+                      <span class="mono-elo">${Number(p.elo)} <small style="font-size:11px;color:var(--orange-hi)">ELO</small></span>
                       <span class="mono-meta">${rk}</span>
                     </div>
                   </div>
@@ -2417,7 +2693,7 @@
                     <span>${p.nickname}</span>
                   </div>
                   <div class="lr-ranks lr-hide-sm">${rk}</div>
-                  <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
+                  <div class="lr-elo">${Number(p.elo)}</div>
                   <div class="lr-hide-sm" style="text-align:right">
                     <button type="button" class="btn-cut ghost" style="padding:7px 14px;font-size:10.5px" data-jump="${p.nickname}">Overlay</button>
                   </div>
@@ -2472,7 +2748,7 @@
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:14px">
-                <span style="font-family:'Oxanium',sans-serif;font-size:22px;font-weight:800;color:var(--gold)">${Number(p.elo).toLocaleString()} <small style="font-size:11px;color:var(--orange-hi)">ELO</small></span>
+                <span style="font-family:'Oxanium',sans-serif;font-size:22px;font-weight:800;color:var(--gold)">${Number(p.elo)} <small style="font-size:11px;color:var(--orange-hi)">ELO</small></span>
                 <button type="button" class="btn-cut primary" style="padding:8px 16px;font-size:11px" id="sc-load-ov">Load Overlay</button>
               </div>
             </div>

@@ -10,23 +10,24 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css?v=7" />
+    <link rel="stylesheet" href="assets/widgets.css?v=8" />
     <style>
       html, body {
         margin: 0;
         padding: 0;
-        background: transparent !important;
+        background: rgba(0, 0, 0, 0) !important;
         overflow: hidden;
       }
       #overlay-root {
-        padding: 14px;
+        padding: 16px;
         display: inline-block;
+        background: transparent !important;
       }
     </style>
   </head>
-  <body>
+  <body class="obs-mode">
     <div id="overlay-root"></div>
-    <script src="assets/widgets.js?v=7"></script>
+    <script src="assets/widgets.js?v=8"></script>
     <script>
       const params = new URLSearchParams(window.location.search);
       const nick = (params.get("nick") || "alesssin").trim();
