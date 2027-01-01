@@ -108,6 +108,11 @@
 
   function renderWidget(data, opts) {
     const model = WIDGET_MODELS.some((m) => m.id === opts.model) ? opts.model : "classic";
+    const accent = ["orange", "gold", "red", "green", "cyan", "white"].includes(opts.accent)
+      ? opts.accent
+      : model === "challenger"
+        ? "gold"
+        : "orange";
     const showNick = opts.showNick !== false;
     const showForm = opts.showForm !== false;
     const showStats = opts.showStats !== false;
@@ -149,7 +154,7 @@
     // MODEL 2: Minimal Pill
     if (model === "pill") {
       return `
-        <div class="aw-card aw-model-pill">
+        <div class="aw-card aw-model-pill" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           <div class="aw-pill-info">
             ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : ""}
@@ -169,7 +174,7 @@
         if (data.todayWins || data.todayLosses) compactStats.push(`<span><strong>${data.todayWins}W-${data.todayLosses}L</strong></span>`);
       }
       return `
-        <div class="aw-card aw-model-esports">
+        <div class="aw-card aw-model-esports" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span><span class="aw-sep"></span>` : ""}
           <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
@@ -186,7 +191,7 @@
     if (model === "vertical") {
       const hasV4 = data.kdRatio > 0 || data.hsPercent > 0 || data.winRate > 0 || data.todayWins || data.todayLosses;
       return `
-        <div class="aw-card aw-model-vertical">
+        <div class="aw-card aw-model-vertical" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           ${showNick ? `<div class="aw-nick">${esc(data.nickname)}</div>` : ""}
           <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>FACEIT ELO</small></div>
@@ -209,7 +214,7 @@
 
     // MODELS 1 (classic), 5 (glass), 6 (challenger)
     return `
-      <div class="aw-card aw-model-${esc(model)}">
+      <div class="aw-card aw-model-${esc(model)}" data-accent="${accent}">
         <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
         <div class="aw-body">
           <div class="aw-top">

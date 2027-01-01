@@ -4,13 +4,21 @@
    ========================================================================== */
 
 .aw-card {
-  font-family: "Play", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --aw-accent: #FF5500;
+  --aw-accent-soft: rgba(255, 85, 0, 0.22);
+  font-family: "Chakra Petch", "Play", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
   color: #FFFFFF;
   position: relative;
   user-select: none;
   box-sizing: border-box;
 }
+.aw-card[data-accent="orange"] { --aw-accent: #FF5500; --aw-accent-soft: rgba(255, 85, 0, 0.25); }
+.aw-card[data-accent="gold"]   { --aw-accent: #F5A623; --aw-accent-soft: rgba(245, 166, 35, 0.25); }
+.aw-card[data-accent="red"]    { --aw-accent: #FF3B4E; --aw-accent-soft: rgba(255, 59, 78, 0.25); }
+.aw-card[data-accent="green"]  { --aw-accent: #32D35A; --aw-accent-soft: rgba(50, 211, 90, 0.25); }
+.aw-card[data-accent="cyan"]   { --aw-accent: #22D3EE; --aw-accent-soft: rgba(34, 211, 238, 0.25); }
+.aw-card[data-accent="white"]  { --aw-accent: #F4F4F5; --aw-accent-soft: rgba(244, 244, 245, 0.22); }
 .aw-card *, .aw-card *::before, .aw-card *::after {
   box-sizing: border-box;
 }
@@ -60,7 +68,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: #FF5500;
+  background: var(--aw-accent);
   transition: width 0.35s ease;
 }
 
@@ -86,7 +94,7 @@
   border-radius: 10px;
   background: #181818;
   border: 1px solid #2A2A2A;
-  border-left: 3px solid #FF5500;
+  border-left: 3px solid var(--aw-accent);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
   display: flex;
   align-items: center;
@@ -134,7 +142,7 @@
 .aw-model-classic .aw-elo small {
   font-size: 12px;
   font-weight: 700;
-  color: #FF5500;
+  color: var(--aw-accent);
   margin-left: 5px;
   letter-spacing: 0.05em;
 }
@@ -179,7 +187,7 @@
 }
 .aw-model-pill .aw-elo small {
   font-size: 11px;
-  color: #FF5500;
+  color: var(--aw-accent);
   margin-left: 4px;
 }
 .aw-model-pill .aw-delta {
@@ -198,7 +206,7 @@
   border-radius: 6px;
   background: linear-gradient(90deg, #1A1A1D 0%, #121214 100%);
   border: 1px solid #2C2C30;
-  border-bottom: 2px solid #FF5500;
+  border-bottom: 2px solid var(--aw-accent);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
@@ -231,7 +239,7 @@
 }
 .aw-model-esports .aw-elo small {
   font-size: 11px;
-  color: #FF5500;
+  color: var(--aw-accent);
   margin-left: 3px;
 }
 .aw-model-esports .aw-right {
@@ -250,7 +258,7 @@
   border-radius: 12px;
   background: #161618;
   border: 1px solid #2A2A2E;
-  border-top: 3px solid #FF5500;
+  border-top: 3px solid var(--aw-accent);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -280,7 +288,7 @@
   display: block;
   font-size: 10px;
   font-weight: 700;
-  color: #FF5500;
+  color: var(--aw-accent);
   letter-spacing: 0.1em;
   margin-top: 3px;
 }
