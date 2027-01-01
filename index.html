@@ -3,2699 +3,1418 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALESSSIN — FACEIT CS2 Browser Extension &amp; Stream Widgets</title>
+    <title>ALESSSIN — FACEIT CS2 Matchroom Intelligence &amp; Stream Overlays</title>
     <meta
       name="description"
-      content="FACEIT CS2 browser extension with premade party detection, real Last-30 player stats, and 7-map veto odds — plus free transparent OBS stream widgets and live EU/Country rank lookup."
+      content="ALESSSIN — Native FACEIT CS2 Chrome Extension (Premade Stack Detection, Real Last-30 Stats, 7-Map Veto) and Live Transparent OBS Stream Overlays."
     />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oxanium:wght@500;600;700;800&family=Play:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       :root {
-        --bg: #18181A;
-        --bg-alt: #1D1D20;
-        --nav: #161618;
-        --card: #222226;
-        --card-hi: #29292E;
-        --card-hover: #2F2F35;
-        --well: #141416;
-        --border: #34343B;
-        --border-hi: #46464F;
-        --text: #F5F5F7;
-        --text-2: #C7C7CF;
-        --muted: #8E8E98;
+        --bg: #131315;
+        --bg-deep: #0E0E10;
+        --surface: #1B1B1F;
+        --surface-hi: #232329;
+        --line: rgba(255, 255, 255, 0.1);
+        --line-hi: rgba(255, 255, 255, 0.22);
+        --text: #FFFFFF;
+        --sub: #A5A7B2;
         --orange: #FF5500;
-        --orange-hi: #FF6A1E;
-        --orange-soft: rgba(255, 85, 0, 0.14);
-        --orange-line: rgba(255, 98, 24, 0.48);
-        --green: #26C96F;
+        --orange-hi: #FF7324;
         --gold: #F5B942;
-        --red: #F04452;
+        --silver: #C8CED8;
+        --bronze: #D98A54;
+        --green: #2ED573;
       }
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        overflow-x: hidden;
-      }
-
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
       body {
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background-color: var(--bg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
         color: var(--text);
         line-height: 1.5;
         font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
+      h1, h2, h3, .ox { font-family: "Oxanium", "Play", sans-serif; }
+      .play { font-family: "Play", sans-serif; }
+      a { color: inherit; text-decoration: none; }
+      button { font-family: inherit; }
 
-      h1, h2, h3, h4 {
-        font-family: "Play", sans-serif;
-      }
-
-      .ox {
-        font-family: "Oxanium", "Play", sans-serif;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button, input {
-        font-family: inherit;
-      }
-
-      .wrap {
-        max-width: 1220px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* ===== TOP GAMING PORTAL BAR ===== */
-      .topbar {
-        position: sticky;
-        top: 0;
+      /* ===== FLOATING CAPSULE NAVIGATION ===== */
+      .hud-nav-wrap {
+        position: fixed;
+        top: 18px;
+        left: 0;
+        right: 0;
         z-index: 100;
-        background: rgba(22, 22, 24, 0.95);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+        pointer-events: none;
       }
-
-      .topbar-in {
-        height: 62px;
+      .hud-nav {
+        pointer-events: auto;
+        height: 54px;
+        padding: 0 8px 0 16px;
+        border-radius: 999px;
+        background: rgba(20, 20, 24, 0.82);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 18px;
+        gap: 24px;
       }
-
-      .topbar-left {
-        display: flex;
-        align-items: center;
-        height: 100%;
-        gap: 26px;
-      }
-
-      .brand {
+      .nav-brand {
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        cursor: pointer;
-      }
-
-      .brand img {
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
-        display: block;
-      }
-
-      .brand-meta {
-        display: flex;
-        flex-direction: column;
-        line-height: 1;
-        white-space: nowrap;
-      }
-
-      .brand-meta strong {
         font-family: "Oxanium", sans-serif;
-        font-size: 18px;
         font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--text);
-      }
-
-      .brand-meta span {
-        font-family: "Play", sans-serif;
-        font-size: 10px;
-        font-weight: 700;
+        font-size: 15px;
         letter-spacing: 0.1em;
-        color: var(--orange);
-        margin-top: 2px;
       }
-
+      .nav-brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
       .nav-links {
         display: flex;
-        align-items: stretch;
-        height: 100%;
-        gap: 4px;
-      }
-
-      .nav-link {
-        position: relative;
-        background: transparent;
-        border: none;
-        color: var(--text-2);
-        font-family: "Play", sans-serif;
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 0 14px;
-        cursor: pointer;
-        display: inline-flex;
         align-items: center;
-        transition: color 0.15s ease;
-        white-space: nowrap;
-      }
-
-      .nav-link:hover {
-        color: var(--text);
-      }
-
-      .nav-link.active {
-        color: var(--text);
-      }
-
-      .nav-link.active::after {
-        content: "";
-        position: absolute;
-        left: 10px;
-        right: 10px;
-        bottom: -1px;
-        height: 2px;
-        background: var(--orange);
-        box-shadow: 0 -2px 10px rgba(255, 85, 0, 0.6);
-      }
-
-      .topbar-right {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .quick-find {
-        display: flex;
-        align-items: center;
-        height: 36px;
-        width: 218px;
-        background: var(--well);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 0 5px 0 10px;
-        transition: border-color 0.15s ease;
-      }
-
-      .quick-find:focus-within {
-        border-color: var(--orange);
-      }
-
-      .quick-find svg {
-        color: var(--muted);
-        flex-shrink: 0;
-      }
-
-      .quick-find input {
-        width: 100%;
-        background: transparent;
-        border: none;
-        outline: none;
-        color: var(--text);
-        font-size: 12.5px;
-        padding: 0 8px;
-      }
-
-      .quick-find input::placeholder {
-        color: var(--muted);
-      }
-
-      .quick-find button {
-        height: 26px;
-        padding: 0 8px;
-        background: var(--card-hi);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        color: var(--text-2);
-        font-family: "Oxanium", sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .quick-find button:hover {
-        color: var(--text);
-        border-color: var(--border-hi);
-      }
-
-      .lang-toggle {
-        height: 36px;
-        padding: 0 11px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        color: var(--text-2);
-        font-family: "Oxanium", sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease;
-      }
-
-      .lang-toggle:hover {
-        border-color: var(--border-hi);
-        color: var(--text);
-      }
-
-      .lang-toggle b {
-        color: var(--orange);
-      }
-
-      .mobile-tabs {
-        display: none;
-        background: var(--nav);
-        border-top: 1px solid var(--border);
-        overflow-x: auto;
-      }
-
-      .mobile-tabs-in {
-        display: flex;
-        padding: 0 16px;
-      }
-
-      .mobile-tabs .nav-link {
-        height: 42px;
-        font-size: 11.5px;
-        padding: 0 12px;
-      }
-
-      @media (max-width: 1020px) {
-        .nav-links { display: none; }
-        .mobile-tabs { display: block; }
-      }
-
-      @media (max-width: 640px) {
-        .quick-find { display: none; }
-        .wrap { padding: 0 16px; }
-        .topbar-in { gap: 8px; }
-        .topbar-right { gap: 6px; }
-        .topbar-right .btn { padding: 0 10px; font-size: 11px; height: 34px; }
-        .lang-toggle { height: 34px; padding: 0 8px; font-size: 11px; }
-        .brand-meta strong { font-size: 15.5px; }
-        .brand-meta span { font-size: 8.5px; }
-      }
-
-      @media (max-width: 420px) {
-        .brand-meta span { display: none; }
-        .ld-models { grid-template-columns: repeat(2, 1fr); }
-        .ld-mbtn:nth-child(2) { border-right: none; }
-        .ld-mbtn:nth-child(1), .ld-mbtn:nth-child(2) { border-bottom: 1px solid var(--border); }
-      }
-
-      /* ===== GAMING BUTTONS ===== */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        height: 38px;
-        padding: 0 16px;
-        border-radius: 6px;
-        font-family: "Play", sans-serif;
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        border: 1px solid transparent;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-      }
-
-      .btn-lg {
-        height: 44px;
-        padding: 0 22px;
-        font-size: 13px;
-      }
-
-      .btn-sm {
-        height: 30px;
-        padding: 0 11px;
-        font-size: 11.5px;
-        border-radius: 5px;
-      }
-
-      .btn-orange {
-        background: var(--orange);
-        color: #FFFFFF;
-        border-color: var(--orange);
-      }
-
-      .btn-orange:hover {
-        background: var(--orange-hi);
-        border-color: var(--orange-hi);
-      }
-
-      .btn-carbon {
-        background: var(--card-hi);
-        color: var(--text);
-        border-color: var(--border-hi);
-      }
-
-      .btn-carbon:hover {
-        background: var(--card-hover);
-        border-color: #5A5A66;
-      }
-
-      .btn-outline {
-        background: var(--card);
-        color: var(--text-2);
-        border-color: var(--border);
-      }
-
-      .btn-outline:hover {
-        color: var(--text);
-        border-color: var(--orange-line);
-        background: var(--card-hi);
-      }
-
-      .btn:focus-visible,
-      input:focus-visible,
-      .nav-link:focus-visible {
-        outline: 2px solid var(--orange);
-        outline-offset: 2px;
-      }
-
-      /* ===== VIEWS ===== */
-      .pane {
-        display: none;
-      }
-
-      .pane.active {
-        display: block;
-      }
-
-      /* ===== ATMOSPHERIC CS2 GAMING HERO ===== */
-      .hero {
-        position: relative;
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
-        background: var(--bg);
-      }
-
-      .hero-map {
-        position: absolute;
-        inset: 0;
-        background-image: url("maps/de_dust2.png");
-        background-size: cover;
-        background-position: center 35%;
-        opacity: 0.34;
-        pointer-events: none;
-      }
-
-      .hero-atmosphere {
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(650px 380px at 16% 18%, rgba(255, 85, 0, 0.22), transparent 72%),
-          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 116px),
-          linear-gradient(90deg, rgba(24, 24, 26, 0.94) 0%, rgba(24, 24, 26, 0.82) 50%, rgba(24, 24, 26, 0.62) 100%),
-          linear-gradient(180deg, rgba(24, 24, 26, 0.25) 0%, rgba(24, 24, 26, 0.18) 65%, #18181A 100%);
-        pointer-events: none;
-      }
-
-      .hero-grid {
-        position: relative;
-        z-index: 2;
-        padding: 58px 0 64px;
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 38px;
-        align-items: center;
-      }
-
-      @media (max-width: 1020px) {
-        .hero-grid {
-          grid-template-columns: minmax(0, 1fr);
-          padding: 42px 0 48px;
-        }
-      }
-
-      .hero-wordmark {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-family: "Oxanium", sans-serif;
-        font-size: 15px;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--orange);
-        margin-bottom: 10px;
-      }
-
-      .hero-wordmark::after {
-        content: "";
-        width: 34px;
-        height: 2px;
-        background: var(--orange);
-      }
-
-      .hero h1 {
-        font-size: clamp(36px, 4.4vw, 54px);
-        font-weight: 700;
-        line-height: 1.05;
-        color: var(--text);
-        margin-bottom: 14px;
-      }
-
-      .hero-tagline {
-        font-family: "Play", sans-serif;
-        font-size: 19px;
-        font-weight: 700;
-        color: var(--text);
-        margin-bottom: 12px;
-      }
-
-      .hero-tagline em {
-        font-style: normal;
-        color: var(--orange);
-      }
-
-      .hero-lead {
-        font-size: 14.5px;
-        line-height: 1.64;
-        color: var(--text-2);
-        max-width: 530px;
-        margin-bottom: 24px;
-      }
-
-      .hero-btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 22px;
-      }
-
-      .hero-jumps {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .jump-tag {
-        background: rgba(34, 34, 38, 0.9);
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        height: 28px;
-        padding: 0 10px;
-        display: inline-flex;
-        align-items: center;
-        font-family: "Play", sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text-2);
-        cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease;
-      }
-
-      .jump-tag:hover {
-        border-color: var(--orange-line);
-        color: var(--text);
-      }
-
-      /* ===== HERO RIGHT: INTERACTIVE LIVE WIDGET & RANK DECK ===== */
-      .live-deck {
-        background: var(--card);
-        border: 1px solid var(--border-hi);
-        border-radius: 10px;
-        overflow: hidden;
-        min-width: 0;
-        max-width: 100%;
-        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
-      }
-
-      .ld-top {
-        background: var(--card-hi);
-        border-bottom: 1px solid var(--border);
-        padding: 10px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .ld-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: "Oxanium", sans-serif;
-        font-size: 11.5px;
-        font-weight: 700;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--text);
-      }
-
-      .live-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--green);
-        box-shadow: 0 0 8px rgba(38, 201, 111, 0.7);
-      }
-
-      .ld-players {
-        display: flex;
-        gap: 5px;
-        flex-wrap: wrap;
-      }
-
-      .ld-pbtn {
-        background: var(--well);
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        color: var(--text-2);
-        font-family: "Play", sans-serif;
-        font-size: 11.5px;
-        font-weight: 700;
-        height: 26px;
-        padding: 0 9px;
-        cursor: pointer;
-        transition: all 0.14s ease;
-      }
-
-      .ld-pbtn:hover {
-        color: var(--text);
-        border-color: var(--border-hi);
-      }
-
-      .ld-pbtn.active {
-        background: var(--orange);
-        border-color: var(--orange);
-        color: #FFFFFF;
-      }
-
-      .ld-stage {
-        position: relative;
-        min-height: 196px;
-        padding: 22px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-image:
-          linear-gradient(180deg, rgba(20, 20, 22, 0.42), rgba(20, 20, 22, 0.78)),
-          url("maps/de_mirage.png");
-        background-size: cover;
-        background-position: center;
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
-      }
-
-      .ld-stage-fit {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        max-width: 100%;
-      }
-
-      @media (max-width: 560px) {
-        .ld-stage { min-height: 164px; padding: 12px 8px; }
-        .ld-stage-fit { transform: scale(0.72); transform-origin: center center; }
-        .hero-btns .btn-lg { width: 100%; }
-      }
-
-      .ld-models {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        background: var(--well);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .ld-mbtn {
-        background: transparent;
-        border: none;
-        border-right: 1px solid var(--border);
-        height: 34px;
-        color: var(--text-2);
-        font-family: "Play", sans-serif;
-        font-size: 11.5px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background-color 0.14s ease, color 0.14s ease;
-      }
-
-      .ld-mbtn:last-child {
-        border-right: none;
-      }
-
-      .ld-mbtn:hover {
-        color: var(--text);
-        background: var(--card);
-      }
-
-      .ld-mbtn.active {
-        color: var(--orange);
-        background: var(--card);
-        box-shadow: inset 0 -2px 0 var(--orange);
-      }
-
-      .ld-foot {
-        padding: 12px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        background: var(--card);
-      }
-
-      .ld-ranks {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 12.5px;
-        color: var(--text-2);
-      }
-
-      .ld-ranks strong {
-        font-family: "Oxanium", sans-serif;
-        color: var(--text);
-        font-weight: 700;
-      }
-
-      /* ===== SECTION HEADINGS (CLEAN GAMING STYLE — NO AI PILLS OR 01 //) ===== */
-      .sec {
-        padding: 64px 0;
-      }
-
-      .sec-alt {
-        background: var(--bg-alt);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .sec-head {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-        margin-bottom: 28px;
-      }
-
-      .sec-title-box h2 {
-        font-size: clamp(25px, 3vw, 33px);
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.15;
-      }
-
-      .sec-bar {
-        width: 42px;
-        height: 2.5px;
-        background: var(--orange);
-        margin: 9px 0 10px;
-      }
-
-      .sec-title-box p {
-        font-size: 14px;
-        color: var(--text-2);
-        max-width: 560px;
-      }
-
-      /* ===== SECTION 1: ASYMMETRIC MATCHROOM EXTENSION SHOWCASE ===== */
-      .matchroom-split {
-        display: grid;
-        grid-template-columns: 330px minmax(0, 1fr);
         gap: 20px;
-        align-items: start;
       }
-
-      @media (max-width: 1020px) {
-        .matchroom-split {
-          grid-template-columns: minmax(0, 1fr);
-        }
+      .nav-links a {
+        font-family: "Play", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #B8BAC4;
+        transition: color 0.15s ease;
       }
+      .nav-links a:hover { color: #FFFFFF; }
+      @media (max-width: 780px) { .nav-links { display: none; } }
 
-      .feature-rail {
+      .nav-cta {
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #FFFFFF;
+        font-family: "Play", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        box-shadow: 0 4px 18px rgba(255, 85, 0, 0.4);
+        transition: background 0.15s ease, transform 0.12s ease;
+      }
+      .nav-cta:hover { background: var(--orange-hi); transform: translateY(-1px); }
+
+      /* =====================================================================
+         ACT I — CENTERED MONUMENTAL ARENA + 3D PARALLAX FLOATING STAGE
+         Zero "Left Paragraph + Right Box" SaaS template!
+         ===================================================================== */
+      .arena-hero {
+        position: relative;
+        min-height: 940px;
+        padding: 126px 24px 70px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
-      }
-
-      .f-step {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-left: 3px solid transparent;
-        border-radius: 8px;
-        padding: 14px 16px;
-        text-align: left;
-        cursor: pointer;
-        transition: all 0.15s ease;
-      }
-
-      .f-step:hover {
-        background: var(--card-hi);
-        border-color: var(--border-hi);
-      }
-
-      .f-step.active {
-        background: var(--card-hi);
-        border-color: var(--border-hi);
-        border-left-color: var(--orange);
-      }
-
-      .f-step-head {
-        display: flex;
         align-items: center;
-        justify-content: space-between;
-        margin-bottom: 4px;
-      }
-
-      .f-step strong {
-        font-family: "Play", sans-serif;
-        font-size: 15.5px;
-        font-weight: 700;
-        color: var(--text);
-      }
-
-      .f-step.active strong {
-        color: var(--orange);
-      }
-
-      .f-step span.tag {
-        font-family: "Oxanium", sans-serif;
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--muted);
-        text-transform: uppercase;
-      }
-
-      .f-step p {
-        font-size: 12.5px;
-        color: var(--text-2);
-        line-height: 1.5;
-      }
-
-      .matchroom-window {
-        background: var(--card);
-        border: 1px solid var(--border-hi);
-        border-radius: 10px;
         overflow: hidden;
-        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+        background:
+          radial-gradient(850px 440px at 50% 14%, rgba(255, 85, 0, 0.24), transparent 70%),
+          linear-gradient(180deg, rgba(19, 19, 21, 0.45) 0%, rgba(19, 19, 21, 0.88) 72%, #131315 100%),
+          url("maps/de_nuke.png") center top / cover no-repeat;
+      }
+      /* Conic spotlight beams */
+      .arena-beams {
+        position: absolute;
+        inset: -20% -10% 0;
+        background:
+          conic-gradient(from 158deg at 32% 0%, transparent 0deg, rgba(255, 98, 20, 0.11) 14deg, transparent 30deg),
+          conic-gradient(from 174deg at 68% 0%, transparent 0deg, rgba(255, 160, 60, 0.08) 14deg, transparent 28deg);
+        pointer-events: none;
+        z-index: 1;
+      }
+      #ember-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
       }
 
-      .mw-top {
-        background: var(--well);
-        border-bottom: 1px solid var(--border);
-        padding: 10px 16px;
-        display: flex;
+      .arena-head {
+        position: relative;
+        z-index: 4;
+        text-align: center;
+        max-width: 860px;
+        margin: 0 auto 40px;
+      }
+      .arena-crest-line {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 12px;
-        color: var(--text-2);
+        gap: 14px;
+        margin-bottom: 16px;
       }
-
-      .mw-top strong {
+      .arena-crest-line i {
+        width: 52px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--orange));
+      }
+      .arena-crest-line i:last-child {
+        background: linear-gradient(90deg, var(--orange), transparent);
+      }
+      .arena-crest-line span {
         font-family: "Play", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #FF945C;
+      }
+
+      .arena-head h1 {
+        font-size: clamp(42px, 6.2vw, 76px);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        text-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+        margin-bottom: 18px;
+      }
+      .arena-head h1 em {
+        font-style: normal;
         color: var(--orange);
+        text-shadow: 0 0 36px rgba(255, 85, 0, 0.45);
+      }
+      .arena-head p {
+        font-size: 16px;
+        color: #C8CAD4;
+        max-width: 610px;
+        margin: 0 auto 26px;
       }
 
-      .mw-screen {
-        background: #0E0E10;
+      .arena-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
       }
+      .btn-cut {
+        position: relative;
+        padding: 13px 28px;
+        font-family: "Play", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        border: none;
+        cursor: pointer;
+        clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+      .btn-cut.primary {
+        background: linear-gradient(135deg, #FF5500 0%, #FF7E2E 100%);
+        filter: drop-shadow(0 10px 24px rgba(255, 85, 0, 0.35));
+      }
+      .btn-cut.ghost {
+        background: rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(10px);
+      }
+      .btn-cut:hover { filter: brightness(1.12); transform: translateY(-2px); }
 
-      .mw-screen img {
+      /* 3D PERSPECTIVE TRIPLE-WING FLOATING STAGE */
+      .stage-3d-wrap {
+        position: relative;
+        z-index: 4;
+        width: 100%;
+        max-width: 1180px;
+        perspective: 1500px;
+        margin-top: 8px;
+      }
+      .stage-3d {
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.18s ease-out;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px 0 36px;
+      }
+      .center-deck {
+        width: 82%;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow:
+          0 40px 100px rgba(0, 0, 0, 0.85),
+          0 0 80px rgba(255, 85, 0, 0.16);
+        transform: rotateX(5deg);
+        background: #0D0D0F;
+      }
+      .center-deck img {
         display: block;
         width: 100%;
         height: auto;
       }
 
-      /* ===== SECTION 2: 3 LIVE RENDERED OBS OVERLAY SHOWCASE CARDS ===== */
-      .overlay-showcase-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+      /* Left Floating Wing — Live Real-Time Stream Overlay */
+      .wing-left {
+        position: absolute;
+        left: -10px;
+        bottom: 10px;
+        z-index: 6;
+        transform: translateZ(65px) rotateY(11deg);
+        filter: drop-shadow(0 26px 45px rgba(0, 0, 0, 0.82));
+      }
+      /* Right Floating Wing — Live Premade & Veto Tactical Pod */
+      .wing-right {
+        position: absolute;
+        right: -6px;
+        top: 22px;
+        z-index: 6;
+        transform: translateZ(55px) rotateY(-11deg);
+        background: rgba(18, 18, 22, 0.92);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-right: 3px solid var(--orange);
+        padding: 14px 18px;
+        width: 268px;
+        clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.78);
+      }
+      .wr-head {
+        font-family: "Play", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--orange-hi);
+        margin-bottom: 8px;
+      }
+      .wr-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .wr-row:last-child { border-bottom: none; }
+      .wr-row b { font-family: "Oxanium", sans-serif; }
+
+      @media (max-width: 1020px) {
+        .center-deck { width: 100%; transform: none; }
+        .wing-left { position: relative; left: 0; bottom: 0; transform: none; margin-top: 16px; }
+        .wing-right { display: none; }
+        .stage-3d { flex-direction: column; }
       }
 
-      @media (max-width: 1040px) {
-        .overlay-showcase-3 {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-
-      .ov-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        overflow: hidden;
+      /* =====================================================================
+         ACT II — FULL-BLEED MORPHING CS2 PANORAMA OVERLAY THEATRE
+         Zero grid of cards! The entire viewport backdrop morphs maps live!
+         ===================================================================== */
+      .overlay-theatre {
+        position: relative;
+        min-height: 620px;
+        padding: 84px 24px;
         display: flex;
         flex-direction: column;
-        transition: border-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .ov-card:hover {
-        border-color: var(--orange-line);
-        transform: translateY(-2px);
-      }
-
-      .ov-preview {
-        height: 178px;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
         background-size: cover;
         background-position: center;
+        transition: background-image 0.4s ease;
+      }
+      .overlay-theatre::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 48%, rgba(14, 14, 18, 0.25) 0%, rgba(14, 14, 18, 0.88) 78%),
+          linear-gradient(180deg, #131315 0%, transparent 18%, transparent 82%, #131315 100%);
+        pointer-events: none;
+      }
+      .ot-inner {
+        position: relative;
+        z-index: 3;
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      .ot-top-bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .ot-top-bar h2 {
+        font-size: clamp(28px, 3.8vw, 44px);
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .ot-top-bar h2 span { color: var(--orange); }
+
+      .ot-nick-pill {
+        display: flex;
+        align-items: center;
+        background: rgba(16, 16, 20, 0.86);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line-hi);
+        border-radius: 999px;
+        padding: 5px 6px 5px 16px;
+        gap: 10px;
+      }
+      .ot-nick-pill span {
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--sub);
+      }
+      .ot-nick-pill input {
+        background: transparent;
+        border: none;
+        color: #FFFFFF;
+        font-family: "Oxanium", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        width: 140px;
+        outline: none;
+      }
+      .ot-nick-pill button {
+        background: var(--orange);
+        color: #FFF;
+        border: none;
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      /* Full 1:1 Scale Centerpiece Live Widget Stage */
+      .ot-center-stage {
+        min-height: 220px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 14px;
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
+        padding: 20px 10px;
+        overflow-x: auto;
       }
 
-      .ov-scale {
-        transform: scale(0.76);
-        transform-origin: center center;
-        pointer-events: none;
-      }
-
-      .ov-meta {
-        padding: 14px 16px;
+      /* Sleek Bottom Filmstrip Rail for All 8 Architectures + Instant OBS Copy */
+      .ot-dock {
+        background: rgba(17, 17, 21, 0.88);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--line-hi);
+        border-radius: 14px;
+        padding: 14px 18px;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        flex-direction: column;
+        gap: 14px;
       }
-
-      .ov-meta strong {
-        display: block;
-        font-family: "Play", sans-serif;
-        font-size: 16px;
-        color: var(--text);
-      }
-
-      .ov-meta span {
-        font-family: "Oxanium", sans-serif;
-        font-size: 11.5px;
-        color: var(--muted);
-      }
-
-      /* ===== SECTION 3: 2-COLUMN LIVE FACEIT CS2 PLAYER RANK BOARD ===== */
-      .rank-search-bar {
+      .ot-rail {
         display: flex;
         gap: 8px;
-        flex-wrap: wrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
       }
-
-      .rank-search-bar input {
-        height: 38px;
-        width: 240px;
-        background: var(--well);
-        border: 1px solid var(--border-hi);
-        border-radius: 6px;
-        padding: 0 12px;
-        color: var(--text);
-        font-size: 13px;
-        outline: none;
-      }
-
-      .rank-search-bar input:focus {
-        border-color: var(--orange);
-      }
-
-      .roster-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      @media (max-width: 920px) {
-        .roster-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-
-      @media (max-width: 520px) {
-        .roster-row {
-          flex-wrap: wrap;
-        }
-        .rr-right {
-          width: 100%;
-          justify-content: space-between;
-          padding-top: 8px;
-          border-top: 1px solid var(--border);
-        }
-        .rr-elo-box {
-          text-align: left;
-        }
-        .rank-search-bar {
-          width: 100%;
-        }
-        .rank-search-bar input {
-          flex: 1;
-          width: auto;
-          min-width: 0;
-        }
-      }
-
-      .roster-row {
-        background: var(--card);
-        border: 1px solid var(--border);
+      .ot-mode-btn {
+        flex: 1;
+        min-width: 124px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 9px 12px;
         border-radius: 8px;
-        padding: 12px 15px;
+        color: #B8BAC4;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .ot-mode-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+      .ot-mode-btn.active {
+        background: rgba(255, 85, 0, 0.18);
+        border-color: var(--orange);
+        color: #FFFFFF;
+      }
+      .ot-mode-btn b {
+        font-family: "Play", sans-serif;
+        font-size: 12px;
+        display: block;
+      }
+      .ot-mode-btn small {
+        font-family: "Oxanium", sans-serif;
+        font-size: 10px;
+        color: var(--sub);
+      }
+
+      .ot-export-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
-        transition: border-color 0.15s ease, background-color 0.15s ease;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
       }
-
-      .roster-row:hover {
-        background: var(--card-hi);
-        border-color: var(--border-hi);
-      }
-
-      .rr-left {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-      }
-
-      .rr-pos {
-        font-family: "Oxanium", sans-serif;
-        font-size: 13px;
-        font-weight: 800;
-        color: var(--muted);
-        width: 22px;
-        flex-shrink: 0;
-      }
-
-      .rr-av-box {
-        position: relative;
-        width: 44px;
-        height: 44px;
-        flex-shrink: 0;
-      }
-
-      .rr-av {
-        width: 44px;
-        height: 44px;
-        border-radius: 7px;
-        object-fit: cover;
-        border: 1px solid var(--border-hi);
-        background: var(--well);
-      }
-
-      .rr-lvl {
-        position: absolute;
-        right: -5px;
-        bottom: -5px;
-        width: 21px;
-        height: 21px;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
-      }
-
-      .rr-ident {
-        min-width: 0;
-      }
-
-      .rr-name-line {
+      .ot-glows {
         display: flex;
         align-items: center;
         gap: 7px;
       }
-
-      .rr-name {
-        font-family: "Play", sans-serif;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      .ot-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
       }
+      .ot-dot.active { border-color: #FFFFFF; transform: scale(1.12); }
 
-      .cty-badge {
-        display: inline-flex;
+      .ot-url-group {
+        flex: 1;
+        min-width: 260px;
+        max-width: 640px;
+        display: flex;
+        gap: 8px;
         align-items: center;
-        height: 18px;
-        padding: 0 5px;
-        background: var(--well);
-        border: 1px solid var(--border);
-        border-radius: 3px;
+      }
+      .ot-url-group input {
+        flex: 1;
+        background: #0E0E11;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        color: #D8DAE3;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11.5px;
+      }
+
+      /* =====================================================================
+         ACT III — PIN-ANNOTATED INTERACTIVE MATCHROOM ANATOMY
+         Glowing Tactical Hotspots directly ON the Matchroom UI — zero side boxes!
+         ===================================================================== */
+      .anatomy-sec {
+        padding: 96px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .anat-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 34px;
+      }
+      .anat-header h2 {
+        font-size: clamp(28px, 3.8vw, 44px);
+        text-transform: uppercase;
+        line-height: 1.02;
+      }
+      .anat-header h2 span { color: var(--orange); }
+
+      .anat-canvas {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+      }
+      .anat-canvas img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Pulsing Tactical Pins directly on the real Matchroom image */
+      @keyframes pinPulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 85, 0, 0.7); }
+        70% { box-shadow: 0 0 0 16px rgba(255, 85, 0, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 85, 0, 0); }
+      }
+      .t-pin {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        margin-left: -17px;
+        margin-top: -17px;
+        border-radius: 50%;
+        background: var(--orange);
+        border: 2px solid #FFFFFF;
+        color: #FFFFFF;
         font-family: "Oxanium", sans-serif;
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--text-2);
-      }
-
-      .rr-sub {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 2px;
-      }
-
-      .rr-sub b {
-        color: var(--text-2);
-        font-weight: 600;
-      }
-
-      .rr-right {
+        font-size: 13px;
+        font-weight: 800;
         display: flex;
         align-items: center;
-        gap: 14px;
-        flex-shrink: 0;
+        justify-content: center;
+        cursor: pointer;
+        animation: pinPulse 2.2s infinite;
+        z-index: 5;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .t-pin:hover, .t-pin.active {
+        transform: scale(1.18);
+        background: #FFFFFF;
+        color: #111;
       }
 
-      .rr-elo-box {
-        text-align: right;
+      /* Floating HUD Readout Drawer anchored onto bottom-right of Matchroom image */
+      .anat-hud-callout {
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+        z-index: 6;
+        max-width: 390px;
+        background: rgba(15, 15, 19, 0.92);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-left: 4px solid var(--orange);
+        padding: 18px 20px;
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
       }
-
-      .rr-elo-box strong {
-        display: block;
-        font-family: "Oxanium", sans-serif;
-        font-size: 18px;
-        font-weight: 800;
-        color: var(--orange);
-        line-height: 1.05;
-      }
-
-      .rr-elo-box span {
+      .anat-hud-callout small {
         font-family: "Play", sans-serif;
         font-size: 10.5px;
         font-weight: 700;
-        color: var(--muted);
-        letter-spacing: 0.05em;
+        letter-spacing: 0.16em;
+        color: var(--orange-hi);
+        text-transform: uppercase;
       }
-
-      .rr-btns {
-        display: flex;
-        gap: 6px;
+      .anat-hud-callout h3 {
+        font-size: 20px;
+        margin: 4px 0 6px;
       }
-
-      /* ===== SECTION 4: FAQ & COMPATIBLE PLATFORMS ===== */
-      .faq-2x2 {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        margin-bottom: 24px;
-      }
-
-      @media (max-width: 780px) {
-        .faq-2x2 {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .faq-box {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 18px 20px;
-      }
-
-      .faq-box h4 {
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text);
-        margin-bottom: 6px;
-      }
-
-      .faq-box p {
-        font-size: 13.5px;
-        color: var(--text-2);
-        line-height: 1.58;
-      }
-
-      .platforms-strip {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-
-      @media (max-width: 760px) {
-        .platforms-strip {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      .plat-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        height: 58px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        font-family: "Oxanium", sans-serif;
+      .anat-hud-callout p {
         font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.07em;
-        color: var(--text-2);
+        color: #C8CAD4;
+        line-height: 1.55;
+      }
+      @media (max-width: 760px) {
+        .anat-hud-callout { position: relative; right: 0; bottom: 0; max-width: 100%; }
       }
 
-      /* ===== SUBPAGES (EXTENSION / WIDGET STUDIO / PLAYER LOOKUP) ===== */
-      .subpage {
-        padding: 46px 0 72px;
+      /* =====================================================================
+         ACT IV — ESPORTS TOP-3 MONOLITH PODIUM + CHALLENGER LADDER
+         Zero boring 8-rectangle grid! True tournament podium!
+         ===================================================================== */
+      .podium-sec {
+        padding: 90px 24px;
+        background:
+          radial-gradient(700px 340px at 50% 20%, rgba(245, 185, 66, 0.11), transparent 72%),
+          var(--bg-deep);
+        border-top: 1px solid var(--line);
       }
-
-      .studio-shell {
-        background: var(--card);
-        border: 1px solid var(--border-hi);
-        border-radius: 10px;
-        padding: 24px;
+      .pod-wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .pod-top {
         display: flex;
-        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
         gap: 20px;
+        margin-bottom: 46px;
       }
+      .pod-top h2 {
+        font-size: clamp(28px, 3.8vw, 44px);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .pod-top h2 span { color: var(--gold); }
 
-      .studio-row-2 {
+      /* 3 Asymmetric Height Esports Monoliths (#2 Left, #1 Tallest Center, #3 Right) */
+      .podium-stage {
         display: grid;
-        grid-template-columns: 1fr 1.2fr;
+        grid-template-columns: 1fr 1.14fr 1fr;
         gap: 20px;
         align-items: end;
+        margin-bottom: 26px;
+      }
+      @media (max-width: 860px) { .podium-stage { grid-template-columns: 1fr; } }
+
+      .monolith {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(180deg, #212127 0%, #141418 100%);
+        border: 1px solid var(--line-hi);
+        clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .monolith:hover { transform: translateY(-6px); }
+      .monolith.rank-1 {
+        min-height: 340px;
+        background:
+          radial-gradient(240px 160px at 50% 0%, rgba(245, 185, 66, 0.26), transparent 75%),
+          linear-gradient(180deg, #26221A 0%, #141310 100%);
+        border-color: rgba(245, 185, 66, 0.55);
+      }
+      .monolith.rank-2 {
+        min-height: 296px;
+        background:
+          radial-gradient(200px 140px at 50% 0%, rgba(200, 206, 216, 0.16), transparent 75%),
+          linear-gradient(180deg, #212329 0%, #141518 100%);
+      }
+      .monolith.rank-3 {
+        min-height: 276px;
+        background:
+          radial-gradient(200px 140px at 50% 0%, rgba(217, 138, 84, 0.18), transparent 75%),
+          linear-gradient(180deg, #241E1B 0%, #141312 100%);
       }
 
-      @media (max-width: 860px) {
-        .studio-row-2 {
-          grid-template-columns: 1fr;
-        }
+      .mono-place {
+        font-family: "Oxanium", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .rank-1 .mono-place { color: var(--gold); }
+      .rank-2 .mono-place { color: var(--silver); }
+      .rank-3 .mono-place { color: var(--bronze); }
+
+      .mono-av-box {
+        position: relative;
+        margin-bottom: 14px;
+      }
+      .mono-av {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--orange);
+      }
+      .rank-1 .mono-av { width: 98px; height: 98px; border-color: var(--gold); box-shadow: 0 0 30px rgba(245, 185, 66, 0.35); }
+      .rank-2 .mono-av { border-color: var(--silver); }
+      .rank-3 .mono-av { border-color: var(--bronze); }
+      .mono-crest {
+        position: absolute;
+        right: -6px;
+        bottom: -4px;
+        width: 34px;
+        height: 34px;
       }
 
-      .lbl {
-        display: block;
+      .mono-nick {
+        font-family: "Play", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .mono-elo {
+        font-family: "Oxanium", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1;
+        color: #FFFFFF;
+        margin-bottom: 8px;
+      }
+      .rank-1 .mono-elo { color: var(--gold); font-size: 36px; }
+      .mono-meta {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--sub);
+        margin-top: auto;
+      }
+
+      /* Sleek Seamless Horizontal Ribbon Strip for Runners-Up + Creator + Live Scout */
+      .ladder-ribbon {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .lr-row {
+        display: grid;
+        grid-template-columns: 48px 52px 1.4fr 1fr 130px 120px;
+        align-items: center;
+        gap: 14px;
+        padding: 13px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        transition: background 0.15s ease;
+      }
+      .lr-row:last-child { border-bottom: none; }
+      .lr-row:hover { background: rgba(255, 255, 255, 0.035); }
+      @media (max-width: 760px) {
+        .lr-row { grid-template-columns: 36px 44px 1fr 100px; }
+        .lr-hide-sm { display: none; }
+      }
+      .lr-num { font-family: "Oxanium", sans-serif; font-size: 14px; font-weight: 700; color: var(--sub); }
+      .lr-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+      .lr-name { font-family: "Play", sans-serif; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+      .creator-tag {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        padding: 2px 7px;
+        background: rgba(255, 85, 0, 0.2);
+        border: 1px solid var(--orange);
+        color: #FF945C;
+      }
+      .lr-ranks { font-size: 12.5px; color: var(--sub); }
+      .lr-elo { font-family: "Oxanium", sans-serif; font-size: 20px; font-weight: 800; color: var(--orange-hi); text-align: right; }
+
+      /* Live Instant Scout Bar Below Ladder */
+      .scout-strip {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--line-hi);
+        padding: 14px 18px;
+        border-radius: 10px;
+      }
+      .scout-strip input {
+        flex: 1;
+        min-width: 220px;
+        background: #101013;
+        border: 1px solid var(--line);
+        padding: 11px 14px;
+        border-radius: 7px;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+      }
+      .scout-strip input:focus { border-color: var(--orange); }
+      #scout-inline-result {
+        width: 100%;
+      }
+
+      /* ===== MINIMAL ACCORDION FAQ (NO BOX GRID!) & FOOTER ===== */
+      .faq-sec {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 84px 24px;
+      }
+      .faq-sec h2 {
+        font-size: 32px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      details.faq-line {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      details.faq-line summary {
+        list-style: none;
+        cursor: pointer;
+        font-family: "Play", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      details.faq-line summary::-webkit-details-marker { display: none; }
+      details.faq-line summary::after {
+        content: "+";
+        font-family: "Oxanium", sans-serif;
+        font-size: 22px;
+        color: var(--orange);
+      }
+      details.faq-line[open] summary::after { content: "−"; }
+      details.faq-line p {
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--sub);
+        line-height: 1.65;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        background: #0B0B0D;
+        padding: 36px 24px;
+        font-size: 12.5px;
+        color: var(--sub);
+      }
+      .ft-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .ft-links {
+        display: flex;
+        gap: 24px;
         font-family: "Play", sans-serif;
         font-size: 11.5px;
         font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--muted);
-        margin-bottom: 7px;
       }
-
-      .inp-flex {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .inp-flex input {
-        flex: 1;
-        min-width: 220px;
-        height: 40px;
-        background: var(--well);
-        border: 1px solid var(--border-hi);
-        border-radius: 6px;
-        padding: 0 13px;
-        color: var(--text);
-        font-size: 13.5px;
-        font-weight: 600;
-        outline: none;
-      }
-
-      .inp-flex input:focus {
-        border-color: var(--orange);
-      }
-
-      .models-8 {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-      }
-
-      @media (max-width: 860px) {
-        .models-8 {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      .m-tile {
-        background: var(--well);
-        border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 11px 13px;
-        text-align: left;
-        color: var(--text);
-        cursor: pointer;
-        transition: all 0.14s ease;
-      }
-
-      .m-tile:hover {
-        border-color: var(--border-hi);
-        background: var(--card-hi);
-      }
-
-      .m-tile.active {
-        border-color: var(--orange);
-        background: var(--orange-soft);
-      }
-
-      .m-tile strong {
-        display: block;
-        font-family: "Play", sans-serif;
-        font-size: 14px;
-      }
-
-      .m-tile span {
-        font-family: "Oxanium", sans-serif;
-        font-size: 11px;
-        color: var(--muted);
-      }
-
-      .chips-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .chip-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 32px;
-        padding: 0 12px;
-        background: var(--well);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        color: var(--text-2);
-        font-family: "Play", sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.14s ease;
-      }
-
-      .chip-btn:hover {
-        color: var(--text);
-        border-color: var(--border-hi);
-      }
-
-      .chip-btn.active {
-        background: var(--orange);
-        border-color: var(--orange);
-        color: #FFFFFF;
-      }
-
-      .chip-btn input {
-        accent-color: var(--orange);
-      }
-
-      .stage-box {
-        border: 1px solid var(--border-hi);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .stage-head {
-        background: var(--card-hi);
-        border-bottom: 1px solid var(--border);
-        padding: 10px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        font-size: 12px;
-        color: var(--text-2);
-      }
-
-      .stage-canvas {
-        min-height: 256px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 28px 16px;
-        background-size: cover;
-        background-position: center;
-        overflow-x: auto;
-      }
-
-      .stage-canvas.checker {
-        background-image:
-          linear-gradient(45deg, #25252A 25%, transparent 25%),
-          linear-gradient(-45deg, #25252A 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #25252A 75%),
-          linear-gradient(-45deg, transparent 75%, #25252A 75%);
-        background-size: 20px 20px;
-        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-        background-color: #19191D;
-      }
-
-      .ext-grid-6 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-top: 20px;
-      }
-
-      @media (max-width: 920px) {
-        .ext-grid-6 {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .ext-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-top: 2px solid var(--orange);
-        border-radius: 8px;
-        padding: 18px;
-      }
-
-      .ext-card h3 {
-        font-size: 17px;
-        margin-bottom: 6px;
-      }
-
-      .ext-card p {
-        font-size: 13px;
-        color: var(--text-2);
-        line-height: 1.56;
-      }
-
-      .profile-result {
-        background: var(--well);
-        border: 1px solid var(--border-hi);
-        border-radius: 8px;
-        padding: 22px;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      .pr-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .pr-stats-4 {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-
-      @media (max-width: 760px) {
-        .pr-stats-4 {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      .pr-stat {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 7px;
-        padding: 13px 14px;
-      }
-
-      .pr-stat span {
-        display: block;
-        font-family: "Play", sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--muted);
-        margin-bottom: 4px;
-      }
-
-      .pr-stat strong {
-        font-family: "Oxanium", sans-serif;
-        font-size: 22px;
-        font-weight: 800;
-        color: var(--text);
-      }
-
-      /* ===== FOOTER ===== */
-      .footer {
-        background: var(--nav);
-        border-top: 1px solid var(--border);
-        padding: 28px 0;
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-
-      .footer-in {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-
-      .footer-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .footer-left img {
-        width: 24px;
-        height: 24px;
-        border-radius: 5px;
-      }
-
-      .footer-left strong {
-        font-family: "Oxanium", sans-serif;
-        color: var(--text);
-        letter-spacing: 0.07em;
-      }
-
-      .footer-links {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .footer-links button,
-      .footer-links a {
-        background: none;
-        border: none;
-        color: var(--text-2);
-        font-family: "Play", sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        transition: color 0.14s ease;
-      }
-
-      .footer-links button:hover,
-      .footer-links a:hover {
-        color: var(--orange);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation: none !important;
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
+      .ft-links a:hover { color: #FFFFFF; }
     </style>
   </head>
   <body>
+    <!-- FLOATING CAPSULE NAVIGATION -->
+    <div class="hud-nav-wrap">
+      <header class="hud-nav">
+        <a href="#top" class="nav-brand">
+          <img src="assets/icon128.png" alt="ALESSSIN" />
+          ALESSSIN
+        </a>
+        <nav class="nav-links">
+          <a href="#theatre">Stream Overlays</a>
+          <a href="#matchroom">Matchroom HUD</a>
+          <a href="#podium">Live Standings</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a
+          class="nav-cta"
+          href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome
+        </a>
+      </header>
+    </div>
+
     <!-- =====================================================================
-         GAMING PORTAL TOPBAR
+         ACT I — CENTERED MONUMENTAL ARENA + 3D PARALLAX STAGE
          ===================================================================== -->
-    <header class="topbar">
-      <div class="wrap topbar-in">
-        <div class="topbar-left">
-          <div class="brand" data-go="overview" role="button" tabindex="0" aria-label="ALESSSIN Home">
-            <img src="assets/icon128.png" alt="ALESSSIN" />
-            <div class="brand-meta">
-              <strong>ALESSSIN</strong>
-              <span>FACEIT CS2 TOOLS</span>
-            </div>
-          </div>
+    <section class="arena-hero" id="top">
+      <div class="arena-beams"></div>
+      <canvas id="ember-canvas"></canvas>
 
-          <nav class="nav-links" aria-label="Main Navigation">
-            <button type="button" class="nav-link active" data-go="overview" data-i18n="nav_home">Home</button>
-            <button type="button" class="nav-link" data-go="extension" data-i18n="nav_ext">Browser Extension</button>
-            <button type="button" class="nav-link" data-go="widgets" data-i18n="nav_wid">Stream Widgets</button>
-            <button type="button" class="nav-link" data-go="lookup" data-i18n="nav_lkp">Player Lookup</button>
-          </nav>
+      <div class="arena-head">
+        <div class="arena-crest-line">
+          <i></i>
+          <span>FACEIT CS2 COMPETITIVE ECOSYSTEM</span>
+          <i></i>
         </div>
-
-        <div class="topbar-right">
-          <form class="quick-find" id="top-search-form" role="search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" />
-            </svg>
-            <input id="top-search-input" type="text" placeholder="Search FACEIT player..." aria-label="Search FACEIT player" />
-            <button type="submit">GO</button>
-          </form>
-
-          <button type="button" class="lang-toggle" id="lang-btn" title="Switch Language">
-            EN / <b id="lang-code">EN</b>
-          </button>
-
+        <h1>UNFAIR CLARITY.<br /><em>ZERO</em> PAYWALLS.</h1>
+        <p>
+          Expose enemy premade stacks before the map veto, inspect real Last-30 player stats inside faceit.com, and broadcast live ELO &amp; EU rankings on OBS, Twitch &amp; Kick.
+        </p>
+        <div class="arena-actions">
           <a
-            class="btn btn-orange"
+            class="btn-cut primary"
             href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span data-i18n="cta_add">Add to Chrome</span>
+            Install Chrome Extension
           </a>
+          <a class="btn-cut ghost" href="#theatre">Launch Overlay Theatre</a>
         </div>
       </div>
 
-      <nav class="mobile-tabs" aria-label="Mobile Navigation">
-        <div class="mobile-tabs-in">
-          <button type="button" class="nav-link active" data-go="overview" data-i18n="nav_home">Home</button>
-          <button type="button" class="nav-link" data-go="extension" data-i18n="nav_ext">Browser Extension</button>
-          <button type="button" class="nav-link" data-go="widgets" data-i18n="nav_wid">Stream Widgets</button>
-          <button type="button" class="nav-link" data-go="lookup" data-i18n="nav_lkp">Player Lookup</button>
-        </div>
-      </nav>
-    </header>
+      <!-- 3D Perspective Triple-Wing Stage -->
+      <div class="stage-3d-wrap" id="parallax-zone">
+        <div class="stage-3d" id="parallax-stage">
+          <!-- Left Wing: Live 1:1 Rendered Stream Overlay -->
+          <div class="wing-left" id="hero-wing-widget"></div>
 
-    <!-- =====================================================================
-         VIEW 1: HOME PORTAL
-         ===================================================================== -->
-    <main class="pane active" id="pane-overview">
-      <!-- WIDE ATMOSPHERIC CS2 GAMING HERO -->
-      <section class="hero">
-        <div class="hero-map" aria-hidden="true"></div>
-        <div class="hero-atmosphere" aria-hidden="true"></div>
-
-        <div class="wrap hero-grid">
-          <div>
-            <div class="hero-wordmark">ALESSSIN</div>
-            <h1 data-i18n="hero_h1">FACEIT Browser Extension &amp; Stream Widgets</h1>
-            <div class="hero-tagline" data-i18n="hero_tag">
-              Win the matchroom veto &amp; display <em>live ELO on stream</em>
-            </div>
-            <p class="hero-lead" data-i18n="hero_p">
-              Spot enemy premade stacks, inspect real Last-30 player stats, and compare 7-map win rates directly inside faceit.com. Pair your grind with free transparent OBS overlays for Twitch &amp; Kick.
-            </p>
-
-            <div class="hero-btns">
-              <a
-                class="btn btn-orange btn-lg"
-                href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="hero_cta_1">Add to Chrome</span>
-              </a>
-              <button type="button" class="btn btn-carbon btn-lg" data-go="widgets">
-                <span data-i18n="hero_cta_2">Create Stream Widget</span>
-              </button>
-            </div>
-
-            <div class="hero-jumps">
-              <button type="button" class="jump-tag" data-go="extension">Browser Extension</button>
-              <button type="button" class="jump-tag" data-go="widgets">8 OBS Overlays</button>
-              <button type="button" class="jump-tag" data-go="lookup">EU &amp; Country Ranks</button>
-            </div>
+          <!-- Centerpiece: Real Matchroom Intelligence Window -->
+          <div class="center-deck">
+            <img src="assets/matchroom-preview.png" alt="ALESSSIN inside FACEIT Matchroom" />
           </div>
 
-          <!-- INTERACTIVE LIVE OBS OVERLAY & PLAYER STAGE -->
-          <aside class="live-deck" aria-label="Live FACEIT Widget Preview">
-            <div class="ld-top">
-              <span class="ld-label"><i class="live-dot"></i> LIVE OVERLAY PREVIEW</span>
-              <div class="ld-players">
-                <button type="button" class="ld-pbtn active" data-hp="alesssin">alesssin</button>
-                <button type="button" class="ld-pbtn" data-hp="donk666">donk666</button>
-                <button type="button" class="ld-pbtn" data-hp="m0NESY">m0NESY</button>
-                <button type="button" class="ld-pbtn" data-hp="ZywOo">ZywOo</button>
-              </div>
-            </div>
-
-            <div class="ld-stage" id="hero-widget-stage">
-              <span style="font-size:13px;color:var(--text-2)">Loading live FACEIT ELO...</span>
-            </div>
-
-            <div class="ld-models" role="tablist" aria-label="Overlay Styles">
-              <button type="button" class="ld-mbtn active" data-hm="classic">Pro Card</button>
-              <button type="button" class="ld-mbtn" data-hm="radial">Radial Ring</button>
-              <button type="button" class="ld-mbtn" data-hm="hud">CS2 HUD</button>
-              <button type="button" class="ld-mbtn" data-hm="challenger">Challenger</button>
-            </div>
-
-            <div class="ld-foot">
-              <div class="ld-ranks" id="hero-rank-strip">
-                <span>FACEIT CS2 Live Sync</span>
-              </div>
-              <button type="button" class="btn btn-orange btn-sm" id="hero-customize-btn">
-                Customize Widget
-              </button>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- SECTION 1: ASYMMETRIC MATCHROOM EXTENSION SHOWCASE -->
-      <section class="sec">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="sec-title-box">
-              <h2>Inside the FACEIT Matchroom</h2>
-              <div class="sec-bar"></div>
-              <p>Native dark-mode stats built straight into faceit.com — know who you are playing before banning a single map.</p>
-            </div>
-            <a
-              class="btn btn-orange"
-              href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Install Chrome Extension
-            </a>
-          </div>
-
-          <div class="matchroom-split">
-            <div class="feature-rail" id="feature-rail"></div>
-
-            <div class="matchroom-window">
-              <div class="mw-top">
-                <span id="mw-active-note"><strong>Premade Party Detector</strong> — Exposes 2, 3, 4, and 5-stacks in both lobbies</span>
-                <button type="button" class="btn btn-outline btn-sm" data-go="extension">Extension Details</button>
-              </div>
-              <div class="mw-screen">
-                <img
-                  src="assets/matchroom-preview.png"
-                  alt="ALESSSIN Chrome Extension running inside a live FACEIT CS2 Matchroom"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: LIVE RENDERED OBS STREAM OVERLAYS GALLERY -->
-      <section class="sec sec-alt">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="sec-title-box">
-              <h2>OBS, Twitch &amp; Kick Stream Widgets</h2>
-              <div class="sec-bar"></div>
-              <p>Transparent 30-second live ELO browser sources with official Skill Level crests and EU / Country leaderboard ranks.</p>
-            </div>
-            <button type="button" class="btn btn-carbon" data-go="widgets">Open Full Widget Studio</button>
-          </div>
-
-          <div class="overlay-showcase-3" id="home-overlay-gallery"></div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: 2-COLUMN LIVE FACEIT CS2 PLAYER RANKINGS -->
-      <section class="sec">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="sec-title-box">
-              <h2>Live FACEIT CS2 Standings</h2>
-              <div class="sec-bar"></div>
-              <p>Real-time ELO, Regional EU standings, and National ranks pulled live from FACEIT.</p>
-            </div>
-
-            <form class="rank-search-bar" id="home-rank-form">
-              <input id="home-rank-input" type="text" placeholder="Enter any FACEIT nickname..." aria-label="Enter any FACEIT nickname" />
-              <button type="submit" class="btn btn-orange">Check Rank</button>
-            </form>
-          </div>
-
-          <div class="roster-grid" id="roster-grid"></div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: FAQ & SUPPORTED PLATFORMS -->
-      <section class="sec sec-alt">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="sec-title-box">
-              <h2>Frequently Asked Questions</h2>
-              <div class="sec-bar"></div>
-            </div>
-          </div>
-
-          <div class="faq-2x2">
-            <div class="faq-box">
-              <h4>Is ALESSSIN completely free?</h4>
-              <p>Yes. Both our Chrome Web Store matchroom extension and all 8 OBS stream overlays are 100% free with zero watermarks and zero subscriptions.</p>
-            </div>
-            <div class="faq-box">
-              <h4>Are the matchroom stats and ranks real?</h4>
-              <p>Every ELO value, EU rank, Country rank, and Last-30 player stat comes directly from live FACEIT CS2 data — never estimated or mocked.</p>
-            </div>
-            <div class="faq-box">
-              <h4>Where are my private player notes stored?</h4>
-              <p>Strictly inside your own Chrome browser storage. Your personal teammate notes and lobby settings never leave your machine.</p>
-            </div>
-            <div class="faq-box">
-              <h4>How fast does the OBS overlay refresh on stream?</h4>
-              <p>Every 30 seconds automatically inside OBS Studio or Streamlabs on a transparent Browser Source canvas.</p>
-            </div>
-          </div>
-
-          <div class="platforms-strip">
-            <div class="plat-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="12" r="3.5" />
-                <line x1="20.2" y1="8.5" x2="12" y2="8.5" />
-              </svg>
-              GOOGLE CHROME
-            </div>
-            <div class="plat-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5F5F7" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 3a6 6 0 0 0 6 9 6 6 0 0 1-6 9 6 6 0 0 1-6-9 6 6 0 0 0 6-9z" />
-              </svg>
-              OBS STUDIO
-            </div>
-            <div class="plat-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A970FF" stroke-width="1.8" aria-hidden="true">
-                <path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7" />
-              </svg>
-              TWITCH
-            </div>
-            <div class="plat-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#26C96F" stroke-width="2" aria-hidden="true">
-                <path d="M6 4v16M18 4l-8 8 8 8" />
-              </svg>
-              KICK
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =====================================================================
-         VIEW 2: BROWSER EXTENSION
-         ===================================================================== -->
-    <main class="pane subpage" id="pane-extension">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-title-box">
-            <h2>ALESSSIN — FACEIT Stats &amp; Party Detector</h2>
-            <div class="sec-bar"></div>
-            <p>Official Chrome Web Store release v1.0.0 built natively for FACEIT CS2 matchrooms.</p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-outline" href="/privacy">Privacy Policy</a>
-            <a
-              class="btn btn-orange"
-              href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Add to Chrome — Free
-            </a>
-          </div>
-        </div>
-
-        <div class="matchroom-window">
-          <div class="mw-top">
-            <span><strong>ALESSSIN Chrome Extension v1.0.0</strong> — Live FACEIT CS2 Matchroom View</span>
-            <span class="ox" style="font-size:11px;color:var(--muted)">MANIFEST V3</span>
-          </div>
-          <div class="mw-screen">
-            <img src="assets/matchroom-preview.png" alt="ALESSSIN Matchroom Extension Full Preview" />
-          </div>
-        </div>
-
-        <div class="ext-grid-6">
-          <div class="ext-card">
-            <h3>Premade Stack Detector</h3>
-            <p>Identifies coordinated 2-stacks, 3-stacks, 4-stacks, and 5-stacks in every lobby using FACEIT party IDs and match overlap.</p>
-          </div>
-          <div class="ext-card">
-            <h3>Real Last-30 Combat Stats</h3>
-            <p>Shows Win Rate, K/D Ratio, ADR, Kills/Round, Avg K/D/A, Headshot %, and net ELO change directly under each player.</p>
-          </div>
-          <div class="ext-card">
-            <h3>7-Map Veto Win Odds</h3>
-            <p>Compares Team A vs Team B win percentages and total matches played across all 7 active-duty CS2 maps.</p>
-          </div>
-          <div class="ext-card">
-            <h3>1-Click CS2 Connect</h3>
-            <p>Launch straight into the match server via steam://connect, copy the connect IP automatically, and toggle queue Auto-Accept.</p>
-          </div>
-          <div class="ext-card">
-            <h3>Private Local Player Notes</h3>
-            <p>Tag players and save quick tactical reminders stored locally inside your browser with zero external sync.</p>
-          </div>
-          <div class="ext-card">
-            <h3>Fast Progressive Loading</h3>
-            <p>Loads 10-player lobby stats smoothly without triggering FACEIT HTTP 429 rate-limit blocks.</p>
+          <!-- Right Wing: Angled Tactical Veto Readout -->
+          <div class="wing-right">
+            <div class="wr-head">PRE-VETO RADAR · LIVE</div>
+            <div class="wr-row"><span>Lobby Structure</span><b style="color:#FF7324">vs 3-Stack</b></div>
+            <div class="wr-row"><span>Best Map Pick</span><b style="color:#2ED573">Ancient 64%</b></div>
+            <div class="wr-row"><span>Priority Ban</span><b style="color:#FF5E6C">Inferno 38%</b></div>
+            <div class="wr-row"><span>Auto-Accept &amp; IP</span><b style="color:#FFF">ARMED</b></div>
           </div>
         </div>
       </div>
-    </main>
+    </section>
 
     <!-- =====================================================================
-         VIEW 3: STREAM WIDGETS STUDIO
+         ACT II — FULL-BLEED MORPHING CS2 PANORAMA OVERLAY THEATRE
          ===================================================================== -->
-    <main class="pane subpage" id="pane-widgets">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-title-box">
-            <h2>OBS Stream Widget Studio</h2>
-            <div class="sec-bar"></div>
-            <p>Customize your live FACEIT CS2 overlay and copy the Browser Source URL into OBS Studio or Streamlabs.</p>
+    <section class="overlay-theatre" id="theatre" style="background-image:url('maps/de_mirage.png')">
+      <div class="ot-inner">
+        <div class="ot-top-bar">
+          <div>
+            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--orange-hi);text-transform:uppercase;font-weight:700">OBS · STREAMLABS · TWITCH · KICK</span>
+            <h2>LIVE STREAM <span>OVERLAY THEATRE</span></h2>
+          </div>
+
+          <div class="ot-nick-pill">
+            <span>FACEIT</span>
+            <input id="th-nick" value="alesssin" placeholder="alesssin..." />
+            <button type="button" id="th-load">Sync</button>
           </div>
         </div>
 
-        <div class="studio-shell">
-          <div class="studio-row-2">
-            <div>
-              <label class="lbl" for="st-nick">FACEIT Nickname</label>
-              <div class="inp-flex">
-                <input id="st-nick" type="text" value="alesssin" placeholder="alesssin, donk666, m0NESY..." />
-                <button type="button" class="btn btn-orange" id="st-load">Load Player</button>
-              </div>
-            </div>
+        <!-- 1:1 Full-Size Live Rendered Overlay Floating Over Full-Screen CS2 Map -->
+        <div class="ot-center-stage" id="th-stage">Loading live FACEIT ELO...</div>
 
-            <div>
-              <span class="lbl">Glow Accent</span>
-              <div class="chips-row" id="st-glows"></div>
-            </div>
-          </div>
+        <!-- Filmstrip Rail + Instant OBS URL Export -->
+        <div class="ot-dock">
+          <div class="ot-rail" id="th-rail"></div>
 
-          <div>
-            <span class="lbl">Widget Model (Recommended OBS Size)</span>
-            <div class="models-8" id="st-models"></div>
-          </div>
+          <div class="ot-export-bar">
+            <div class="ot-glows" id="th-glows"></div>
 
-          <div>
-            <span class="lbl">Displayed Stats</span>
-            <div class="chips-row">
-              <label class="chip-btn"><input type="checkbox" id="opt-avatar" checked /> Avatar</label>
-              <label class="chip-btn"><input type="checkbox" id="opt-nick" checked /> Nickname</label>
-              <label class="chip-btn"><input type="checkbox" id="opt-stats" checked /> Ranks / Stats</label>
-              <label class="chip-btn"><input type="checkbox" id="opt-form" checked /> Recent W/L</label>
-              <label class="chip-btn"><input type="checkbox" id="opt-prog" checked /> Level Bar</label>
-            </div>
-          </div>
-
-          <div class="stage-box">
-            <div class="stage-head">
-              <span>Live Preview (100% transparent background in OBS)</span>
-              <div class="chips-row" id="st-bgs"></div>
-            </div>
-            <div class="stage-canvas" id="st-canvas">Loading live FACEIT ELO...</div>
-          </div>
-
-          <div>
-            <label class="lbl" id="st-dim-lbl" for="st-url">OBS Browser Source URL</label>
-            <div class="inp-flex">
-              <input id="st-url" type="text" readonly style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px" />
-              <button type="button" class="btn btn-orange" id="st-copy">Copy OBS URL</button>
-              <a class="btn btn-carbon" id="st-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
+            <div class="ot-url-group">
+              <input id="th-url" readonly />
+              <button type="button" class="btn-cut primary" id="th-copy" style="padding:10px 20px;font-size:11.5px">Copy OBS Link</button>
+              <a class="btn-cut ghost" id="th-open" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;font-size:11.5px">Open</a>
             </div>
           </div>
         </div>
       </div>
-    </main>
+    </section>
 
     <!-- =====================================================================
-         VIEW 4: PLAYER LOOKUP
+         ACT III — PIN-ANNOTATED INTERACTIVE MATCHROOM ANATOMY
          ===================================================================== -->
-    <main class="pane subpage" id="pane-lookup">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-title-box">
-            <h2>FACEIT CS2 Player Lookup</h2>
-            <div class="sec-bar"></div>
-            <p>Check any player's live CS2 ELO, Skill Level, Regional EU standing, and Country rank.</p>
-          </div>
+    <section class="anatomy-sec" id="matchroom">
+      <div class="anat-header">
+        <div>
+          <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--orange-hi);text-transform:uppercase;font-weight:700">CHROME EXTENSION v1.0.0 · CLICK ANY HOTSPOT</span>
+          <h2>INSIDE THE <span>MATCHROOM</span></h2>
         </div>
+        <a
+          class="btn-cut primary"
+          href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome — Free
+        </a>
+      </div>
 
-        <div class="studio-shell">
-          <div class="inp-flex">
-            <input
-              id="sc-input"
-              type="text"
-              value="alesssin"
-              placeholder="Enter FACEIT nickname (e.g. alesssin, donk666, m0NESY, ZywOo, NiKo)..."
-            />
-            <button type="button" class="btn btn-orange" id="sc-btn">Search Player</button>
-          </div>
+      <div class="anat-canvas">
+        <img src="assets/matchroom-preview.png" alt="ALESSSIN Matchroom Anatomy" />
 
-          <div class="chips-row">
-            <button type="button" class="chip-btn" data-preset="alesssin">alesssin</button>
-            <button type="button" class="chip-btn" data-preset="donk666">donk666</button>
-            <button type="button" class="chip-btn" data-preset="m0NESY">m0NESY</button>
-            <button type="button" class="chip-btn" data-preset="ZywOo">ZywOo</button>
-            <button type="button" class="chip-btn" data-preset="NiKo">NiKo</button>
-            <button type="button" class="chip-btn" data-preset="ropz">ropz</button>
-            <button type="button" class="chip-btn" data-preset="b1t">b1t</button>
-            <button type="button" class="chip-btn" data-preset="jL">jL</button>
-          </div>
+        <!-- Interactive Pulsing Hotspots Directly Over Real UI Regions -->
+        <button type="button" class="t-pin active" style="left:63%;top:49%" data-pin="0" title="Premade Stack Detector">1</button>
+        <button type="button" class="t-pin" style="left:28%;top:35%" data-pin="1" title="Last-30 Real Player Stats">2</button>
+        <button type="button" class="t-pin" style="left:48%;top:66%" data-pin="2" title="Smart 7-Map Veto">3</button>
+        <button type="button" class="t-pin" style="left:53%;top:50%" data-pin="3" title="Auto-Accept & 1-Click CS2">4</button>
 
-          <div id="sc-out"></div>
+        <div class="anat-hud-callout" id="anat-callout">
+          <small id="ac-kicker">HOTSPOT 01 // LOBBY RADAR</small>
+          <h3 id="ac-title">Premade 2/3/4/5-Stack Detector</h3>
+          <p id="ac-desc">Automatically links players sharing an active FACEIT partyId or recent match history so you know immediately which opponents are coordinated on voice comms.</p>
         </div>
       </div>
-    </main>
+    </section>
 
     <!-- =====================================================================
-         FOOTER
+         ACT IV — ESPORTS TOP-3 MONOLITH PODIUM + LIVE LADDER
          ===================================================================== -->
-    <footer class="footer">
-      <div class="wrap footer-in">
-        <div class="footer-left">
-          <img src="assets/icon128.png" alt="ALESSSIN" />
-          <strong>ALESSSIN</strong>
-          <span>FACEIT widgets, browser extension &amp; CS2 stream tools. Not affiliated with FACEIT Ltd.</span>
+    <section class="podium-sec" id="podium">
+      <div class="pod-wrap">
+        <div class="pod-top">
+          <div>
+            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;font-weight:700">REAL-TIME EU &amp; NATIONAL RANKINGS</span>
+            <h2>LIVE CS2 <span>CHALLENGER PODIUM</span></h2>
+          </div>
+          <span style="font-size:13px;color:var(--sub)">Click any player to load their live OBS Stream Overlay</span>
         </div>
 
-        <div class="footer-links">
-          <button type="button" data-go="overview">Home</button>
-          <button type="button" data-go="extension">Browser Extension</button>
-          <button type="button" data-go="widgets">Stream Widgets</button>
-          <button type="button" data-go="lookup">Player Lookup</button>
+        <!-- Asymmetric #2 / #1 / #3 Podium Monoliths -->
+        <div class="podium-stage" id="podium-stage"></div>
+
+        <!-- Runners-Up & Creator Seamless Ribbon -->
+        <div class="ladder-ribbon" id="ladder-ribbon"></div>
+
+        <!-- Instant Any-Player Scout Strip -->
+        <div class="scout-strip">
+          <input id="scout-inp" placeholder="Scout any FACEIT CS2 player live (e.g. alesssin, s1mple, sh1ro)..." />
+          <button type="button" class="btn-cut primary" id="scout-btn" style="padding:11px 22px;font-size:12px">Check Live Rank</button>
+          <div id="scout-inline-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ACT V — MINIMAL DRAWER ACCORDION & FOOTER
+         ===================================================================== -->
+    <section class="faq-sec" id="faq">
+      <h2>QUESTIONS &amp; ANSWERS</h2>
+      <details class="faq-line" open>
+        <summary>Is ALESSSIN completely free with zero subscriptions?</summary>
+        <p>Yes — 0 EUR forever. Every Matchroom feature in our Chrome Extension and every transparent OBS stream overlay runs with zero watermarks, zero ads, and no paid tiers.</p>
+      </details>
+      <details class="faq-line">
+        <summary>Where do the Matchroom stats and EU/Country ranks come from?</summary>
+        <p>Directly from live FACEIT endpoints. Unplayed maps never display fake 50% placeholder rates, and regional rankings update automatically every 30 seconds.</p>
+      </details>
+      <details class="faq-line">
+        <summary>How do I add the ELO overlay into OBS Studio?</summary>
+        <p>In the Overlay Theatre above, enter your FACEIT nickname, pick a style, click Copy OBS Link, and paste it into OBS Studio under Sources → + → Browser. Background transparency is automatic.</p>
+      </details>
+      <details class="faq-line">
+        <summary>Are my private Player Notes uploaded anywhere?</summary>
+        <p>Never. Your custom player tags (Good, Carry, Toxic, Avoid) and notes stay exclusively inside your local Chrome storage.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div class="ft-wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="assets/icon128.png" alt="ALESSSIN" style="width:24px;height:24px;border-radius:6px" />
+          <strong style="color:#FFF;font-family:'Oxanium',sans-serif;letter-spacing:0.08em">ALESSSIN.COM</strong>
+          <span>— Independent competitive CS2 tools. Not affiliated with FACEIT Ltd.</span>
+        </div>
+        <div class="ft-links">
+          <a href="#theatre">Overlays</a>
+          <a href="#matchroom">Extension</a>
           <a href="/privacy">Privacy Policy</a>
+          <a href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll" target="_blank" rel="noopener noreferrer">Chrome Store</a>
         </div>
       </div>
     </footer>
 
     <script src="assets/widgets.js"></script>
     <script>
-      (function () {
-        const {
-          MODELS,
-          LEVEL_FILES,
-          fetchLiveElo,
-          renderWidget,
-          getLevelProgressPct,
-          fmtRank,
-        } = window.ALESSSIN_WIDGETS;
+      const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, fmtRank } = window.ALESSSIN_WIDGETS;
 
-        function esc(s) {
-          return String(s || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-        }
-
-        function iconForPlayer(elo, lvl) {
-          return Number(elo) >= 3500
-            ? "levels/challenger_top_1000.png"
-            : LEVEL_FILES[Math.max(1, Math.min(10, Number(lvl || 10)))];
-        }
-
-        function tierForPlayer(elo, lvl) {
-          return Number(elo) >= 3500
-            ? "Challenger"
-            : `Level ${Math.max(1, Math.min(10, Number(lvl || 10)))}`;
-        }
-
-        // ===== VIEW ROUTER =====
-        const VIEWS = ["overview", "extension", "widgets", "lookup"];
-        function goView(id) {
-          const v = VIEWS.includes(id) ? id : "overview";
-          document.querySelectorAll(".pane").forEach((p) => {
-            p.classList.toggle("active", p.id === `pane-${v}`);
-          });
-          document.querySelectorAll(".nav-link").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-go") === v);
-          });
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        document.querySelectorAll("[data-go]").forEach((el) => {
-          el.addEventListener("click", () => goView(el.getAttribute("data-go")));
-          if (el.getAttribute("role") === "button") {
-            el.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                goView(el.getAttribute("data-go"));
-              }
-            });
-          }
+      // ===== 1. LIVE EMBER PARTICLE CANVAS =====
+      (function initEmbers() {
+        const c = document.getElementById("ember-canvas");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        let w = (c.width = c.offsetWidth);
+        let h = (c.height = c.offsetHeight);
+        window.addEventListener("resize", () => {
+          w = c.width = c.offsetWidth;
+          h = c.height = c.offsetHeight;
         });
-
-        // Top quick search
-        document.getElementById("top-search-form").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const q = (document.getElementById("top-search-input").value || "").trim();
-          if (!q) return;
-          goView("lookup");
-          runLookup(q);
-        });
-
-        // Home standings search
-        document.getElementById("home-rank-form").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const q = (document.getElementById("home-rank-input").value || "").trim();
-          if (!q) return;
-          goView("lookup");
-          runLookup(q);
-        });
-
-        // ===== LANGUAGE TOGGLE (EN / RO) =====
-        const I18N = {
-          en: {
-            nav_home: "Home",
-            nav_ext: "Browser Extension",
-            nav_wid: "Stream Widgets",
-            nav_lkp: "Player Lookup",
-            cta_add: "Add to Chrome",
-            hero_h1: "FACEIT Browser Extension &amp; Stream Widgets",
-            hero_tag: "Win the matchroom veto &amp; display <em>live ELO on stream</em>",
-            hero_p:
-              "Spot enemy premade stacks, inspect real Last-30 player stats, and compare 7-map win rates directly inside faceit.com. Pair your grind with free transparent OBS overlays for Twitch &amp; Kick.",
-            hero_cta_1: "Add to Chrome",
-            hero_cta_2: "Create Stream Widget",
-          },
-          ro: {
-            nav_home: "Acasă",
-            nav_ext: "Extensie Browser",
-            nav_wid: "Widget-uri Stream",
-            nav_lkp: "Caută Jucător",
-            cta_add: "Adaugă în Chrome",
-            hero_h1: "Extensie Browser &amp; Widget-uri Stream FACEIT",
-            hero_tag: "Câștigă veto-ul în matchroom &amp; afișează <em>ELO live pe stream</em>",
-            hero_p:
-              "Vezi instant party-urile premade, statisticile reale din ultimele 30 de meciuri și ratele de câștig pe cele 7 hărți direct pe faceit.com — plus overlay-uri OBS transparente pentru Twitch &amp; Kick.",
-            hero_cta_1: "Adaugă în Chrome",
-            hero_cta_2: "Creează Widget OBS",
-          },
-        };
-
-        let lang = "en";
-        const langBtn = document.getElementById("lang-btn");
-        langBtn.innerHTML = `LANG: <b>EN</b>`;
-        langBtn.addEventListener("click", () => {
-          lang = lang === "en" ? "ro" : "en";
-          langBtn.innerHTML = `LANG: <b>${lang.toUpperCase()}</b>`;
-          document.querySelectorAll("[data-i18n]").forEach((el) => {
-            const k = el.getAttribute("data-i18n");
-            if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
-          });
-        });
-
-        // ===== SHARED LIVE API CACHE WITH DEDUPLICATION, RETRY & 45S SESSION CACHE =====
-        const cache = {};
-        const inflight = {};
-        const CACHE_TTL_MS = 45000;
-
-        function readSessionPlayer(key) {
-          try {
-            const raw = sessionStorage.getItem(`alesssin_p_${key}`);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.ts && Date.now() - parsed.ts < CACHE_TTL_MS && parsed.data) {
-              return parsed.data;
-            }
-          } catch {}
-          return null;
-        }
-
-        function writeSessionPlayer(key, data) {
-          try {
-            sessionStorage.setItem(`alesssin_p_${key}`, JSON.stringify({ ts: Date.now(), data }));
-          } catch {}
-        }
-
-        async function fetchWithRetry(nick) {
-          try {
-            return await fetchLiveElo(nick);
-          } catch (firstErr) {
-            await new Promise((r) => setTimeout(r, 650));
-            return await fetchLiveElo(nick);
+        const pts = Array.from({ length: 38 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.7,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(Math.random() * 0.55 + 0.2),
+          a: Math.random() * 0.55 + 0.2,
+        }));
+        function step() {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of pts) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 115, 35, ${p.a})`;
+            ctx.fill();
           }
+          requestAnimationFrame(step);
         }
+        step();
+      })();
 
-        async function getLivePlayer(nick) {
-          const k = nick.toLowerCase();
-          if (cache[k]) return cache[k];
-          const stored = readSessionPlayer(k);
-          if (stored) {
-            cache[k] = stored;
-            if (stored.nickname) cache[stored.nickname.toLowerCase()] = stored;
-            return stored;
-          }
-          if (inflight[k]) return inflight[k];
-          inflight[k] = fetchWithRetry(nick)
-            .then((p) => {
-              cache[k] = p;
-              writeSessionPlayer(k, p);
-              if (p.nickname) {
-                cache[p.nickname.toLowerCase()] = p;
-                writeSessionPlayer(p.nickname.toLowerCase(), p);
-              }
-              delete inflight[k];
-              return p;
-            })
-            .catch((err) => {
-              delete inflight[k];
-              throw err;
-            });
-          return inflight[k];
-        }
+      // ===== 2. 3D MOUSE PARALLAX STAGE =====
+      const zone = document.getElementById("parallax-zone");
+      const stage3d = document.getElementById("parallax-stage");
+      zone.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = zone.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        stage3d.style.transform = `rotateY(${(nx * 7).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
+      });
+      zone.addEventListener("mouseleave", () => {
+        stage3d.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
 
-        // ===== HERO LIVE OVERLAY & RANK STAGE =====
-        let heroNick = "alesssin";
-        let heroModel = "classic";
-        const heroStage = document.getElementById("hero-widget-stage");
-        const heroRankStrip = document.getElementById("hero-rank-strip");
+      // ===== 3. MORPHING OVERLAY THEATRE =====
+      const THEATRE_MAPS = {
+        classic: "maps/de_mirage.png",
+        radial: "maps/de_inferno.png",
+        esports: "maps/de_nuke.png",
+        hud: "maps/de_ancient.png",
+        pill: "maps/de_dust2.png",
+        vertical: "maps/de_anubis.png",
+        split: "maps/de_train.png",
+        challenger: "maps/de_mirage.png",
+      };
+      const GLOW_SWATCHES = [
+        { id: "auto", bg: "conic-gradient(#FE1F00, #FFC312, #2ED573, #FE1F00)", title: "Auto Skill Level Glow" },
+        { id: "orange", bg: "#FF5500", title: "FACEIT Orange" },
+        { id: "red", bg: "#FE1F00", title: "Level 10 Crimson" },
+        { id: "gold", bg: "#F5B942", title: "Challenger Gold" },
+        { id: "green", bg: "#2ED573", title: "Emerald" },
+        { id: "cyan", bg: "#18DCFF", title: "Ice Cyan" },
+      ];
 
-        async function updateHeroDeck() {
-          document.querySelectorAll("[data-hp]").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-hp").toLowerCase() === heroNick.toLowerCase());
-          });
-          document.querySelectorAll("[data-hm]").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-hm") === heroModel);
-          });
+      let activeModel = "radial";
+      let activeGlow = "auto";
+      let activePlayer = null;
 
-          try {
-            const p = await getLivePlayer(heroNick);
-            heroStage.innerHTML = `<div class="ld-stage-fit">${renderWidget(p, {
-              model: heroModel,
-              accent: "auto",
-              showAvatar: true,
-              showNick: true,
-              showStats: true,
-              showForm: true,
-              showProg: true,
-              sessionBaseElo: p.elo,
-            })}</div>`;
+      const theatreSec = document.getElementById("theatre");
+      const thNick = document.getElementById("th-nick");
+      const thStage = document.getElementById("th-stage");
+      const thUrl = document.getElementById("th-url");
+      const thOpen = document.getElementById("th-open");
 
-            const eu = p.regionRank ? `${esc(p.region || "EU")} <strong>${fmtRank(p.regionRank)}</strong>` : `<strong>${tierForPlayer(p.elo, p.skillLevel)}</strong>`;
-            const cty = p.countryRank ? `${esc(p.country)} <strong>${fmtRank(p.countryRank)}</strong>` : `<strong>${Number(p.elo).toLocaleString()} ELO</strong>`;
-            heroRankStrip.innerHTML = `<span>${eu}</span><span>${cty}</span>`;
-          } catch (err) {
-            heroStage.innerHTML = `<span style="font-size:13px;color:#FF7A85">${esc(err.message || "Unable to load player.")}</span>`;
-          }
-        }
+      function buildUrl() {
+        const p = new URLSearchParams();
+        p.set("nick", (thNick.value || "alesssin").trim());
+        p.set("model", activeModel);
+        if (activeGlow !== "auto") p.set("accent", activeGlow);
+        return `${window.location.origin}/widget?${p.toString()}`;
+      }
 
-        document.querySelectorAll("[data-hp]").forEach((b) => {
+      function renderTheatreControls() {
+        document.getElementById("th-rail").innerHTML = MODELS.map(
+          (m) => `
+            <button type="button" class="ot-mode-btn ${m.id === activeModel ? "active" : ""}" data-tm="${m.id}">
+              <b>${m.name}</b>
+              <small>${m.width} × ${m.height}px</small>
+            </button>
+          `
+        ).join("");
+        document.querySelectorAll("[data-tm]").forEach((b) => {
           b.addEventListener("click", () => {
-            heroNick = b.getAttribute("data-hp");
-            updateHeroDeck();
+            activeModel = b.getAttribute("data-tm");
+            theatreSec.style.backgroundImage = `url('${THEATRE_MAPS[activeModel] || "maps/de_mirage.png"}')`;
+            renderTheatreControls();
+            renderTheatreWidget();
           });
         });
 
-        document.querySelectorAll("[data-hm]").forEach((b) => {
+        document.getElementById("th-glows").innerHTML = GLOW_SWATCHES.map(
+          (g) => `<button type="button" class="ot-dot ${g.id === activeGlow ? "active" : ""}" style="background:${g.bg}" title="${g.title}" data-tg="${g.id}"></button>`
+        ).join("");
+        document.querySelectorAll("[data-tg]").forEach((b) => {
           b.addEventListener("click", () => {
-            heroModel = b.getAttribute("data-hm");
-            updateHeroDeck();
+            activeGlow = b.getAttribute("data-tg");
+            renderTheatreControls();
+            renderTheatreWidget();
           });
         });
+      }
 
-        document.getElementById("hero-customize-btn").addEventListener("click", () => {
-          selectedModel = heroModel;
-          renderStudioControls();
-          goView("widgets");
-          loadStudioPlayer(heroNick);
+      function renderTheatreWidget() {
+        const url = buildUrl();
+        thUrl.value = url;
+        thOpen.href = url;
+        if (!activePlayer) return;
+        thStage.innerHTML = renderWidget(activePlayer, {
+          model: activeModel,
+          accent: activeGlow,
+          sessionBaseElo: activePlayer.elo,
         });
+      }
 
-        // ===== SECTION 1: MATCHROOM INTERACTIVE FEATURE RAIL =====
-        const FEATURES = [
-          {
-            title: "Premade Stack Detector",
-            tag: "2–5 Stack",
-            desc: "Automatically flags 2-stacks, 3-stacks, and full 5-stacks in both teams before map bans begin.",
-            note: "<strong>Premade Stack Detector</strong> — Exposes coordinated 2, 3, 4, and 5-stacks in both lobbies",
-          },
-          {
-            title: "Real Last-30 Match Stats",
-            tag: "Combat",
-            desc: "Win Rate, K/D, ADR, Kills/Round, Avg K/D/A, HS% and Last-30 net ELO change under every player.",
-            note: "<strong>Real Last-30 Match Stats</strong> — Live K/D, ADR, K/R, HS% and ELO delta for all 10 players",
-          },
-          {
-            title: "Smart 7-Map Veto Odds",
-            tag: "Map Pool",
-            desc: "Side-by-side Team A vs Team B win rates and match counts across all 7 active-duty CS2 maps.",
-            note: "<strong>Smart 7-Map Veto Odds</strong> — Direct team comparison across Train, Nuke, Mirage, Ancient, Dust2, Inferno & Anubis",
-          },
-          {
-            title: "1-Click CS2 & Local Notes",
-            tag: "Utility",
-            desc: "Connect straight via steam://connect, auto-accept queues, and save private local player tags.",
-            note: "<strong>1-Click CS2 &amp; Local Notes</strong> — Instant server join, Auto-Accept, and local browser notes",
-          },
-        ];
-
-        let activeFeat = 0;
-        function renderFeatureRail() {
-          const rail = document.getElementById("feature-rail");
-          rail.innerHTML = FEATURES.map(
-            (f, i) => `
-              <button type="button" class="f-step ${i === activeFeat ? "active" : ""}" data-fidx="${i}">
-                <div class="f-step-head">
-                  <strong>${f.title}</strong>
-                  <span class="tag">${f.tag}</span>
-                </div>
-                <p>${f.desc}</p>
-              </button>
-            `
-          ).join("");
-          document.getElementById("mw-active-note").innerHTML = FEATURES[activeFeat].note;
-
-          rail.querySelectorAll("[data-fidx]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              activeFeat = Number(btn.getAttribute("data-fidx"));
-              renderFeatureRail();
-            });
-          });
-        }
-
-        // ===== SECTION 2: 3 LIVE RENDERED OBS OVERLAY SHOWCASE CARDS =====
-        const GALLERY_CARDS = [
-          { model: "radial", map: "maps/de_inferno.png", nick: "alesssin" },
-          { model: "hud", map: "maps/de_nuke.png", nick: "donk666" },
-          { model: "challenger", map: "maps/de_ancient.png", nick: "m0NESY" },
-        ];
-
-        async function renderOverlayGallery() {
-          const box = document.getElementById("home-overlay-gallery");
-          await Promise.all(
-            GALLERY_CARDS.map(async (c) => {
-              try { await getLivePlayer(c.nick); } catch {}
-            })
-          );
-
-          box.innerHTML = GALLERY_CARDS.map((c) => {
-            const meta = MODELS.find((m) => m.id === c.model) || MODELS[0];
-            const p = cache[c.nick.toLowerCase()] || {
-              nickname: c.nick,
-              elo: 2224,
-              skillLevel: 10,
-              avatar: "assets/icon128.png",
-              country: "DE",
-              region: "EU",
-            };
-            const widgetHtml = renderWidget(p, {
-              model: c.model,
+      async function syncTheatrePlayer(custom) {
+        if (typeof custom === "string" && custom.trim()) thNick.value = custom.trim();
+        const n = (thNick.value || "").trim();
+        if (!n) return;
+        try {
+          activePlayer = await fetchLiveElo(n);
+          renderTheatreWidget();
+          if (n.toLowerCase() === "alesssin" || !document.getElementById("hero-wing-widget").innerHTML) {
+            document.getElementById("hero-wing-widget").innerHTML = renderWidget(activePlayer, {
+              model: "radial",
               accent: "auto",
-              showAvatar: true,
-              showNick: true,
-              showStats: true,
-              showForm: true,
-              showProg: true,
-              sessionBaseElo: p.elo,
+              sessionBaseElo: activePlayer.elo,
             });
+          }
+        } catch (err) {
+          thStage.textContent = err.message || "Player not found.";
+        }
+      }
 
+      document.getElementById("th-load").addEventListener("click", () => syncTheatrePlayer());
+      thNick.addEventListener("keydown", (e) => { if (e.key === "Enter") syncTheatrePlayer(); });
+      document.getElementById("th-copy").addEventListener("click", () => {
+        navigator.clipboard?.writeText(thUrl.value).catch(() => {});
+        const btn = document.getElementById("th-copy");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy OBS Link"; }, 1800);
+      });
+
+      // ===== 4. PIN-ANNOTATED MATCHROOM HOTSPOTS =====
+      const PINS = [
+        {
+          k: "HOTSPOT 01 // LOBBY RADAR",
+          t: "Premade 2/3/4/5-Stack Detector",
+          d: "Automatically links players sharing an active FACEIT partyId or recent match history so you know immediately which opponents are coordinated on voice comms.",
+        },
+        {
+          k: "HOTSPOT 02 // PLAYER TELEMETRY",
+          t: "Real Last-30 Matchroom Stats",
+          d: "Injects Win Rate, K/D Ratio, Avg Damage (ADR), Kills/Round, Avg K/D/A, Headshot %, and net ELO delta cleanly beneath every player card.",
+        },
+        {
+          k: "HOTSPOT 03 // CAPTAIN ADVANTAGE",
+          t: "Smart 7-Map Veto Comparison",
+          d: "Calculates real weighted CS2 win rates across all 7 active-duty maps side-by-side — zero fake 50% filler numbers on unplayed maps.",
+        },
+        {
+          k: "HOTSPOT 04 // INSTANT WORKFLOW",
+          t: "Auto-Accept, 1-Click CS2 & Local Notes",
+          d: "Never miss a queue pop, launch straight into the server via steam://connect, and tag teammates privately inside your browser.",
+        },
+      ];
+      document.querySelectorAll("[data-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-pin"));
+          document.querySelectorAll("[data-pin]").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("ac-kicker").textContent = PINS[i].k;
+          document.getElementById("ac-title").textContent = PINS[i].t;
+          document.getElementById("ac-desc").textContent = PINS[i].d;
+        });
+      });
+
+      // ===== 5. ESPORTS TOP-3 MONOLITH PODIUM + CHALLENGER LADDER =====
+      const ROSTER = ["donk666", "m0NESY", "jL-", "ZywOo", "b1t", "niko", "ropz", "alesssin"];
+
+      async function loadPodiumAndLadder() {
+        const fetched = (await Promise.all(ROSTER.map((n) => fetchLiveElo(n).catch(() => null)))).filter(Boolean);
+        if (!fetched.length) return;
+        fetched.sort((a, b) => Number(b.elo || 0) - Number(a.elo || 0));
+
+        const top3 = fetched.slice(0, 3);
+        // Visual podium order: #2 Silver Left, #1 Gold Center, #3 Bronze Right
+        const podiumOrder = [
+          { p: top3[1], cls: "rank-2", label: "#2 CHALLENGER" },
+          { p: top3[0], cls: "rank-1", label: "#1 APEX LEADER" },
+          { p: top3[2], cls: "rank-3", label: "#3 CHALLENGER" },
+        ].filter((x) => x.p);
+
+        document.getElementById("podium-stage").innerHTML = podiumOrder
+          .map(({ p, cls, label }) => {
+            const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
+            const crest = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+            const rk = [
+              p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country,
+              p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
+            ].filter(Boolean).join(" · ");
             return `
-              <article class="ov-card">
-                <div
-                  class="ov-preview"
-                  style="background-image:linear-gradient(180deg,rgba(18,18,20,0.35),rgba(18,18,20,0.75)),url('${c.map}')"
-                >
-                  <div class="ov-scale">${widgetHtml}</div>
+              <div class="monolith ${cls}" data-jump="${p.nickname}">
+                <div class="mono-place">${label}</div>
+                <div class="mono-av-box">
+                  <img class="mono-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+                  <img class="mono-crest" src="${crest}" alt="Crest" />
                 </div>
-                <div class="ov-meta">
-                  <div>
-                    <strong>${esc(meta.name)}</strong>
-                    <span>${meta.width} × ${meta.height} px · OBS Browser Source</span>
-                  </div>
-                  <button type="button" class="btn btn-outline btn-sm" data-pick-model="${c.model}" data-pick-nick="${esc(p.nickname)}">
-                    Configure
-                  </button>
-                </div>
-              </article>
+                <div class="mono-nick">${p.nickname}</div>
+                <div class="mono-elo">${Number(p.elo).toLocaleString()}</div>
+                <div class="mono-meta">${rk || "FACEIT CS2"}</div>
+              </div>
             `;
-          }).join("");
+          })
+          .join("");
 
-          box.querySelectorAll("[data-pick-model]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              selectedModel = btn.getAttribute("data-pick-model");
-              const n = btn.getAttribute("data-pick-nick");
-              renderStudioControls();
-              goView("widgets");
-              loadStudioPlayer(n);
-            });
-          });
-        }
-
-        // ===== SECTION 3: 2-COLUMN LIVE FACEIT CS2 PLAYER RANK BOARD =====
-        const ROSTER = ["donk666", "m0NESY", "jL", "ZywOo", "b1t", "NiKo", "ropz", "alesssin"];
-
-        function renderRoster() {
-          const grid = document.getElementById("roster-grid");
-          const list = ROSTER.map((nick) => {
-            return (
-              cache[nick.toLowerCase()] || {
-                nickname: nick,
-                elo: 0,
-                skillLevel: 10,
-                avatar: "assets/icon128.png",
-                country: "CS2",
-                region: "EU",
-                _pending: true,
-              }
-            );
-          }).sort((a, b) => {
-            if (a._pending && !b._pending) return 1;
-            if (!a._pending && b._pending) return -1;
-            return Number(b.elo || 0) - Number(a.elo || 0);
-          });
-
-          grid.innerHTML = list
-            .map((p, idx) => {
-              const pos = String(idx + 1).padStart(2, "0");
-              const av = p.avatar || "assets/icon128.png";
-              const icon = p._pending ? LEVEL_FILES[10] : iconForPlayer(p.elo, p.skillLevel);
-              const tier = p._pending ? "Syncing..." : tierForPlayer(p.elo, p.skillLevel);
-              const cty = esc(p.country || "CS2");
-              const isCreator = String(p.nickname || "").toLowerCase() === "alesssin";
-              const creatorTag = isCreator
-                ? `<span class="cty-badge" style="border-color:var(--orange-line);color:var(--orange)">CREATOR</span>`
-                : "";
-              const rankParts = [];
-              if (p.countryRank) rankParts.push(`${cty} <b>${fmtRank(p.countryRank)}</b>`);
-              if (p.regionRank) rankParts.push(`${esc(p.region || "EU")} <b>${fmtRank(p.regionRank)}</b>`);
-              const rankLine = p._pending
-                ? "Fetching live FACEIT rank..."
-                : rankParts.length
-                  ? rankParts.join(" · ")
-                  : `${tier} · Active CS2 Profile`;
-
-              return `
-                <div class="roster-row">
-                  <div class="rr-left">
-                    <span class="rr-pos">${pos}</span>
-                    <div class="rr-av-box">
-                      <img class="rr-av" src="${esc(av)}" alt="${esc(p.nickname)}" loading="lazy" />
-                      <img class="rr-lvl" src="${icon}" alt="${tier}" />
-                    </div>
-                    <div class="rr-ident">
-                      <div class="rr-name-line">
-                        <span class="rr-name">${esc(p.nickname)}</span>
-                        <span class="cty-badge">${cty}</span>
-                        ${creatorTag}
-                      </div>
-                      <div class="rr-sub">${rankLine}</div>
-                    </div>
-                  </div>
-
-                  <div class="rr-right">
-                    <div class="rr-elo-box">
-                      <strong>${p._pending ? "..." : Number(p.elo).toLocaleString()}</strong>
-                      <span>FACEIT ELO</span>
-                    </div>
-                    <div class="rr-btns">
-                      <button type="button" class="btn btn-outline btn-sm" data-r-wid="${esc(p.nickname)}">Widget</button>
-                      <button type="button" class="btn btn-carbon btn-sm" data-r-lkp="${esc(p.nickname)}">Stats</button>
-                    </div>
-                  </div>
+        const rest = fetched.slice(3);
+        document.getElementById("ladder-ribbon").innerHTML = rest
+          .map((p, idx) => {
+            const isCreator = p.nickname.toLowerCase() === "alesssin";
+            const rk = [
+              p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country,
+              p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
+            ].filter(Boolean).join(" · ");
+            return `
+              <div class="lr-row">
+                <span class="lr-num">0${idx + 4}</span>
+                <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+                <div class="lr-name">
+                  ${p.nickname}
+                  ${isCreator ? `<span class="creator-tag">CREATOR</span>` : ""}
                 </div>
-              `;
-            })
-            .join("");
-
-          grid.querySelectorAll("[data-r-wid]").forEach((b) => {
-            b.addEventListener("click", () => {
-              goView("widgets");
-              loadStudioPlayer(b.getAttribute("data-r-wid"));
-            });
-          });
-
-          grid.querySelectorAll("[data-r-lkp]").forEach((b) => {
-            b.addEventListener("click", () => {
-              goView("lookup");
-              runLookup(b.getAttribute("data-r-lkp"));
-            });
-          });
-        }
-
-        async function initRoster() {
-          renderRoster();
-          for (let i = 0; i < ROSTER.length; i += 3) {
-            const batch = ROSTER.slice(i, i + 3);
-            await Promise.all(
-              batch.map(async (nick) => {
-                try {
-                  await getLivePlayer(nick);
-                  renderRoster();
-                } catch {}
-              })
-            );
-          }
-          renderOverlayGallery();
-        }
-
-        // ===== VIEW 3: OBS WIDGET STUDIO =====
-        const GLOWS = [
-          { id: "auto", label: "Auto Level" },
-          { id: "orange", label: "FACEIT Orange" },
-          { id: "red", label: "Level 10 Red" },
-          { id: "gold", label: "Gold" },
-          { id: "green", label: "Green" },
-          { id: "cyan", label: "Cyan" },
-        ];
-
-        const BGS = [
-          { id: "mirage", label: "Mirage", img: "maps/de_mirage.png" },
-          { id: "inferno", label: "Inferno", img: "maps/de_inferno.png" },
-          { id: "dust2", label: "Dust2", img: "maps/de_dust2.png" },
-          { id: "nuke", label: "Nuke", img: "maps/de_nuke.png" },
-          { id: "checker", label: "Transparent", img: "" },
-        ];
-
-        let selectedModel = "classic";
-        let selectedGlow = "auto";
-        let selectedBg = "mirage";
-        let studioPlayer = null;
-
-        const stNick = document.getElementById("st-nick");
-        const optAvatar = document.getElementById("opt-avatar");
-        const optNick = document.getElementById("opt-nick");
-        const optStats = document.getElementById("opt-stats");
-        const optForm = document.getElementById("opt-form");
-        const optProg = document.getElementById("opt-prog");
-        const stCanvas = document.getElementById("st-canvas");
-        const stUrl = document.getElementById("st-url");
-        const stOpen = document.getElementById("st-open");
-        const stDimLbl = document.getElementById("st-dim-lbl");
-
-        function buildObsUrl() {
-          const p = new URLSearchParams();
-          p.set("nick", (stNick.value || "alesssin").trim());
-          p.set("model", selectedModel);
-          if (selectedGlow !== "auto") p.set("accent", selectedGlow);
-          if (!optAvatar.checked) p.set("avatar", "0");
-          if (!optNick.checked) p.set("nick_vis", "0");
-          if (!optForm.checked) p.set("form", "0");
-          if (!optStats.checked) p.set("stats", "0");
-          if (!optProg.checked) p.set("prog", "0");
-          return `${window.location.origin}/widget?${p.toString()}`;
-        }
-
-        function renderStudioControls() {
-          document.getElementById("st-models").innerHTML = MODELS.map(
-            (m) => `
-              <button type="button" class="m-tile ${m.id === selectedModel ? "active" : ""}" data-sm="${m.id}">
-                <strong>${esc(m.name)}</strong>
-                <span>${m.width} × ${m.height} px</span>
-              </button>
-            `
-          ).join("");
-
-          document.querySelectorAll("[data-sm]").forEach((b) => {
-            b.addEventListener("click", () => {
-              selectedModel = b.getAttribute("data-sm");
-              renderStudioControls();
-              renderStudioCanvas();
-            });
-          });
-
-          document.getElementById("st-glows").innerHTML = GLOWS.map(
-            (g) => `<button type="button" class="chip-btn ${g.id === selectedGlow ? "active" : ""}" data-sg="${g.id}">${esc(g.label)}</button>`
-          ).join("");
-
-          document.querySelectorAll("[data-sg]").forEach((b) => {
-            b.addEventListener("click", () => {
-              selectedGlow = b.getAttribute("data-sg");
-              renderStudioControls();
-              renderStudioCanvas();
-            });
-          });
-
-          document.getElementById("st-bgs").innerHTML = BGS.map(
-            (bg) => `<button type="button" class="chip-btn ${bg.id === selectedBg ? "active" : ""}" style="height:28px;font-size:11px" data-sb="${bg.id}">${esc(bg.label)}</button>`
-          ).join("");
-
-          document.querySelectorAll("[data-sb]").forEach((b) => {
-            b.addEventListener("click", () => {
-              selectedBg = b.getAttribute("data-sb");
-              renderStudioControls();
-              applyStudioBg();
-            });
-          });
-        }
-
-        function applyStudioBg() {
-          const bg = BGS.find((x) => x.id === selectedBg) || BGS[0];
-          if (!bg.img) {
-            stCanvas.className = "stage-canvas checker";
-            stCanvas.style.backgroundImage = "";
-          } else {
-            stCanvas.className = "stage-canvas";
-            stCanvas.style.backgroundImage = `linear-gradient(180deg, rgba(18,18,20,0.34), rgba(18,18,20,0.7)), url("${bg.img}")`;
-          }
-        }
-
-        function renderStudioCanvas() {
-          const meta = MODELS.find((m) => m.id === selectedModel) || MODELS[0];
-          const url = buildObsUrl();
-          stUrl.value = url;
-          stOpen.href = url;
-          stDimLbl.textContent = `OBS Browser Source URL — Set Width ${meta.width} px × Height ${meta.height} px`;
-          if (!studioPlayer) return;
-          stCanvas.innerHTML = renderWidget(studioPlayer, {
-            model: selectedModel,
-            accent: selectedGlow,
-            showAvatar: optAvatar.checked,
-            showNick: optNick.checked,
-            showForm: optForm.checked,
-            showStats: optStats.checked,
-            showProg: optProg.checked,
-            sessionBaseElo: studioPlayer.elo,
-          });
-        }
-
-        async function loadStudioPlayer(custom) {
-          if (typeof custom === "string" && custom.trim()) stNick.value = custom.trim();
-          const n = (stNick.value || "").trim();
-          if (!n) return;
-          stCanvas.textContent = `Loading ${n}...`;
-          try {
-            studioPlayer = await getLivePlayer(n);
-            renderStudioCanvas();
-          } catch (err) {
-            stCanvas.textContent = err.message || "Player not found.";
-          }
-        }
-
-        let deb = null;
-        stNick.addEventListener("input", () => {
-          stUrl.value = buildObsUrl();
-          clearTimeout(deb);
-          deb = setTimeout(() => loadStudioPlayer(), 550);
-        });
-        stNick.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            clearTimeout(deb);
-            loadStudioPlayer();
-          }
-        });
-        document.getElementById("st-load").addEventListener("click", () => loadStudioPlayer());
-        [optAvatar, optNick, optStats, optForm, optProg].forEach((el) => {
-          el.addEventListener("change", renderStudioCanvas);
-        });
-
-        document.getElementById("st-copy").addEventListener("click", () => {
-          navigator.clipboard?.writeText(stUrl.value).catch(() => {});
-          const b = document.getElementById("st-copy");
-          b.textContent = "Copied!";
-          setTimeout(() => {
-            b.textContent = "Copy OBS URL";
-          }, 1800);
-        });
-
-        // ===== VIEW 4: PLAYER LOOKUP =====
-        const scInput = document.getElementById("sc-input");
-        const scOut = document.getElementById("sc-out");
-
-        async function runLookup(custom) {
-          if (typeof custom === "string" && custom.trim()) scInput.value = custom.trim();
-          const n = (scInput.value || "").trim();
-          if (!n) return;
-
-          document.querySelectorAll("[data-preset]").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-preset").toLowerCase() === n.toLowerCase());
-          });
-
-          scOut.innerHTML = `<p style="font-size:13.5px;color:var(--text-2)">Searching FACEIT CS2 for <strong>${esc(n)}</strong>...</p>`;
-          try {
-            const p = await getLivePlayer(n);
-            const icon = iconForPlayer(p.elo, p.skillLevel);
-            const tier = tierForPlayer(p.elo, p.skillLevel);
-            const av = p.avatar || "assets/icon128.png";
-            const pct = getLevelProgressPct(p.elo);
-            const reg = esc(p.region || "EU");
-            const euRank = fmtRank(p.regionRank) || tier;
-            const cty = esc(p.country || "CS2");
-            const ctyRank = fmtRank(p.countryRank) || cty;
-
-            scOut.innerHTML = `
-              <div class="profile-result">
-                <div class="pr-top">
-                  <div style="display:flex;align-items:center;gap:16px">
-                    <img src="${esc(av)}" alt="${esc(p.nickname)}" style="width:70px;height:70px;border-radius:8px;object-fit:cover;border:1px solid var(--border-hi)" />
-                    <div>
-                      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
-                        <h3 style="font-size:25px">${esc(p.nickname)}</h3>
-                        <span class="cty-badge">${cty}</span>
-                        <img src="${icon}" alt="${tier}" style="width:30px;height:30px" />
-                      </div>
-                      <div style="font-size:13px;color:var(--muted);margin-top:3px">FACEIT CS2 · ${tier}</div>
-                      <div class="aw-prog" style="width:230px;max-width:100%;margin-top:9px"><span style="width:${pct}%"></span></div>
-                    </div>
-                  </div>
-
-                  <div style="display:flex;gap:10px;flex-wrap:wrap">
-                    <button type="button" class="btn btn-orange" id="sc-to-wid">Create Stream Widget</button>
-                    <a
-                      class="btn btn-carbon"
-                      href="https://www.faceit.com/en/players/${encodeURIComponent(p.nickname)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      FACEIT Profile
-                    </a>
-                  </div>
-                </div>
-
-                <div class="pr-stats-4">
-                  <div class="pr-stat">
-                    <span>FACEIT ELO</span>
-                    <strong style="color:var(--orange)">${Number(p.elo).toLocaleString()}</strong>
-                  </div>
-                  <div class="pr-stat">
-                    <span>Skill Tier</span>
-                    <strong>${tier}</strong>
-                  </div>
-                  <div class="pr-stat">
-                    <span>${reg} Standing</span>
-                    <strong>${euRank}</strong>
-                  </div>
-                  <div class="pr-stat">
-                    <span>${cty} Standing</span>
-                    <strong>${ctyRank}</strong>
-                  </div>
+                <div class="lr-ranks lr-hide-sm">${rk || "Level 10"}</div>
+                <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
+                <div class="lr-hide-sm" style="text-align:right">
+                  <button type="button" class="btn-cut ghost" style="padding:7px 14px;font-size:10.5px" data-jump="${p.nickname}">Overlay</button>
                 </div>
               </div>
             `;
+          })
+          .join("");
 
-            document.getElementById("sc-to-wid").addEventListener("click", () => {
-              goView("widgets");
-              loadStudioPlayer(p.nickname);
-            });
-          } catch (err) {
-            scOut.innerHTML = `<p style="font-size:13.5px;color:#FF7A85">${esc(err.message || "Player not found.")}</p>`;
-          }
+        document.querySelectorAll("[data-jump]").forEach((el) => {
+          el.addEventListener("click", () => {
+            syncTheatrePlayer(el.getAttribute("data-jump"));
+            document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      // Inline Any-Player Rank Scout
+      const scInp = document.getElementById("scout-inp");
+      const scRes = document.getElementById("scout-inline-result");
+      async function runInlineScout() {
+        const n = (scInp.value || "").trim();
+        if (!n) return;
+        scRes.innerHTML = `<div style="padding-top:8px;font-size:13px;color:var(--sub)">Checking FACEIT for ${n}...</div>`;
+        try {
+          const p = await fetchLiveElo(n);
+          const rk = [
+            p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country,
+            p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
+          ].filter(Boolean).join(" · ");
+          scRes.innerHTML = `
+            <div class="lr-row" style="padding:12px 4px 2px;border:none">
+              <span class="lr-num">LIVE</span>
+              <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+              <div class="lr-name">${p.nickname}</div>
+              <div class="lr-ranks lr-hide-sm">${rk}</div>
+              <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
+              <div class="lr-hide-sm" style="text-align:right">
+                <button type="button" class="btn-cut primary" style="padding:7px 14px;font-size:10.5px" id="sc-load-ov">Load Overlay</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("sc-load-ov")?.addEventListener("click", () => {
+            syncTheatrePlayer(p.nickname);
+            document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
+          });
+        } catch (err) {
+          scRes.innerHTML = `<div style="padding-top:8px;font-size:13px;color:#FF6B79">${err.message || "Player not found."}</div>`;
         }
+      }
+      document.getElementById("scout-btn").addEventListener("click", runInlineScout);
+      scInp.addEventListener("keydown", (e) => { if (e.key === "Enter") runInlineScout(); });
 
-        document.getElementById("sc-btn").addEventListener("click", () => runLookup());
-        scInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") runLookup();
-        });
-        document.querySelectorAll("[data-preset]").forEach((b) => {
-          b.addEventListener("click", () => runLookup(b.getAttribute("data-preset")));
-        });
-
-        // ===== BOOT (PRIORITIZE HERO PLAYER FIRST TO PREVENT RATE-LIMIT BURSTS) =====
-        renderFeatureRail();
-        renderStudioControls();
-        applyStudioBg();
-        renderRoster();
-
-        (async function bootLiveTelemetry() {
-          try {
-            await getLivePlayer("alesssin");
-          } catch {}
-          await Promise.all([
-            updateHeroDeck(),
-            loadStudioPlayer("alesssin"),
-            runLookup("alesssin"),
-          ]);
-          renderRoster();
-          await initRoster();
-        })();
-      })();
+      // Boot
+      renderTheatreControls();
+      syncTheatrePlayer("alesssin");
+      loadPodiumAndLadder();
     </script>
   </body>
 </html>
