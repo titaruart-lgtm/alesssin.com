@@ -18,12 +18,12 @@
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       :root {
-        --bg: #131315;
-        --bg-deep: #0E0E10;
+        --bg: #121214;
+        --bg-deep: #121214;
         --surface: #1B1B1F;
         --surface-hi: #232329;
-        --line: rgba(255, 255, 255, 0.1);
-        --line-hi: rgba(255, 255, 255, 0.22);
+        --line: rgba(255, 255, 255, 0.08);
+        --line-hi: rgba(255, 255, 255, 0.16);
         --text: #FFFFFF;
         --sub: #A5A7B2;
         --orange: #FF5500;
@@ -133,14 +133,14 @@
       .arena-hero {
         position: relative;
         min-height: 940px;
-        padding: 126px 24px 70px;
+        padding: 126px 24px 96px;
         display: flex;
         flex-direction: column;
         align-items: center;
         overflow: hidden;
         background:
           radial-gradient(850px 440px at 50% 14%, rgba(255, 85, 0, 0.24), transparent 70%),
-          linear-gradient(180deg, rgba(19, 19, 21, 0.45) 0%, rgba(19, 19, 21, 0.88) 72%, #131315 100%),
+          linear-gradient(180deg, rgba(18, 18, 20, 0.42) 0%, rgba(18, 18, 20, 0.85) 70%, #121214 100%),
           url("maps/de_nuke.png") center top / cover no-repeat;
       }
       /* Conic spotlight beams */
@@ -172,17 +172,12 @@
       .arena-crest-line {
         display: inline-flex;
         align-items: center;
-        gap: 14px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(255, 85, 0, 0.12);
         margin-bottom: 16px;
       }
-      .arena-crest-line i {
-        width: 52px;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--orange));
-      }
-      .arena-crest-line i:last-child {
-        background: linear-gradient(90deg, var(--orange), transparent);
-      }
+      .arena-crest-line i { display: none; }
       .arena-crest-line span {
         font-family: "Play", sans-serif;
         font-size: 11.5px;
@@ -335,13 +330,11 @@
          ===================================================================== */
       .overlay-theatre {
         position: relative;
-        min-height: 620px;
-        padding: 84px 24px;
+        min-height: 640px;
+        padding: 110px 24px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
         background-size: cover;
         background-position: center;
         transition: background-image 0.4s ease;
@@ -351,8 +344,8 @@
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(circle at 50% 48%, rgba(14, 14, 18, 0.25) 0%, rgba(14, 14, 18, 0.88) 78%),
-          linear-gradient(180deg, #131315 0%, transparent 18%, transparent 82%, #131315 100%);
+          linear-gradient(180deg, #121214 0%, rgba(18, 18, 20, 0.32) 22%, rgba(18, 18, 20, 0.32) 78%, #121214 100%),
+          radial-gradient(circle at 50% 50%, rgba(14, 14, 18, 0.18) 0%, rgba(18, 18, 20, 0.86) 80%);
         pointer-events: none;
       }
       .ot-inner {
@@ -630,11 +623,10 @@
          Zero boring 8-rectangle grid! True tournament podium!
          ===================================================================== */
       .podium-sec {
-        padding: 90px 24px;
+        padding: 96px 24px;
         background:
-          radial-gradient(700px 340px at 50% 20%, rgba(245, 185, 66, 0.11), transparent 72%),
-          var(--bg-deep);
-        border-top: 1px solid var(--line);
+          radial-gradient(760px 380px at 50% 24%, rgba(245, 185, 66, 0.09), transparent 74%),
+          var(--bg);
       }
       .pod-wrap {
         max-width: 1120px;
@@ -756,22 +748,51 @@
         margin-top: auto;
       }
 
-      /* Sleek Seamless Horizontal Ribbon Strip for Runners-Up + Creator + Live Scout */
+      .region-pills {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 4px;
+        border-radius: 999px;
+      }
+      .reg-btn {
+        background: transparent;
+        border: none;
+        color: var(--sub);
+        font-family: "Play", sans-serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .reg-btn:hover { color: #FFFFFF; }
+      .reg-btn.active {
+        background: var(--gold);
+        color: #111113;
+      }
+
+      /* Sleek Line-Free Floating Rows for Top 4..10 Ladder */
       .ladder-ribbon {
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
       .lr-row {
         display: grid;
         grid-template-columns: 48px 52px 1.4fr 1fr 130px 120px;
         align-items: center;
         gap: 14px;
-        padding: 13px 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        transition: background 0.15s ease;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.028);
+        transition: background 0.15s ease, transform 0.15s ease;
       }
-      .lr-row:last-child { border-bottom: none; }
-      .lr-row:hover { background: rgba(255, 255, 255, 0.035); }
+      .lr-row:hover { background: rgba(255, 255, 255, 0.06); transform: translateX(3px); }
       @media (max-width: 760px) {
         .lr-row { grid-template-columns: 36px 44px 1fr 100px; }
         .lr-hide-sm { display: none; }
@@ -832,8 +853,10 @@
         margin-bottom: 24px;
       }
       details.faq-line {
-        border-bottom: 1px solid var(--line);
-        padding: 18px 0;
+        background: rgba(255, 255, 255, 0.028);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 10px;
       }
       details.faq-line summary {
         list-style: none;
@@ -861,9 +884,8 @@
       }
 
       footer {
-        border-top: 1px solid var(--line);
-        background: #0B0B0D;
-        padding: 36px 24px;
+        background: #0F0F11;
+        padding: 40px 24px;
         font-size: 12.5px;
         color: var(--sub);
       }
@@ -1047,10 +1069,15 @@
       <div class="pod-wrap">
         <div class="pod-top">
           <div>
-            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;font-weight:700">REAL-TIME EU &amp; NATIONAL RANKINGS</span>
+            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;font-weight:700" id="pod-live-stamp">LIVE FACEIT TOP 10 · AUTO-SYNC 45s</span>
             <h2>LIVE CS2 <span>CHALLENGER PODIUM</span></h2>
           </div>
-          <span style="font-size:13px;color:var(--sub)">Click any player to load their live OBS Stream Overlay</span>
+          <div class="region-pills" id="region-pills">
+            <button type="button" class="reg-btn active" data-reg="EU" data-cty="">EU Top 10</button>
+            <button type="button" class="reg-btn" data-reg="EU" data-cty="ro">RO Top 10</button>
+            <button type="button" class="reg-btn" data-reg="EU" data-cty="de">DE Top 10</button>
+            <button type="button" class="reg-btn" data-reg="NA" data-cty="">NA Top 10</button>
+          </div>
         </div>
 
         <!-- Asymmetric #2 / #1 / #3 Podium Monoliths -->
@@ -1302,78 +1329,95 @@
         });
       });
 
-      // ===== 5. ESPORTS TOP-3 MONOLITH PODIUM + CHALLENGER LADDER =====
-      const ROSTER = ["donk666", "m0NESY", "jL-", "ZywOo", "b1t", "niko", "ropz", "alesssin"];
+      // ===== 5. REAL-TIME OFFICIAL FACEIT TOP 10 PODIUM & LADDER (AUTO-REFRESH 45s) =====
+      let boardRegion = "EU";
+      let boardCountry = "";
 
       async function loadPodiumAndLadder() {
-        const fetched = (await Promise.all(ROSTER.map((n) => fetchLiveElo(n).catch(() => null)))).filter(Boolean);
-        if (!fetched.length) return;
-        fetched.sort((a, b) => Number(b.elo || 0) - Number(a.elo || 0));
+        try {
+          const qs = new URLSearchParams({ region: boardRegion, limit: "10" });
+          if (boardCountry) qs.set("country", boardCountry);
+          const r = await fetch(`/api/leaderboard?${qs.toString()}`);
+          if (!r.ok) return;
+          const board = await r.json();
+          const fetched = Array.isArray(board.items) ? board.items : [];
+          if (!fetched.length) return;
 
-        const top3 = fetched.slice(0, 3);
-        // Visual podium order: #2 Silver Left, #1 Gold Center, #3 Bronze Right
-        const podiumOrder = [
-          { p: top3[1], cls: "rank-2", label: "#2 CHALLENGER" },
-          { p: top3[0], cls: "rank-1", label: "#1 APEX LEADER" },
-          { p: top3[2], cls: "rank-3", label: "#3 CHALLENGER" },
-        ].filter((x) => x.p);
+          const scopeName = boardCountry ? `${boardCountry.toUpperCase()} TOP 10` : `${boardRegion} TOP 10`;
+          const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          document.getElementById("pod-live-stamp").textContent = `LIVE FACEIT ${scopeName} · UPDATED ${timeStr}`;
 
-        document.getElementById("podium-stage").innerHTML = podiumOrder
-          .map(({ p, cls, label }) => {
-            const lvl = Math.max(1, Math.min(10, Number(p.skillLevel || 10)));
-            const crest = p.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
-            const rk = [
-              p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country,
-              p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
-            ].filter(Boolean).join(" · ");
-            return `
-              <div class="monolith ${cls}" data-jump="${p.nickname}">
-                <div class="mono-place">${label}</div>
-                <div class="mono-av-box">
-                  <img class="mono-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
-                  <img class="mono-crest" src="${crest}" alt="Crest" />
+          const top3 = fetched.slice(0, 3);
+          const podiumOrder = [
+            { p: top3[1], cls: "rank-2", label: `#2 ${scopeName.replace(" TOP 10", "")}` },
+            { p: top3[0], cls: "rank-1", label: `#1 ${scopeName.replace(" TOP 10", "")} LEADER` },
+            { p: top3[2], cls: "rank-3", label: `#3 ${scopeName.replace(" TOP 10", "")}` },
+          ].filter((x) => x.p);
+
+          document.getElementById("podium-stage").innerHTML = podiumOrder
+            .map(({ p, cls, label }) => {
+              const crest = p.elo >= 3000 ? "levels/challenger_top_1000.png" : LEVEL_FILES[10];
+              const rk = [
+                p.country ? `${p.country}` : "",
+                p.globalPosition ? `${boardRegion} #${Number(p.globalPosition).toLocaleString()}` : `#${p.position}`,
+              ].filter(Boolean).join(" · ");
+              return `
+                <div class="monolith ${cls}" data-jump="${p.nickname}">
+                  <div class="mono-place">${label}</div>
+                  <div class="mono-av-box">
+                    <img class="mono-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+                    <img class="mono-crest" src="${crest}" alt="Challenger" />
+                  </div>
+                  <div class="mono-nick">${p.nickname}</div>
+                  <div class="mono-elo">${Number(p.elo).toLocaleString()}</div>
+                  <div class="mono-meta">${rk}</div>
                 </div>
-                <div class="mono-nick">${p.nickname}</div>
-                <div class="mono-elo">${Number(p.elo).toLocaleString()}</div>
-                <div class="mono-meta">${rk || "FACEIT CS2"}</div>
-              </div>
-            `;
-          })
-          .join("");
+              `;
+            })
+            .join("");
 
-        const rest = fetched.slice(3);
-        document.getElementById("ladder-ribbon").innerHTML = rest
-          .map((p, idx) => {
-            const isCreator = p.nickname.toLowerCase() === "alesssin";
-            const rk = [
-              p.countryRank ? `${p.country} ${fmtRank(p.countryRank)}` : p.country,
-              p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
-            ].filter(Boolean).join(" · ");
-            return `
-              <div class="lr-row">
-                <span class="lr-num">0${idx + 4}</span>
-                <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
-                <div class="lr-name">
-                  ${p.nickname}
-                  ${isCreator ? `<span class="creator-tag">CREATOR</span>` : ""}
+          const rest = fetched.slice(3);
+          document.getElementById("ladder-ribbon").innerHTML = rest
+            .map((p) => {
+              const posStr = String(p.position).padStart(2, "0");
+              const rk = [
+                p.country ? `${p.country}` : "",
+                p.globalPosition ? `${boardRegion} #${Number(p.globalPosition).toLocaleString()}` : `Rank #${p.position}`,
+              ].filter(Boolean).join(" · ");
+              return `
+                <div class="lr-row">
+                  <span class="lr-num">${posStr}</span>
+                  <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+                  <div class="lr-name">${p.nickname}</div>
+                  <div class="lr-ranks lr-hide-sm">${rk}</div>
+                  <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
+                  <div class="lr-hide-sm" style="text-align:right">
+                    <button type="button" class="btn-cut ghost" style="padding:7px 14px;font-size:10.5px" data-jump="${p.nickname}">Overlay</button>
+                  </div>
                 </div>
-                <div class="lr-ranks lr-hide-sm">${rk || "Level 10"}</div>
-                <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
-                <div class="lr-hide-sm" style="text-align:right">
-                  <button type="button" class="btn-cut ghost" style="padding:7px 14px;font-size:10.5px" data-jump="${p.nickname}">Overlay</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
+              `;
+            })
+            .join("");
 
-        document.querySelectorAll("[data-jump]").forEach((el) => {
-          el.addEventListener("click", () => {
-            syncTheatrePlayer(el.getAttribute("data-jump"));
-            document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
+          document.querySelectorAll("[data-jump]").forEach((el) => {
+            el.addEventListener("click", () => {
+              syncTheatrePlayer(el.getAttribute("data-jump"));
+              document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
+            });
           });
-        });
+        } catch {}
       }
+
+      document.querySelectorAll("#region-pills .reg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#region-pills .reg-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          boardRegion = btn.getAttribute("data-reg") || "EU";
+          boardCountry = btn.getAttribute("data-cty") || "";
+          loadPodiumAndLadder();
+        });
+      });
+      setInterval(loadPodiumAndLadder, 45000);
 
       // Inline Any-Player Rank Scout
       const scInp = document.getElementById("scout-inp");
