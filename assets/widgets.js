@@ -77,6 +77,22 @@
       width: 440,
       height: 128,
     },
+    {
+      id: "hud",
+      name: "Tactical HUD",
+      tag: "CS2 Style",
+      desc: "Clipped-corner tactical HUD card engineered to match CS2's UI.",
+      width: 372,
+      height: 104,
+    },
+    {
+      id: "split",
+      name: "Broadcast Split",
+      tag: "Pro Stream",
+      desc: "Two-tone tournament capsule separating ELO crest and live delta/form.",
+      width: 480,
+      height: 82,
+    },
   ];
 
   function esc(s) {
@@ -208,6 +224,48 @@
               : ""
           }
           ${formHtml}
+        </div>
+      `;
+    }
+
+    // MODEL 7: Tactical HUD
+    if (model === "hud") {
+      return `
+        <div class="aw-card aw-model-hud" data-accent="${accent}">
+          <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
+          <div class="aw-body">
+            <div class="aw-top">
+              ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : `<span></span>`}
+              <span class="aw-delta ${deltaCls}">${deltaText}</span>
+            </div>
+            <div class="aw-elo-row">
+              <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+              ${formHtml}
+            </div>
+            ${progHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // MODEL 8: Broadcast Split
+    if (model === "split") {
+      return `
+        <div class="aw-card aw-model-split" data-accent="${accent}">
+          <div class="aw-split-l">
+            <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
+            <div>
+              ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : ""}
+              <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+            </div>
+          </div>
+          <div class="aw-split-r">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="aw-delta ${deltaCls}">${deltaText}</span>
+              ${formHtml}
+            </div>
+            ${statsHtml || progHtml}
+          </div>
         </div>
       `;
     }

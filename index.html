@@ -3,39 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALESSSIN — FACEIT CS2 Extension &amp; Live OBS ELO Widgets</title>
+    <title>ALESSSIN — Precision FACEIT CS2 Telemetry &amp; OBS ELO Suite</title>
     <meta
       name="description"
-      content="alesssin.com — Competitive FACEIT CS2 Chrome Extension and 6 Live Transparent OBS ELO Widgets for Kick & Twitch. 100% Real FACEIT Data, 0 EUR Forever."
+      content="alesssin.com — Commercial-grade FACEIT CS2 Chrome Extension and 8 Transparent OBS ELO Widgets for Kick & Twitch. 100% Real FACEIT Data. 0 EUR Forever."
     />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       :root {
-        --bg: #0A0A0C;
-        --bg-alt: #0E0E12;
-        --card: #131318;
-        --card-hi: #191920;
-        --border: rgba(255, 255, 255, 0.08);
-        --border-hi: rgba(255, 255, 255, 0.16);
-        --text: #FFFFFF;
-        --muted: #9595A4;
-        --orange: #FF5500;
-        --orange-glow: rgba(255, 85, 0, 0.35);
+        --bg: #050507;
+        --panel: #0B0B0F;
+        --panel-2: #111117;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-hi: rgba(255, 255, 255, 0.16);
+        --text: #F7F7FA;
+        --muted: #8B8B9C;
+        --accent: #FF5500;
+        --accent-2: #FF7B33;
         --green: #32D35A;
-        --gold: #F5A623;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html { scroll-behavior: smooth; }
       body {
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.55;
@@ -43,29 +41,39 @@
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
-      h1, h2, h3, h4, .display-font {
-        font-family: "Chakra Petch", "Inter", sans-serif;
-      }
+      h1, h2, h3, h4, .sg { font-family: "Space Grotesk", "Inter", sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
       a { color: inherit; text-decoration: none; }
 
       .wrap {
-        max-width: 1180px;
+        max-width: 1220px;
         margin: 0 auto;
-        padding: 0 24px;
+        padding: 0 28px;
       }
 
-      /* ===== TOP NAVIGATION ===== */
-      .nav-shell {
+      /* Subtle architectural ambient glow */
+      .bg-aura {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(900px 420px at 80% -10%, rgba(255, 85, 0, 0.12), transparent 65%),
+          radial-gradient(700px 400px at 10% 35%, rgba(255, 85, 0, 0.045), transparent 70%);
+      }
+
+      /* ===== ULTRA-CLEAN HAIRLINE NAVBAR ===== */
+      .nav {
         position: sticky;
         top: 0;
-        z-index: 80;
-        background: rgba(10, 10, 12, 0.78);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-bottom: 1px solid var(--border);
+        z-index: 90;
+        background: rgba(5, 5, 7, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--line);
       }
-      .nav-inner {
-        height: 68px;
+      .nav-in {
+        height: 64px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -74,42 +82,34 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 11px;
+        gap: 10px;
       }
       .brand img {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        box-shadow: 0 0 18px rgba(255, 85, 0, 0.3);
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
       }
-      .brand-txt {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.05;
+      .brand b {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.1em;
       }
-      .brand-txt b {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 17px;
-        letter-spacing: 0.08em;
-      }
-      .brand-txt span {
+      .brand span {
+        font-family: "JetBrains Mono", monospace;
         font-size: 10px;
-        font-weight: 700;
-        color: var(--orange);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
       }
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 28px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        gap: 30px;
+        font-size: 13px;
+        font-weight: 500;
         color: var(--muted);
       }
-      .nav-links a { transition: color 0.15s ease; }
       .nav-links a:hover { color: #FFFFFF; }
       @media (max-width: 820px) { .nav-links { display: none; } }
 
@@ -118,1057 +118,748 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        font-family: "Chakra Petch", "Inter", sans-serif;
+        font-family: "Inter", sans-serif;
         font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        padding: 11px 20px;
-        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 9px;
         border: 1px solid transparent;
         cursor: pointer;
-        transition: all 0.16s ease;
+        transition: all 0.18s ease;
         white-space: nowrap;
       }
-      .btn:active { transform: translateY(1px); }
-      .btn-orange {
-        background: linear-gradient(135deg, #FF5500 0%, #FF7722 100%);
-        color: #FFFFFF;
-        box-shadow: 0 8px 26px rgba(255, 85, 0, 0.32);
+      .btn-solid {
+        background: #FFFFFF;
+        color: #050507;
       }
-      .btn-orange:hover { filter: brightness(1.08); box-shadow: 0 10px 32px rgba(255, 85, 0, 0.45); }
-      .btn-dark {
-        background: rgba(255, 255, 255, 0.05);
+      .btn-solid:hover { background: #E9E9F0; }
+      .btn-accent {
+        background: linear-gradient(180deg, #FF6418 0%, #E54800 100%);
         color: #FFFFFF;
-        border-color: var(--border-hi);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 28px rgba(255, 85, 0, 0.28);
       }
-      .btn-dark:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
+      .btn-accent:hover { filter: brightness(1.07); }
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.03);
+        color: #FFFFFF;
+        border-color: var(--line-hi);
+      }
+      .btn-outline:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.28); }
 
-      /* ===== CINEMATIC HERO ===== */
+      /* ===== SCULPTURAL SPLIT HERO + INTERACTIVE COMMAND DECK ===== */
       .hero {
         position: relative;
-        padding: 88px 0 86px;
-        border-bottom: 1px solid var(--border);
-        background:
-          radial-gradient(640px 380px at 78% 22%, rgba(255, 85, 0, 0.18), transparent 70%),
-          linear-gradient(90deg, rgba(10, 10, 12, 0.96) 0%, rgba(10, 10, 12, 0.82) 52%, rgba(10, 10, 12, 0.58) 100%),
-          linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0.98) 100%),
-          url("assets/hero-bg.png") center/cover no-repeat;
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-        background-size: 48px 48px;
-        mask-image: radial-gradient(ellipse at 65% 35%, #000 10%, transparent 72%);
-        pointer-events: none;
+        z-index: 1;
+        padding: 86px 0 84px;
+        border-bottom: 1px solid var(--line);
       }
       .hero-grid {
-        position: relative;
-        z-index: 2;
         display: grid;
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 44px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 52px;
         align-items: center;
       }
-      @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
 
-      .hero-kicker {
+      .status-pill {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
-        font-family: "Chakra Petch", sans-serif;
+        gap: 8px;
+        padding: 5px 12px 5px 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line-hi);
         font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #FF8E52;
-        margin-bottom: 14px;
+        font-weight: 500;
+        color: #D2D2E0;
+        margin-bottom: 22px;
       }
-      .hero-kicker i {
-        width: 8px;
-        height: 8px;
+      .status-pill i {
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
-        background: var(--orange);
-        box-shadow: 0 0 12px var(--orange);
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
       }
 
       .hero h1 {
-        font-size: clamp(40px, 5.2vw, 64px);
+        font-size: clamp(42px, 5.4vw, 68px);
         font-weight: 700;
         line-height: 0.98;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        margin-bottom: 16px;
+        letter-spacing: -0.04em;
+        margin-bottom: 20px;
       }
-      .hero h1 span {
-        background: linear-gradient(90deg, #FF5500, #FF9933);
+      .hero h1 .grad {
+        background: linear-gradient(135deg, #FFFFFF 0%, #FFB088 55%, #FF5500 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
-
-      .hero-rot {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 20px;
-        font-weight: 700;
-        color: #E4E4EE;
-        margin-bottom: 14px;
+      .hero-sub {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 500px;
+        margin-bottom: 30px;
       }
-      .hero-rot b { color: var(--orange); }
-
-      .hero-lead {
-        font-size: 15px;
-        color: #B0B0BE;
-        max-width: 550px;
-        margin-bottom: 28px;
-      }
-
-      .hero-actions {
+      .hero-ctas {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-bottom: 26px;
+        margin-bottom: 34px;
       }
-
-      .hero-pills {
+      .hero-metrics {
         display: flex;
+        gap: 32px;
         flex-wrap: wrap;
-        gap: 8px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
       }
-      .hero-pills span {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #D2D2DF;
-        background: rgba(18, 18, 24, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 6px 12px;
-        border-radius: 6px;
-      }
-
-      /* Right Hero Floating Glass Modules */
-      .hero-modules {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      .hero-mod {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(135deg, rgba(24, 24, 32, 0.88) 0%, rgba(15, 15, 20, 0.92) 100%);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 14px;
-        padding: 20px 22px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        transition: border-color 0.2s ease, transform 0.2s ease;
-      }
-      .hero-mod:hover {
-        border-color: rgba(255, 85, 0, 0.55);
-        transform: translateX(-4px);
-      }
-      .hero-mod::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 16%;
-        bottom: 16%;
-        width: 3px;
-        border-radius: 99px;
-        background: var(--orange);
-      }
-      .hero-mod-val {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 30px;
-        font-weight: 700;
-        line-height: 1;
-        color: #FF782C;
-      }
-      .hero-mod-lbl {
-        font-size: 13px;
-        font-weight: 600;
-        color: #D4D4E0;
-        margin-top: 4px;
-      }
-      .hero-mod-sub {
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .hero-mod-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 11px;
-        background: rgba(255, 85, 0, 0.1);
-        border: 1px solid rgba(255, 85, 0, 0.22);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--orange);
-        flex-shrink: 0;
-      }
-
-      /* ===== CENTERED ESPORTS SECTION HEADERS ===== */
-      section { padding: 84px 0; position: relative; }
-      .sec-center {
-        text-align: center;
-        max-width: 680px;
-        margin: 0 auto 44px;
-      }
-      .sec-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: rgba(255, 85, 0, 0.12);
-        border: 1px solid rgba(255, 85, 0, 0.3);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #FF8E52;
-        margin-bottom: 12px;
-      }
-      .sec-pill i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green);
-        box-shadow: 0 0 8px var(--green);
-      }
-      .sec-center h2 {
-        font-size: clamp(28px, 3.6vw, 40px);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
-        margin-bottom: 8px;
-      }
-      .sec-center p {
-        font-size: 14px;
-        color: var(--muted);
-      }
-      .sec-glow-line {
-        width: 64px;
-        height: 3px;
-        margin: 16px auto 0;
-        border-radius: 99px;
-        background: linear-gradient(90deg, transparent, var(--orange), transparent);
-      }
-
-      /* ===== LIVE IN-GAME CS2 OVERLAY SHOWCASE (6 SCENES) ===== */
-      .scenes-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-      @media (max-width: 1020px) { .scenes-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 640px) { .scenes-grid { grid-template-columns: 1fr; } }
-
-      .scene-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        cursor: pointer;
-      }
-      .scene-card:hover {
-        border-color: rgba(255, 85, 0, 0.55);
-        transform: translateY(-4px);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      }
-      .scene-stage {
-        position: relative;
-        height: 210px;
-        background-size: cover;
-        background-position: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px;
-        overflow: hidden;
-      }
-      .scene-stage::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(8, 8, 11, 0.35) 0%, rgba(8, 8, 11, 0.72) 100%);
-      }
-      .scene-live-tag {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        z-index: 3;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        background: rgba(10, 10, 14, 0.82);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        padding: 3px 8px;
-        border-radius: 5px;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .scene-live-tag i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green);
-      }
-      .scene-map-tag {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 3;
-        background: rgba(10, 10, 14, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 3px 8px;
-        border-radius: 5px;
-        font-size: 10px;
-        font-weight: 700;
-        color: #D4D4E0;
-        text-transform: uppercase;
-      }
-      .scene-widget-scale {
-        position: relative;
-        z-index: 2;
-        transform-origin: center;
-      }
-      .scene-foot {
-        padding: 14px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        border-top: 1px solid var(--border);
-        background: #121217;
-      }
-      .scene-foot strong {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 15px;
+      .hm b {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 22px;
         display: block;
-      }
-      .scene-foot span {
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .scene-use-btn {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 7px 12px;
-        border-radius: 6px;
-        background: rgba(255, 85, 0, 0.14);
-        border: 1px solid rgba(255, 85, 0, 0.35);
-        color: #FF8E52;
-      }
-      .scene-card:hover .scene-use-btn {
-        background: var(--orange);
         color: #FFFFFF;
       }
+      .hm span { font-size: 12px; color: var(--muted); }
 
-      /* ===== ALESSSIN TOOLS LAUNCHPAD ===== */
-      .tools-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        max-width: 960px;
-        margin: 0 auto;
+      /* Interactive Hero Command Deck */
+      .deck {
+        position: relative;
+        border-radius: 20px;
+        padding: 1px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 85, 0, 0.25) 45%, rgba(255, 255, 255, 0.04) 100%);
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
       }
-      .tool-row {
-        background: linear-gradient(90deg, #15151C 0%, #111116 100%);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 20px 24px;
+      .deck-inner {
+        background: #0A0A0E;
+        border-radius: 19px;
+        overflow: hidden;
+      }
+      .deck-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        transition: border-color 0.18s ease, background 0.18s ease;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
       }
-      .tool-row:hover {
-        border-color: rgba(255, 85, 0, 0.5);
-        background: linear-gradient(90deg, #1A181F 0%, #131319 100%);
+      .deck-dots { display: flex; gap: 6px; }
+      .deck-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+      .deck-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
       }
-      @media (max-width: 720px) {
-        .tool-row { flex-direction: column; align-items: flex-start; }
-      }
-      .tool-left {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-      }
-      .tool-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 12px;
-        background: rgba(255, 85, 0, 0.12);
-        border: 1px solid rgba(255, 85, 0, 0.28);
+      .deck-stage {
+        min-height: 250px;
+        padding: 28px 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--orange);
-        flex-shrink: 0;
+        background:
+          linear-gradient(180deg, rgba(6, 6, 9, 0.35), rgba(6, 6, 9, 0.78)),
+          url("maps/de_inferno.png") center/cover no-repeat;
+        overflow-x: auto;
       }
-      .tool-row h3 {
-        font-size: 19px;
-        font-weight: 700;
-        margin-bottom: 3px;
-      }
-      .tool-row p {
-        font-size: 13px;
-        color: var(--muted);
-        max-width: 600px;
-      }
-
-      /* Extension Live Visual Showcase Card */
-      .ext-showcase {
-        max-width: 960px;
-        margin: 26px auto 0;
-        background: var(--card);
-        border: 1px solid rgba(255, 85, 0, 0.28);
-        border-radius: 16px;
-        padding: 22px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      .ext-showcase-bar {
+      .deck-switcher {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .ext-chips {
-        display: flex;
-        flex-wrap: wrap;
         gap: 8px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+        background: #09090D;
       }
-      .ext-chips span {
+      .deck-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+      .d-pill {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        font-weight: 700;
-        color: #E0E0EA;
-        background: #0D0D12;
-        border: 1px solid var(--border);
         padding: 5px 10px;
         border-radius: 6px;
-      }
-      .ext-frame {
-        border-radius: 10px;
-        overflow: hidden;
-        border: 1px solid var(--border-hi);
-      }
-      .ext-frame img { display: block; width: 100%; height: auto; }
-
-      /* ===== INTERACTIVE OBS WIDGET STUDIO ===== */
-      .studio-panel {
-        background: var(--card);
-        border: 1px solid var(--border-hi);
-        border-radius: 18px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      }
-      .studio-top {
-        display: grid;
-        grid-template-columns: 1.1fr 1.1fr 0.9fr;
-        gap: 18px;
-        align-items: end;
-      }
-      @media (max-width: 960px) { .studio-top { grid-template-columns: 1fr; } }
-
-      .f-label {
-        display: block;
-        font-size: 11px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--muted);
-        margin-bottom: 8px;
-      }
-      .nick-row { display: flex; gap: 8px; }
-      .nick-row input {
-        flex: 1;
-        background: #0B0B0F;
-        border: 1px solid var(--border-hi);
-        color: #FFFFFF;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        padding: 10px 14px;
-        border-radius: 8px;
-        outline: none;
-      }
-      .nick-row input:focus { border-color: var(--orange); }
-
-      .swatches {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .swatch {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-        border: 2px solid transparent;
-        cursor: pointer;
-        transition: transform 0.12s ease, border-color 0.12s ease;
-      }
-      .swatch:hover { transform: scale(1.08); }
-      .swatch.active { border-color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
-
-      .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
-      .t-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 7px 11px;
-        border-radius: 7px;
-        background: #0D0D12;
-        border: 1px solid var(--border);
-        font-size: 12px;
-        font-weight: 600;
-        color: #D8D8E4;
-        cursor: pointer;
-      }
-      .t-chip input { accent-color: var(--orange); }
-
-      .models-row {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 10px;
-      }
-      @media (max-width: 1040px) { .models-row { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 560px) { .models-row { grid-template-columns: repeat(2, 1fr); } }
-
-      .m-card {
-        text-align: left;
-        background: #0E0E13;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 12px;
-        color: #FFFFFF;
-        font-family: inherit;
         cursor: pointer;
         transition: all 0.15s ease;
       }
-      .m-card:hover { border-color: var(--border-hi); background: #15151C; }
-      .m-card.active {
-        border-color: var(--orange);
-        background: rgba(255, 85, 0, 0.12);
-        box-shadow: 0 0 20px rgba(255, 85, 0, 0.15);
+      .d-pill:hover { color: #FFFFFF; border-color: var(--line-hi); }
+      .d-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+      /* ===== PRO WORKSPACE WIDGET STUDIO (FIGMA / OBS PRO FEEL) ===== */
+      section { position: relative; z-index: 1; padding: 92px 0; }
+      .sec-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--accent-2);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
       }
-      .m-card b {
-        font-family: "Chakra Petch", sans-serif;
-        font-size: 13px;
-        display: block;
+      .sec-title {
+        font-size: clamp(28px, 3.6vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        margin-bottom: 12px;
       }
-      .m-card span {
-        font-size: 10px;
+      .sec-desc {
+        font-size: 15px;
         color: var(--muted);
-        display: block;
-        margin-top: 2px;
+        max-width: 560px;
+      }
+      .sec-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 36px;
       }
 
-      /* Interactive Map Backdrop Preview Stage */
-      .stage-wrap {
-        position: relative;
-        border-radius: 14px;
+      .workspace {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        border-radius: 20px;
         overflow: hidden;
-        border: 1px solid var(--border-hi);
+        border: 1px solid var(--line-hi);
+        background: var(--panel);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
       }
-      .stage-toolbar {
+      @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
+
+      .ws-side {
+        border-right: 1px solid var(--line);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: #09090D;
+      }
+      @media (max-width: 980px) { .ws-side { border-right: none; border-bottom: 1px solid var(--line); } }
+
+      .ws-lbl {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .ws-input-row { display: flex; gap: 6px; }
+      .ws-input-row input {
+        flex: 1;
+        background: #050507;
+        border: 1px solid var(--line-hi);
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 12px;
+        border-radius: 8px;
+        outline: none;
+      }
+      .ws-input-row input:focus { border-color: var(--accent); }
+
+      .ws-models {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .ws-m {
+        text-align: left;
+        background: #0E0E14;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 10px;
+        color: #D8D8E4;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+      .ws-m:hover { border-color: var(--line-hi); color: #FFFFFF; }
+      .ws-m.active {
+        border-color: var(--accent);
+        background: rgba(255, 85, 0, 0.12);
+        color: #FFFFFF;
+      }
+      .ws-m b { font-size: 12px; display: block; }
+      .ws-m span { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--muted); }
+
+      .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+      .sw {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+      .sw.active { border-color: #FFFFFF; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); }
+
+      .ws-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .ws-t {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: #D4D4E0;
+        background: #0E0E14;
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .ws-t input { accent-color: var(--accent); }
+
+      /* Right Pro Canvas */
+      .ws-main {
+        display: flex;
+        flex-direction: column;
+        min-height: 520px;
+        background: #07070A;
+      }
+      .ws-canvas-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 10px;
-        padding: 10px 14px;
-        background: #0D0D12;
-        border-bottom: 1px solid var(--border);
-        font-size: 11px;
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .bg-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+      .bg-t {
+        background: transparent;
+        border: 1px solid var(--line);
         color: var(--muted);
-      }
-      .bg-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .bg-pill {
-        background: #16161E;
-        border: 1px solid var(--border);
-        color: #C8C8D8;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
         padding: 4px 9px;
         border-radius: 5px;
         cursor: pointer;
       }
-      .bg-pill.active {
-        background: var(--orange);
-        border-color: var(--orange);
-        color: #FFFFFF;
-      }
+      .bg-t.active { background: #FFFFFF; border-color: #FFFFFF; color: #050507; font-weight: 700; }
 
-      .stage-canvas {
-        min-height: 290px;
+      .ws-canvas {
+        flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 32px 18px;
+        padding: 36px 20px;
         background-size: cover;
         background-position: center;
         overflow-x: auto;
-        transition: background-image 0.25s ease;
       }
-      .stage-canvas.checker {
+      .ws-canvas.checker {
         background-image:
-          linear-gradient(45deg, #15151B 25%, transparent 25%),
-          linear-gradient(-45deg, #15151B 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #15151B 75%),
-          linear-gradient(-45deg, transparent 75%, #15151B 75%);
-        background-size: 22px 22px;
-        background-position: 0 0, 0 11px, 11px -11px, -11px 0;
-        background-color: #0B0B0F;
+          linear-gradient(45deg, #111117 25%, transparent 25%),
+          linear-gradient(-45deg, #111117 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #111117 75%),
+          linear-gradient(-45deg, transparent 75%, #111117 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        background-color: #07070A;
       }
 
-      .url-bar {
+      .ws-dock {
+        padding: 14px 18px;
+        border-top: 1px solid var(--line);
+        background: #0A0A0F;
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 10px;
       }
-      .url-bar input {
+      .ws-dock input {
         flex: 1;
-        min-width: 240px;
-        background: #0B0B0F;
-        border: 1px solid var(--border-hi);
-        color: #E8E8F0;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 12px;
-        padding: 12px 14px;
-        border-radius: 8px;
-      }
-
-      /* ===== ABOUT & NEWS ===== */
-      .about-box {
-        max-width: 960px;
-        margin: 0 auto;
-        background: linear-gradient(180deg, #15151C 0%, #101015 100%);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 34px 36px;
-        color: #C4C4D2;
-        font-size: 15px;
-        line-height: 1.75;
-      }
-      .about-box p + p { margin-top: 14px; }
-      .about-box strong { color: #FFFFFF; }
-
-      .news-grid {
-        max-width: 960px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 0.85fr 1.45fr;
-        gap: 18px;
-      }
-      @media (max-width: 820px) { .news-grid { grid-template-columns: 1fr; } }
-      .news-tabs { display: flex; flex-direction: column; gap: 10px; }
-      .news-btn {
-        text-align: left;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 13px 15px;
-        color: #D2D2DE;
-        font-family: inherit;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        transition: all 0.15s ease;
-      }
-      .news-btn:hover { border-color: var(--border-hi); color: #FFFFFF; }
-      .news-btn.active {
-        border-color: var(--orange);
-        background: linear-gradient(90deg, rgba(255, 85, 0, 0.18), rgba(255, 85, 0, 0.04));
-        color: #FFFFFF;
-      }
-      .news-ico {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        background: var(--orange);
-        color: #FFFFFF;
-        font-family: "Chakra Petch", sans-serif;
+        min-width: 200px;
+        background: #050507;
+        border: 1px solid var(--line);
+        color: #E2E2EC;
+        font-family: "JetBrains Mono", monospace;
         font-size: 11px;
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+      .dim-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        padding: 8px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: #07070A;
+      }
+
+      /* ===== PRODUCT SUITE (INTERACTIVE TABBED SHOWCASE) ===== */
+      .suite-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .s-tab {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
         font-weight: 700;
+        padding: 12px 18px;
+        border-radius: 10px;
+        cursor: pointer;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
+        gap: 10px;
+        transition: all 0.16s ease;
       }
-      .news-btn strong { font-size: 13px; display: block; }
-      .news-card {
-        background: var(--card);
-        border: 1px solid var(--border);
+      .s-tab span { font-family: "JetBrains Mono", monospace; font-size: 11px; opacity: 0.65; }
+      .s-tab:hover { border-color: var(--line-hi); color: #FFFFFF; }
+      .s-tab.active {
+        border-color: var(--accent);
+        background: rgba(255, 85, 0, 0.09);
+        color: #FFFFFF;
+      }
+
+      .suite-panel {
+        border-radius: 20px;
+        border: 1px solid var(--line-hi);
+        background: linear-gradient(180deg, #0E0E14 0%, #09090D 100%);
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 34px;
+        align-items: center;
+      }
+      @media (max-width: 920px) { .suite-panel { grid-template-columns: 1fr; } }
+
+      .suite-panel h3 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 10px; }
+      .suite-panel p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+      .feat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      @media (max-width: 520px) { .feat-grid { grid-template-columns: 1fr; } }
+      .feat-box {
+        background: #07070A;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 11px 12px;
+      }
+      .feat-box b { display: block; font-size: 12px; color: #FFFFFF; margin-bottom: 2px; }
+      .feat-box span { font-size: 11px; color: var(--muted); }
+
+      .mockup-frame {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line-hi);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        background: #050507;
+      }
+      .mockup-frame img { display: block; width: 100%; height: auto; }
+
+      /* ===== LIVE 8-MODEL GALLERY GRID ===== */
+      .gal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 940px) { .gal-grid { grid-template-columns: 1fr; } }
+      .gal-card {
         border-radius: 14px;
-        padding: 26px 28px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        transition: border-color 0.18s ease, transform 0.18s ease;
+        cursor: pointer;
       }
-      .news-card h3 { font-size: 22px; margin-bottom: 10px; }
-      .news-card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-      .news-card ul {
-        padding-left: 18px;
-        color: #D8D8E4;
-        font-size: 13px;
+      .gal-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .gal-stage {
+        height: 185px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .gal-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(5, 5, 8, 0.42), rgba(5, 5, 8, 0.78));
+      }
+      .gal-stage > div { position: relative; z-index: 2; }
+      .gal-foot {
+        padding: 13px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+      }
+      .gal-foot b { font-family: "Space Grotesk", sans-serif; font-size: 14px; }
+      .gal-foot span { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+
+      /* ===== RELEASES 3-COL ===== */
+      .rel-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 860px) { .rel-grid { grid-template-columns: 1fr; } }
+      .rel-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 10px;
       }
+      .rel-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--accent-2);
+        align-self: flex-start;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: rgba(255, 85, 0, 0.12);
+      }
+      .rel-card h4 { font-size: 17px; }
+      .rel-card p { font-size: 13px; color: var(--muted); }
 
       /* ===== FOOTER ===== */
       footer {
-        border-top: 1px solid var(--border);
-        background: #08080A;
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid var(--line);
         padding: 36px 0;
         font-size: 12px;
         color: var(--muted);
       }
-      .foot-inner {
+      .foot-in {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
       }
-      .foot-links { display: flex; gap: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+      .foot-links { display: flex; gap: 22px; }
       .foot-links a:hover { color: #FFFFFF; }
     </style>
   </head>
   <body>
-    <!-- Top Nav -->
-    <header class="nav-shell">
-      <div class="wrap nav-inner">
+    <div class="bg-aura"></div>
+
+    <!-- Hairline Glass Navbar -->
+    <header class="nav">
+      <div class="wrap nav-in">
         <a href="#" class="brand">
           <img src="assets/icon128.png" alt="ALESSSIN" />
-          <div class="brand-txt">
-            <b>ALESSSIN</b>
-            <span>FACEIT TOOLS</span>
-          </div>
+          <b>ALESSSIN</b>
+          <span>alesssin.com</span>
         </a>
         <nav class="nav-links">
-          <a href="#showcase">Live Showcase</a>
-          <a href="#tools">Tools</a>
           <a href="#studio">Widget Studio</a>
-          <a href="#news">Releases</a>
-          <a href="#about">About</a>
+          <a href="#models">8 Models</a>
+          <a href="#suite">Product Suite</a>
+          <a href="#releases">Changelog</a>
         </nav>
-        <a
-          class="btn btn-orange"
-          href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Add to Chrome
-        </a>
+        <div style="display:flex;gap:8px">
+          <a class="btn btn-outline" href="#studio">OBS Studio</a>
+          <a
+            class="btn btn-solid"
+            href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Add to Chrome
+          </a>
+        </div>
       </div>
     </header>
 
-    <!-- Cinematic Hero -->
+    <!-- Sculptural Split Hero + Interactive Live Command Deck -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="hero-kicker"><i></i> ALESSSIN.COM · CS2 COMPETITIVE HUB</div>
-          <h1>FACEIT <span>Widgets</span> &amp;<br />Browser Extension</h1>
-          <div class="hero-rot">
-            Dominate every Match &amp; Stream with <b id="rot-text">Live OBS ELO Overlays</b>
-          </div>
-          <p class="hero-lead">
-            Everything we create for competitive Counter-Strike 2 on FACEIT lives here — our native Chrome Extension with Premade Party Detection and 6 transparent OBS ELO Widgets for Kick &amp; Twitch. 100% real FACEIT data, 0 EUR forever.
+          <div class="status-pill"><i></i> Live FACEIT CS2 Telemetry · 100% Free Forever</div>
+          <h1>Precision <span class="grad">FACEIT</span><br />Tools &amp; Overlays.</h1>
+          <p class="hero-sub">
+            The unified competitive hub for CS2 players and streamers on <strong>alesssin.com</strong> — featuring our native FACEIT Chrome Extension and 8 broadcast-grade transparent OBS ELO Widgets.
           </p>
-          <div class="hero-actions">
+          <div class="hero-ctas">
             <a
-              class="btn btn-orange"
+              class="btn btn-accent"
               href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Install Chrome Extension
+              Install Chrome Extension — Free
             </a>
-            <a class="btn btn-dark" href="#studio">Open Widget Studio</a>
+            <a class="btn btn-outline" href="#studio">Launch Widget Studio →</a>
           </div>
-          <div class="hero-pills">
-            <span>Browser Extension</span>
-            <span>6 OBS ELO Models</span>
-            <span>Kick &amp; Twitch Ready</span>
-            <span>0 EUR · No Ads</span>
+          <div class="hero-metrics">
+            <div class="hm"><b>8 Models</b><span>OBS ELO Overlays</span></div>
+            <div class="hm"><b>100% Real</b><span>FACEIT CS2 API Data</span></div>
+            <div class="hm"><b>0 EUR</b><span>No Ads · No Paywalls</span></div>
           </div>
         </div>
 
-        <div class="hero-modules">
-          <div class="hero-mod">
-            <div>
-              <div class="hero-mod-val">6 STYLES</div>
-              <div class="hero-mod-lbl">Transparent OBS ELO Widgets</div>
-              <div class="hero-mod-sub">6 accent colors · 30s live FACEIT sync</div>
+        <!-- Live Interactive Command Deck -->
+        <div class="deck">
+          <div class="deck-inner">
+            <div class="deck-bar">
+              <div class="deck-dots"><i></i><i></i><i></i></div>
+              <div class="deck-title">alesssin.com/widget · LIVE PREVIEW</div>
+              <span class="mono" style="font-size:10px;color:#32D35A">● 30s SYNC</span>
             </div>
-            <div class="hero-mod-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            </div>
-          </div>
-
-          <div class="hero-mod">
-            <div>
-              <div class="hero-mod-val">100% REAL</div>
-              <div class="hero-mod-lbl">Live FACEIT API Telemetry</div>
-              <div class="hero-mod-sub">Party stacks, 7-map veto &amp; Last-30 stats</div>
-            </div>
-            <div class="hero-mod-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            </div>
-          </div>
-
-          <div class="hero-mod">
-            <div>
-              <div class="hero-mod-val">0 EUR</div>
-              <div class="hero-mod-lbl">Free Forever · Zero Tracking</div>
-              <div class="hero-mod-sub">No paywalls, no watermarks, no bloat</div>
-            </div>
-            <div class="hero-mod-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="deck-stage" id="hero-deck-stage">Loading live FACEIT ELO...</div>
+            <div class="deck-switcher">
+              <div class="deck-pills" id="hero-deck-pills"></div>
+              <a href="#studio" class="mono" style="font-size:11px;color:#FF7B33">Customize →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live In-Game CS2 Overlay Showcase (6 Real Map Scenes) -->
-    <section id="showcase" style="background:var(--bg-alt);border-bottom:1px solid var(--border);">
+    <!-- Pro Workspace OBS Widget Studio -->
+    <section id="studio">
       <div class="wrap">
-        <div class="sec-center">
-          <div class="sec-pill"><i></i> 6 LIVE OVERLAY MODELS</div>
-          <h2>Live In-Game Widget Showcase</h2>
-          <p>See how all 6 ALESSSIN ELO Widgets look floating live over real CS2 maps with live FACEIT ELO. Click any scene to customize it in the Studio.</p>
-          <div class="sec-glow-line"></div>
-        </div>
-
-        <div class="scenes-grid" id="scenes-grid"></div>
-      </div>
-    </section>
-
-    <!-- ALESSSIN Tools Launchpad -->
-    <section id="tools">
-      <div class="wrap">
-        <div class="sec-center">
-          <div class="sec-pill">ALESSSIN ECOSYSTEM</div>
-          <h2>FACEIT Tools</h2>
-          <p>Everything we build for CS2 players and streamers under alesssin.com.</p>
-          <div class="sec-glow-line"></div>
-        </div>
-
-        <div class="tools-stack">
-          <div class="tool-row">
-            <div class="tool-left">
-              <div class="tool-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <div>
-                <h3>ALESSSIN Browser Extension (v1.0.0)</h3>
-                <p>Premade 2/3/4/5-Stack Party Detector, real Last-30 player stats, Smart 7-Map Veto, 1-Click Launch CS2, Private Player Notes &amp; Auto-Accept.</p>
-              </div>
-            </div>
-            <a
-              class="btn btn-orange"
-              href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Access
-            </a>
-          </div>
-
-          <div class="tool-row">
-            <div class="tool-left">
-              <div class="tool-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4m4 0h2M7 11h10"/></svg>
-              </div>
-              <div>
-                <h3>FACEIT Live OBS Stream Widgets (6 Models)</h3>
-                <p>Customizable transparent Browser Source overlays for OBS Studio, Streamlabs, Kick &amp; Twitch with live session ELO delta and 6 accent colors.</p>
-              </div>
-            </div>
-            <a class="btn btn-orange" href="#studio">Access</a>
-          </div>
-
-          <div class="tool-row">
-            <div class="tool-left">
-              <div class="tool-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <div>
-                <h3>Upcoming CS2 Tools (Config Hub &amp; Discord ELO Bot)</h3>
-                <p>Next wave of free tools launching directly on alesssin.com — session ELO graphs, CS2 crosshair/autoexec presets, and live Discord match alerts.</p>
-              </div>
-            </div>
-            <a class="btn btn-dark" href="#news">Roadmap</a>
-          </div>
-        </div>
-
-        <!-- Real Extension Match Room Preview -->
-        <div class="ext-showcase">
-          <div class="ext-showcase-bar">
-            <strong class="display-font" style="font-size:16px;letter-spacing:0.04em;text-transform:uppercase">
-              ALESSSIN Chrome Extension — Live Match Room Preview
-            </strong>
-            <div class="ext-chips">
-              <span>Party Stack Detector</span>
-              <span>Real Last-30 Stats</span>
-              <span>7-Map Veto</span>
-              <span>1-Click Launch CS2</span>
-              <span>3 Themes</span>
-            </div>
-          </div>
-          <div class="ext-frame">
-            <img src="assets/matchroom-preview.png" alt="ALESSSIN Chrome Extension inside FACEIT Match Room" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive OBS ELO Widget Studio -->
-    <section id="studio" style="background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-      <div class="wrap">
-        <div class="sec-center">
-          <div class="sec-pill"><i></i> INTERACTIVE BUILDER</div>
-          <h2>OBS ELO Widget Studio</h2>
-          <p>Customize your model, accent color, visible stats, and test contrast directly on CS2 maps before pasting into OBS.</p>
-          <div class="sec-glow-line"></div>
-        </div>
-
-        <div class="studio-panel">
-          <div class="studio-top">
-            <div>
-              <label class="f-label" for="studio-nick">FACEIT Nickname</label>
-              <div class="nick-row">
-                <input id="studio-nick" value="alesssin" placeholder="e.g. alesssin, donk666, m0NESY" />
-                <button class="btn btn-dark" id="studio-load">Load</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="f-label">Accent Color</span>
-              <div class="swatches" id="accent-swatches"></div>
-            </div>
-
-            <div>
-              <span class="f-label">Elements</span>
-              <div class="toggles">
-                <label class="t-chip"><input type="checkbox" id="opt-nick" checked /> Nick</label>
-                <label class="t-chip"><input type="checkbox" id="opt-form" checked /> W/L</label>
-                <label class="t-chip"><input type="checkbox" id="opt-stats" checked /> Stats</label>
-                <label class="t-chip"><input type="checkbox" id="opt-prog" checked /> Bar</label>
-              </div>
-            </div>
-          </div>
-
+        <div class="sec-top">
           <div>
-            <span class="f-label">Select Widget Model (6 Styles)</span>
-            <div class="models-row" id="models-row"></div>
+            <div class="sec-label">01 // OBS · Streamlabs · Kick · Twitch</div>
+            <h2 class="sec-title">Live ELO Widget Workspace</h2>
+            <p class="sec-desc">Configure your model, accent color, visible stats, and preview contrast directly over CS2 maps before copying your transparent Browser Source URL.</p>
           </div>
+        </div>
 
-          <!-- Interactive CS2 Map Preview Stage -->
-          <div class="stage-wrap">
-            <div class="stage-toolbar">
-              <span>Preview Backdrop (OBS stays 100% transparent)</span>
-              <div class="bg-pills" id="bg-pills"></div>
+        <div class="workspace">
+          <!-- Left Controls Rail -->
+          <div class="ws-side">
+            <div>
+              <label class="ws-lbl" for="ws-nick">FACEIT Nickname</label>
+              <div class="ws-input-row">
+                <input id="ws-nick" value="alesssin" placeholder="alesssin, donk666..." />
+                <button class="btn btn-outline" style="padding:8px 12px" id="ws-load">Go</button>
+              </div>
             </div>
-            <div class="stage-canvas" id="studio-stage">Loading live FACEIT ELO...</div>
+
+            <div>
+              <span class="ws-lbl">8 Widget Models</span>
+              <div class="ws-models" id="ws-models"></div>
+            </div>
+
+            <div>
+              <span class="ws-lbl">Accent Color</span>
+              <div class="swatches" id="ws-accents"></div>
+            </div>
+
+            <div>
+              <span class="ws-lbl">Display Elements</span>
+              <div class="ws-toggles">
+                <label class="ws-t"><input type="checkbox" id="opt-nick" checked /> Nickname</label>
+                <label class="ws-t"><input type="checkbox" id="opt-form" checked /> Recent W/L</label>
+                <label class="ws-t"><input type="checkbox" id="opt-stats" checked /> K/D · HS%</label>
+                <label class="ws-t"><input type="checkbox" id="opt-prog" checked /> Level Bar</label>
+              </div>
+            </div>
           </div>
 
+          <!-- Right Dark-Room Canvas + Bottom Floating Dock -->
+          <div class="ws-main">
+            <div class="ws-canvas-top">
+              <span class="mono" style="font-size:11px;color:var(--muted)">CANVAS PREVIEW · OBS REMAINS 100% TRANSPARENT</span>
+              <div class="bg-tabs" id="ws-bgs"></div>
+            </div>
+
+            <div class="ws-canvas" id="ws-canvas">Loading live FACEIT ELO...</div>
+
+            <div class="ws-dock">
+              <input id="ws-url" readonly />
+              <span class="dim-badge" id="ws-dim">440 × 125</span>
+              <button class="btn btn-accent" id="ws-copy">Copy OBS URL</button>
+              <a class="btn btn-outline" id="ws-open" target="_blank" rel="noopener noreferrer">Open</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 8 Models Visual Gallery -->
+    <section id="models" style="border-top:1px solid var(--line);background:#07070A;">
+      <div class="wrap">
+        <div class="sec-top">
           <div>
-            <span class="f-label">OBS Browser Source URL</span>
-            <div class="url-bar">
-              <input id="studio-url" readonly />
-              <button class="btn btn-orange" id="studio-copy">Copy OBS URL</button>
-              <a class="btn btn-dark" id="studio-open" target="_blank" rel="noopener noreferrer">Open Overlay</a>
-            </div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)">
-            <span>In OBS Studio: <strong style="color:#FFF">Sources → + → Browser</strong> → paste URL. Transparent automatically.</span>
-            <span id="studio-size">Recommended OBS Size: <strong style="color:#FFF">440 × 125</strong></span>
+            <div class="sec-label">02 // Visual Armory</div>
+            <h2 class="sec-title">All 8 Live ELO Widget Models</h2>
+            <p class="sec-desc">Every design renders live below using real FACEIT ELO. Click any card to load it directly into the Workspace above.</p>
           </div>
         </div>
+        <div class="gal-grid" id="gal-grid"></div>
       </div>
     </section>
 
-    <!-- Releases / News -->
-    <section id="news">
+    <!-- Tabbed Product Suite -->
+    <section id="suite" style="border-top:1px solid var(--line);">
       <div class="wrap">
-        <div class="sec-center">
-          <div class="sec-pill">CHANGELOG</div>
-          <h2>News &amp; Releases</h2>
-          <p>Stay updated with every release shipped on alesssin.com.</p>
-          <div class="sec-glow-line"></div>
+        <div class="sec-top">
+          <div>
+            <div class="sec-label">03 // alesssin.com Ecosystem</div>
+            <h2 class="sec-title">The ALESSSIN Product Suite</h2>
+            <p class="sec-desc">Everything we build lives here — fast, native, and 100% free.</p>
+          </div>
         </div>
 
-        <div class="news-grid">
-          <div class="news-tabs" id="news-tabs"></div>
-          <div class="news-card" id="news-card"></div>
-        </div>
+        <div class="suite-tabs" id="suite-tabs"></div>
+        <div class="suite-panel" id="suite-panel"></div>
       </div>
     </section>
 
-    <!-- About ALESSSIN -->
-    <section id="about" style="padding-top:10px">
+    <!-- Changelog -->
+    <section id="releases" style="border-top:1px solid var(--line);background:#07070A;">
       <div class="wrap">
-        <div class="sec-center">
-          <div class="sec-pill">OUR STORY</div>
-          <h2>About ALESSSIN</h2>
-          <p>Built by competitive CS2 players for the FACEIT community.</p>
-          <div class="sec-glow-line"></div>
+        <div class="sec-top">
+          <div>
+            <div class="sec-label">04 // Engineering Log</div>
+            <h2 class="sec-title">Latest Releases</h2>
+          </div>
         </div>
-
-        <div class="about-box">
-          <p>
-            <strong>ALESSSIN</strong> began with a straightforward frustration shared by thousands of FACEIT players and streamers: most extensions and stream widgets were cluttered with ads, locked core stats behind monthly subscriptions, or showed inaccurate estimates.
-          </p>
-          <p>
-            We built <strong>alesssin.com</strong> to change that. Our Chrome Extension blends natively into FACEIT's dark interface with real Last-30 telemetry, Premade Party Stack detection, Smart 7-Map Veto win rates, and private local player notes — while our 6 OBS ELO Widget models deliver crisp, zero-watermark stream overlays for Kick and Twitch.
-          </p>
-          <p>
-            Every product we ship on <strong>alesssin.com</strong> is 100% free, privacy-first, and powered by real FACEIT data.
-          </p>
+        <div class="rel-grid">
+          <div class="rel-card">
+            <span class="rel-tag">PLATFORM · NEW</span>
+            <h4>alesssin.com &amp; 8 OBS ELO Models</h4>
+            <p>Launched the unified ALESSSIN web workspace with 8 transparent OBS widget styles (including Tactical HUD and Broadcast Split), 6 accent colors, and live CS2 map previews.</p>
+          </div>
+          <div class="rel-card">
+            <span class="rel-tag">EXTENSION · v1.0.0</span>
+            <h4>Chrome Web Store Submission</h4>
+            <p>ALESSSIN — FACEIT Stats &amp; Party Detector v1.0.0 packaged and submitted with Premade Stack Detection, Smart 7-Map Veto, 1-Click Launch CS2, and Private Player Notes.</p>
+          </div>
+          <div class="rel-card">
+            <span class="rel-tag">CORE ENGINE</span>
+            <h4>Zero-429 Progressive Match Streaming</h4>
+            <p>360ms paced streaming ensures all 10 Match Room players load reliably with real Last-30 telemetry and zero fabricated win rates.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Minimal Luxury Footer -->
     <footer>
-      <div class="wrap foot-inner">
+      <div class="wrap foot-in">
         <div>
-          <strong style="color:#FFF">ALESSSIN.COM</strong> — Competitive FACEIT CS2 tools. Not affiliated with FACEIT Ltd. or Valve Corp.
+          <strong style="color:#FFFFFF">alesssin.com</strong> · Independent CS2 &amp; FACEIT tools. Not affiliated with FACEIT Ltd. or Valve Corp.
         </div>
         <div class="foot-links">
-          <a href="#showcase">Showcase</a>
-          <a href="#studio">OBS Studio</a>
+          <a href="#studio">Widget Studio</a>
+          <a href="#suite">Products</a>
           <a href="/privacy">Privacy Policy</a>
           <a href="https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll" target="_blank" rel="noopener noreferrer">Chrome Store</a>
         </div>
@@ -1179,66 +870,56 @@
     <script>
       const { MODELS, fetchLiveElo, renderWidget } = window.ALESSSIN_WIDGETS;
 
-      // Rotating hero phrase
-      const phrases = [
-        "Live OBS ELO Overlays",
-        "Premade Party Stack Detection",
-        "Smart 7-Map Veto Win Rates",
-        "1-Click CS2 Launch & Auto-Accept",
-      ];
-      let pIdx = 0;
-      setInterval(() => {
-        pIdx = (pIdx + 1) % phrases.length;
-        document.getElementById("rot-text").textContent = phrases[pIdx];
-      }, 2800);
-
       const ACCENTS = [
-        { id: "orange", hex: "#FF5500", label: "FACEIT Orange" },
-        { id: "gold", hex: "#F5A623", label: "Challenger Gold" },
-        { id: "red", hex: "#FF3B4E", label: "Crimson" },
-        { id: "green", hex: "#32D35A", label: "Emerald" },
-        { id: "cyan", hex: "#22D3EE", label: "Ice Cyan" },
-        { id: "white", hex: "#F4F4F5", label: "Pure White" },
+        { id: "orange", hex: "#FF5500" },
+        { id: "gold", hex: "#F5A623" },
+        { id: "red", hex: "#FF3B4E" },
+        { id: "green", hex: "#32D35A" },
+        { id: "cyan", hex: "#22D3EE" },
+        { id: "white", hex: "#F4F4F5" },
       ];
 
       const BACKDROPS = [
         { id: "inferno", label: "Inferno", img: "maps/de_inferno.png" },
         { id: "mirage", label: "Mirage", img: "maps/de_mirage.png" },
         { id: "dust2", label: "Dust2", img: "maps/de_dust2.png" },
-        { id: "ancient", label: "Ancient", img: "maps/de_ancient.png" },
         { id: "nuke", label: "Nuke", img: "maps/de_nuke.png" },
-        { id: "checker", label: "Transparent", img: "" },
+        { id: "ancient", label: "Ancient", img: "maps/de_ancient.png" },
+        { id: "checker", label: "OBS Alpha", img: "" },
       ];
 
-      const SHOWCASE_SCENES = [
-        { model: "classic", accent: "orange", map: "Mirage", img: "maps/de_mirage.png", nick: "alesssin", scale: 0.76 },
-        { model: "pill", accent: "orange", map: "Inferno", img: "maps/de_inferno.png", nick: "donk666", scale: 0.92 },
-        { model: "esports", accent: "cyan", map: "Nuke", img: "maps/de_nuke.png", nick: "m0NESY", scale: 0.62 },
-        { model: "vertical", accent: "orange", map: "Ancient", img: "maps/de_ancient.png", nick: "ZywOo", scale: 0.68 },
-        { model: "glass", accent: "green", map: "Dust2", img: "maps/de_dust2.png", nick: "alesssin", scale: 0.76 },
-        { model: "challenger", accent: "gold", map: "Anubis", img: "maps/de_anubis.png", nick: "donk666", scale: 0.76 },
+      const GALLERY_MAPS = [
+        "maps/de_mirage.png",
+        "maps/de_inferno.png",
+        "maps/de_nuke.png",
+        "maps/de_ancient.png",
+        "maps/de_dust2.png",
+        "maps/de_anubis.png",
+        "maps/de_train.png",
+        "maps/de_mirage.png",
       ];
 
+      let heroModel = "hud";
       let selectedModel = "classic";
       let selectedAccent = "orange";
       let selectedBg = "inferno";
       let liveData = null;
 
-      const nickInput = document.getElementById("studio-nick");
+      const nickInput = document.getElementById("ws-nick");
       const optNick = document.getElementById("opt-nick");
       const optForm = document.getElementById("opt-form");
       const optStats = document.getElementById("opt-stats");
       const optProg = document.getElementById("opt-prog");
-      const stageEl = document.getElementById("studio-stage");
-      const urlOut = document.getElementById("studio-url");
-      const openLink = document.getElementById("studio-open");
-      const sizeEl = document.getElementById("studio-size");
+      const canvasEl = document.getElementById("ws-canvas");
+      const urlOut = document.getElementById("ws-url");
+      const dimOut = document.getElementById("ws-dim");
+      const openOut = document.getElementById("ws-open");
 
-      function buildOverlayUrl() {
+      function buildUrl(mod, acc) {
         const p = new URLSearchParams();
         p.set("nick", (nickInput.value || "alesssin").trim());
-        p.set("model", selectedModel);
-        p.set("accent", selectedAccent);
+        p.set("model", mod || selectedModel);
+        p.set("accent", acc || selectedAccent);
         if (!optNick.checked) p.set("nick_vis", "0");
         if (!optForm.checked) p.set("form", "0");
         if (!optStats.checked) p.set("stats", "0");
@@ -1246,69 +927,95 @@
         return `${window.location.origin}/widget?${p.toString()}`;
       }
 
-      function renderControls() {
-        document.getElementById("accent-swatches").innerHTML = ACCENTS.map(
-          (a) =>
-            `<button type="button" class="swatch ${a.id === selectedAccent ? "active" : ""}" style="background:${a.hex}" title="${a.label}" data-acc="${a.id}"></button>`
-        ).join("");
-        document.querySelectorAll("[data-acc]").forEach((b) => {
+      function renderHeroDeck() {
+        const heroPicks = ["hud", "split", "classic", "pill", "challenger"];
+        document.getElementById("hero-deck-pills").innerHTML = heroPicks
+          .map((id) => {
+            const m = MODELS.find((x) => x.id === id);
+            return `<button type="button" class="d-pill ${heroModel === id ? "active" : ""}" data-hm="${id}">${m.name}</button>`;
+          })
+          .join("");
+        document.querySelectorAll("[data-hm]").forEach((b) => {
           b.addEventListener("click", () => {
-            selectedAccent = b.getAttribute("data-acc");
-            renderControls();
-            renderStage();
+            heroModel = b.getAttribute("data-hm");
+            renderHeroDeck();
           });
         });
 
-        document.getElementById("models-row").innerHTML = MODELS.map(
+        if (!liveData) return;
+        const acc = heroModel === "challenger" ? "gold" : "orange";
+        document.getElementById("hero-deck-stage").innerHTML = renderWidget(liveData, {
+          model: heroModel,
+          accent: acc,
+          showNick: true,
+          showForm: true,
+          showStats: true,
+          showProg: true,
+          sessionBaseElo: liveData.elo,
+        });
+      }
+
+      function renderWorkspaceControls() {
+        document.getElementById("ws-models").innerHTML = MODELS.map(
           (m) => `
-            <button type="button" class="m-card ${m.id === selectedModel ? "active" : ""}" data-mod="${m.id}">
+            <button type="button" class="ws-m ${m.id === selectedModel ? "active" : ""}" data-wm="${m.id}">
               <b>${m.name}</b>
-              <span>${m.width} × ${m.height}</span>
+              <span>${m.width}×${m.height}</span>
             </button>
           `
         ).join("");
-        document.querySelectorAll("[data-mod]").forEach((b) => {
+        document.querySelectorAll("[data-wm]").forEach((b) => {
           b.addEventListener("click", () => {
-            selectedModel = b.getAttribute("data-mod");
+            selectedModel = b.getAttribute("data-wm");
             if (selectedModel === "challenger" && selectedAccent === "orange") selectedAccent = "gold";
-            renderControls();
-            renderStage();
+            renderWorkspaceControls();
+            renderWorkspaceCanvas();
           });
         });
 
-        document.getElementById("bg-pills").innerHTML = BACKDROPS.map(
-          (bg) =>
-            `<button type="button" class="bg-pill ${bg.id === selectedBg ? "active" : ""}" data-bg="${bg.id}">${bg.label}</button>`
+        document.getElementById("ws-accents").innerHTML = ACCENTS.map(
+          (a) => `<button type="button" class="sw ${a.id === selectedAccent ? "active" : ""}" style="background:${a.hex}" data-wa="${a.id}"></button>`
         ).join("");
-        document.querySelectorAll("[data-bg]").forEach((b) => {
+        document.querySelectorAll("[data-wa]").forEach((b) => {
           b.addEventListener("click", () => {
-            selectedBg = b.getAttribute("data-bg");
-            renderControls();
-            applyBackdrop();
+            selectedAccent = b.getAttribute("data-wa");
+            renderWorkspaceControls();
+            renderWorkspaceCanvas();
+          });
+        });
+
+        document.getElementById("ws-bgs").innerHTML = BACKDROPS.map(
+          (bg) => `<button type="button" class="bg-t ${bg.id === selectedBg ? "active" : ""}" data-wb="${bg.id}">${bg.label}</button>`
+        ).join("");
+        document.querySelectorAll("[data-wb]").forEach((b) => {
+          b.addEventListener("click", () => {
+            selectedBg = b.getAttribute("data-wb");
+            renderWorkspaceControls();
+            applyBg();
           });
         });
       }
 
-      function applyBackdrop() {
+      function applyBg() {
         const bg = BACKDROPS.find((x) => x.id === selectedBg) || BACKDROPS[0];
         if (!bg.img) {
-          stageEl.className = "stage-canvas checker";
-          stageEl.style.backgroundImage = "";
+          canvasEl.className = "ws-canvas checker";
+          canvasEl.style.backgroundImage = "";
         } else {
-          stageEl.className = "stage-canvas";
-          stageEl.style.backgroundImage = `linear-gradient(180deg, rgba(8,8,12,0.38), rgba(8,8,12,0.68)), url("${bg.img}")`;
+          canvasEl.className = "ws-canvas";
+          canvasEl.style.backgroundImage = `linear-gradient(180deg, rgba(6,6,9,0.42), rgba(6,6,9,0.72)), url("${bg.img}")`;
         }
       }
 
-      function renderStage() {
+      function renderWorkspaceCanvas() {
         const meta = MODELS.find((m) => m.id === selectedModel) || MODELS[0];
-        const url = buildOverlayUrl();
+        const url = buildUrl();
         urlOut.value = url;
-        openLink.href = url;
-        sizeEl.innerHTML = `Recommended OBS Size: <strong style="color:#FFF">${meta.width} × ${meta.height}</strong>`;
-
+        openOut.href = url;
+        dimOut.textContent = `${meta.width} × ${meta.height}`;
         if (!liveData) return;
-        stageEl.innerHTML = renderWidget(liveData, {
+
+        canvasEl.innerHTML = renderWidget(liveData, {
           model: selectedModel,
           accent: selectedAccent,
           showNick: optNick.checked,
@@ -1319,164 +1026,171 @@
         });
       }
 
-      async function loadStudioPlayer(customNick) {
-        if (typeof customNick === "string" && customNick.trim()) {
-          nickInput.value = customNick.trim();
-        }
-        const nick = (nickInput.value || "").trim();
-        if (!nick) return;
-        stageEl.textContent = `Loading live FACEIT ELO for ${nick}...`;
-        try {
-          liveData = await fetchLiveElo(nick);
-          renderStage();
-        } catch (err) {
-          stageEl.textContent = err.message || "Player not found.";
-        }
-      }
-
-      // Render 6 Live In-Game Showcase Cards
-      async function loadShowcase() {
-        const grid = document.getElementById("scenes-grid");
-        const uniqueNicks = [...new Set(SHOWCASE_SCENES.map((s) => s.nick))];
-        const fetched = {};
-        await Promise.all(
-          uniqueNicks.map(async (n) => {
-            try {
-              fetched[n] = await fetchLiveElo(n);
-            } catch {}
-          })
-        );
-
-        grid.innerHTML = SHOWCASE_SCENES.map((sc) => {
-          const meta = MODELS.find((m) => m.id === sc.model);
-          const data = fetched[sc.nick] || { nickname: sc.nick, elo: 2200, skillLevel: 10 };
-          const widgetHtml = renderWidget(data, {
-            model: sc.model,
-            accent: sc.accent,
-            showNick: true,
-            showForm: true,
-            showStats: true,
-            showProg: true,
-            sessionBaseElo: data.elo,
-          });
+      function renderGallery() {
+        if (!liveData) return;
+        document.getElementById("gal-grid").innerHTML = MODELS.map((m, i) => {
+          const acc = m.id === "challenger" ? "gold" : m.id === "hud" ? "cyan" : selectedAccent;
+          const scale = m.id === "esports" ? 0.72 : m.id === "vertical" ? 0.68 : m.id === "split" ? 0.82 : 0.88;
           return `
-            <div class="scene-card" data-scene-model="${sc.model}" data-scene-accent="${sc.accent}" data-scene-nick="${data.nickname}">
-              <div class="scene-stage" style="background-image:url('${sc.img}')">
-                <span class="scene-live-tag"><i></i> LIVE ELO</span>
-                <span class="scene-map-tag">${sc.map}</span>
-                <div class="scene-widget-scale" style="transform:scale(${sc.scale})">
-                  ${widgetHtml}
+            <div class="gal-card" data-gm="${m.id}" data-ga="${acc}">
+              <div class="gal-stage" style="background-image:url('${GALLERY_MAPS[i % GALLERY_MAPS.length]}')">
+                <div style="transform:scale(${scale});transform-origin:center">
+                  ${renderWidget(liveData, {
+                    model: m.id,
+                    accent: acc,
+                    showNick: optNick.checked,
+                    showForm: optForm.checked,
+                    showStats: optStats.checked,
+                    showProg: optProg.checked,
+                    sessionBaseElo: liveData.elo,
+                  })}
                 </div>
               </div>
-              <div class="scene-foot">
+              <div class="gal-foot">
                 <div>
-                  <strong>${meta.name}</strong>
-                  <span>${data.nickname} · ${Number(data.elo).toLocaleString()} ELO · ${meta.width}×${meta.height}</span>
+                  <b>${m.name}</b>
+                  <span style="margin-left:8px">${m.tag}</span>
                 </div>
-                <span class="scene-use-btn">Customize</span>
+                <span>${m.width} × ${m.height} · Use →</span>
               </div>
             </div>
           `;
         }).join("");
 
-        grid.querySelectorAll(".scene-card").forEach((card) => {
+        document.querySelectorAll("[data-gm]").forEach((card) => {
           card.addEventListener("click", () => {
-            selectedModel = card.getAttribute("data-scene-model");
-            selectedAccent = card.getAttribute("data-scene-accent");
-            renderControls();
-            loadStudioPlayer(card.getAttribute("data-scene-nick"));
+            selectedModel = card.getAttribute("data-gm");
+            selectedAccent = card.getAttribute("data-ga");
+            renderWorkspaceControls();
+            renderWorkspaceCanvas();
             document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
           });
         });
       }
 
-      // Releases / News Tabs
-      const RELEASES = [
+      async function loadNick(custom) {
+        if (typeof custom === "string" && custom.trim()) nickInput.value = custom.trim();
+        const nick = (nickInput.value || "").trim();
+        if (!nick) return;
+        canvasEl.textContent = `Fetching live FACEIT ELO for ${nick}...`;
+        try {
+          liveData = await fetchLiveElo(nick);
+          renderHeroDeck();
+          renderWorkspaceCanvas();
+          renderGallery();
+        } catch (err) {
+          canvasEl.textContent = err.message || "Player not found.";
+        }
+      }
+
+      // Tabbed Product Suite
+      const SUITE = [
         {
-          code: "WEB",
-          title: "alesssin.com Hub & 6 OBS ELO Models",
-          date: "New Platform Launch",
-          desc: "Launched alesssin.com as the unified home for all ALESSSIN CS2 tools, featuring 6 customizable OBS ELO widget styles with live CS2 map contrast previews.",
-          items: [
-            "6 distinct widget models: FACEIT Native, Minimal Pill, Esports Ticker, Webcam Card, Frosted Glass & Challenger Gold.",
-            "6 accent color themes synced directly to your OBS Browser Source URL.",
-            "100% transparent /widget endpoint with 30-second live FACEIT refresh.",
+          num: "01",
+          tab: "Chrome Extension",
+          title: "ALESSSIN — FACEIT Stats & Party Detector",
+          desc: "Engineered to blend seamlessly into FACEIT's dark Match Room with 100% real telemetry, premade party detection, and zero bloat.",
+          features: [
+            ["Premade Stack Detector", "Flags 2/3/4/5-stack parties via official partyId"],
+            ["Real Last-30 Stats", "Win Rate, K/D, ADR, K/R, Avg K/D/A & HS%"],
+            ["Smart 7-Map Veto", "Weighted CS2 win rates across active-duty maps"],
+            ["1-Click Launch CS2", "Instant steam://connect + Auto-Accept & Auto-Copy IP"],
           ],
+          ctaText: "Add to Chrome — Free",
+          ctaHref: "https://chromewebstore.google.com/detail/hefjolkfjcodndpiahcjmjllaobjnll",
+          external: true,
+          img: "assets/matchroom-preview.png",
         },
         {
-          code: "EXT",
-          title: "Chrome Extension v1.0.0 Submitted to Store",
-          date: "Chrome Web Store Release",
-          desc: "ALESSSIN — FACEIT Stats & Party Detector v1.0.0 is packaged and submitted for official Chrome Web Store publication.",
-          items: [
-            "Premade 2/3/4/5-Stack Party Detector using official FACEIT partyId & match overlap.",
-            "Real Last-30 Match Room stats with uniform alignment and click-to-expand 7-map scouting.",
-            "1-Click Launch CS2, Auto-Accept, Auto-Copy IP, and Private Local Player Notes.",
+          num: "02",
+          tab: "OBS ELO Widgets",
+          title: "8 Broadcast-Grade Transparent Overlays",
+          desc: "Zero-install Browser Source overlays built for OBS Studio, Streamlabs, Kick, and Twitch. Auto-refreshes every 30s with zero watermarks.",
+          features: [
+            ["8 Original Designs", "Classic, Pill, Esports, Vertical, Glass, Gold, HUD & Split"],
+            ["6 Custom Accents", "Match your stream brand palette with 1 click"],
+            ["Session ELO Delta", "Automatically tracks +ELO / -ELO during your stream"],
+            ["Official Level Icons", "FACEIT CS2 Levels 1–10 & Challenger Top 1000"],
           ],
+          ctaText: "Open Widget Workspace",
+          ctaHref: "#studio",
+          external: false,
+          img: "maps/de_mirage.png",
         },
         {
-          code: "API",
-          title: "Zero-429 Progressive Match Room Engine",
-          date: "Performance Upgrade",
-          desc: "Re-engineered Match Room data fetching so all 10 players stream reliably without rate-limit drops or empty-stat caching.",
-          items: [
-            "360ms paced streaming with automatic retries for all 10 Match Room players.",
-            "Case-insensitive FACEIT nickname lookup across every profile and widget.",
-            "Strict real-data guarantee: 0-match maps never show fabricated 50% rates.",
+          num: "03",
+          tab: "Upcoming Tools",
+          title: "Next Releases on alesssin.com",
+          desc: "Every new competitive CS2 utility we build launches right here under one clean, free ecosystem.",
+          features: [
+            ["Extension v1.1 Sync", "1-Click Copy OBS Widget URL inside Chrome Popup"],
+            ["Session ELO Graph", "Deep match-by-match ELO & performance breakdown"],
+            ["CS2 Config Hub", "Verified pro crosshairs, viewmodels & autoexecs"],
+            ["Discord ELO Bot", "Live match finish alerts & ELO leaderboards"],
           ],
+          ctaText: "Try Current Tools",
+          ctaHref: "#studio",
+          external: false,
+          img: "maps/de_ancient.png",
         },
       ];
 
-      let activeNews = 0;
-      function renderNews() {
-        document.getElementById("news-tabs").innerHTML = RELEASES.map(
-          (r, i) => `
-            <button type="button" class="news-btn ${i === activeNews ? "active" : ""}" data-n="${i}">
-              <span class="news-ico">${r.code}</span>
-              <div><strong>${r.title}</strong></div>
-            </button>
-          `
+      let activeSuite = 0;
+      function renderSuite() {
+        document.getElementById("suite-tabs").innerHTML = SUITE.map(
+          (s, i) => `<button type="button" class="s-tab ${i === activeSuite ? "active" : ""}" data-st="${i}"><span>${s.num}</span> ${s.tab}</button>`
         ).join("");
-        const cur = RELEASES[activeNews];
-        document.getElementById("news-card").innerHTML = `
-          <div style="font-size:11px;font-weight:800;color:#FF8E52;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">${cur.date}</div>
-          <h3>${cur.title}</h3>
-          <p>${cur.desc}</p>
-          <ul>${cur.items.map((x) => `<li>${x}</li>`).join("")}</ul>
+        const s = SUITE[activeSuite];
+        document.getElementById("suite-panel").innerHTML = `
+          <div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="feat-grid">
+              ${s.features.map(([k, v]) => `<div class="feat-box"><b>${k}</b><span>${v}</span></div>`).join("")}
+            </div>
+            <a class="btn btn-accent" href="${s.ctaHref}" ${s.external ? 'target="_blank" rel="noopener noreferrer"' : ""}>${s.ctaText}</a>
+          </div>
+          <div class="mockup-frame">
+            <img src="${s.img}" alt="${s.title}" />
+          </div>
         `;
-        document.querySelectorAll("[data-n]").forEach((b) => {
+        document.querySelectorAll("[data-st]").forEach((b) => {
           b.addEventListener("click", () => {
-            activeNews = Number(b.getAttribute("data-n"));
-            renderNews();
+            activeSuite = Number(b.getAttribute("data-st"));
+            renderSuite();
           });
         });
       }
 
-      renderControls();
-      applyBackdrop();
-      renderNews();
-      loadStudioPlayer();
-      loadShowcase();
+      renderWorkspaceControls();
+      applyBg();
+      renderSuite();
+      loadNick();
 
       let deb = null;
       nickInput.addEventListener("input", () => {
-        urlOut.value = buildOverlayUrl();
+        urlOut.value = buildUrl();
         clearTimeout(deb);
-        deb = setTimeout(() => loadStudioPlayer(), 550);
+        deb = setTimeout(() => loadNick(), 550);
       });
       nickInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           clearTimeout(deb);
-          loadStudioPlayer();
+          loadNick();
         }
       });
-      document.getElementById("studio-load").addEventListener("click", () => loadStudioPlayer());
-      [optNick, optForm, optStats, optProg].forEach((el) => el.addEventListener("change", renderStage));
-      document.getElementById("studio-copy").addEventListener("click", () => {
+      document.getElementById("ws-load").addEventListener("click", () => loadNick());
+      [optNick, optForm, optStats, optProg].forEach((el) =>
+        el.addEventListener("change", () => {
+          renderWorkspaceCanvas();
+          renderGallery();
+        })
+      );
+      document.getElementById("ws-copy").addEventListener("click", () => {
         navigator.clipboard?.writeText(urlOut.value).catch(() => {});
-        const btn = document.getElementById("studio-copy");
-        btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = "Copy OBS URL"; }, 1800);
+        const b = document.getElementById("ws-copy");
+        b.textContent = "Copied!";
+        setTimeout(() => { b.textContent = "Copy OBS URL"; }, 1800);
       });
     </script>
   </body>
