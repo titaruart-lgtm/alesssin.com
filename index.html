@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/widgets.css?v=3" />
+    <link rel="stylesheet" href="assets/widgets.css?v=4" />
     <style>
       :root {
         --bg: #121214;
@@ -1226,7 +1226,7 @@
       </div>
     </footer>
 
-    <script src="assets/widgets.js?v=3"></script>
+    <script src="assets/widgets.js?v=4"></script>
     <script>
       const { MODELS, LEVEL_FILES, fetchLiveElo, renderWidget, fmtRank, flagUrl } = window.ALESSSIN_WIDGETS;
 
@@ -1427,8 +1427,8 @@
             sessionBaseElo: activePlayer.elo,
           }) +
           (isSample
-            ? `<div style="font-size:11px;color:rgba(255,255,255,0.68);background:rgba(10,11,14,0.62);padding:4px 11px;border-radius:999px;letter-spacing:0.03em">Live ELO &amp; Country/EU Ranks active · Add free FACEIT API Key below for live AVG / HS / K/D / K/R</div>`
-            : `<div style="font-size:11px;color:#41F081;background:rgba(10,11,14,0.62);padding:4px 11px;border-radius:999px;letter-spacing:0.03em">100% Live FACEIT Data API v4 Telemetry Active</div>`) +
+            ? `<div style="font-size:10.5px;color:rgba(226,232,240,0.62);background:rgba(9,10,14,0.55);border:1px solid rgba(255,255,255,0.07);padding:3.5px 11px;border-radius:999px;letter-spacing:0.03em">Live FACEIT ELO &amp; Ranks · ELO-calibrated CS2 preview (add free FACEIT API Key below for live match history)</div>`
+            : `<div style="font-size:10.5px;color:#34D399;background:rgba(9,10,14,0.55);border:1px solid rgba(52,211,153,0.25);padding:3.5px 11px;border-radius:999px;letter-spacing:0.03em">100% Live FACEIT Data API v4 Match Telemetry Active</div>`) +
           `</div>`;
       }
 

@@ -1,34 +1,33 @@
 /* ==========================================================================
-   ALESSSIN — 7 Radically Distinct Streamer ELO & CS2 Stats HUD Models
-   1. Pro Minimal Box (Mirage)       — Classic frameless matte pro box
-   2. Velocity Pill Ribbon (Inferno) — 46px stadium capsule single-line ribbon
-   3. Tachometer Dial Wing (Dust2)   — Protruding 112px round dial + gauge wing
-   4. Floating Skew HUD (Nuke)       — Detached -12deg parallelogram tiles
-   5. Bento Glass Card (Ancient)     — 2-col frosted portrait + horizontal bars
-   6. Royal Trophy Shield (Anubis)   — Symmetric beveled gold crest + wings
-   7. Scoreboard Ladder (Train)      — Slim vertical 1-column stat ladder
+   ALESSSIN — 7 Luxury Esports Streamer ELO & CS2 Stats Overlays (v4)
+   Smoked Titanium & Obsidian Glass · Precision 1px Specular Hairlines
+   Tabular Numerals · Zero Text Overlap · Transparent OBS Ready
    ========================================================================== */
 
 @keyframes awEloGain {
   0% { transform: scale(1); }
-  35% { transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(38, 240, 88, 0.55)); }
+  35% { transform: scale(1.025); filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.5)); }
   100% { transform: scale(1); }
 }
 @keyframes awEloLoss {
   0% { transform: scale(1); }
-  35% { transform: scale(0.985); filter: drop-shadow(0 0 22px rgba(255, 59, 59, 0.55)); }
+  35% { transform: scale(0.985); filter: drop-shadow(0 0 24px rgba(248, 113, 113, 0.5)); }
   100% { transform: scale(1); }
+}
+@keyframes awPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
 }
 
 .aw-card {
   --aw-accent: #FF5500;
-  --aw-accent-soft: rgba(255, 85, 0, 0.22);
-  --aw-accent-line: rgba(255, 85, 0, 0.58);
+  --aw-accent-glow: rgba(255, 85, 0, 0.22);
+  --aw-accent-border: rgba(255, 85, 0, 0.46);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
-  color: #FFFFFF;
+  color: #F8FAFC;
   position: relative;
   user-select: none;
   box-sizing: border-box;
@@ -39,858 +38,1002 @@
 .aw-card.aw-flash-gain { animation: awEloGain 0.8s ease !important; }
 .aw-card.aw-flash-loss { animation: awEloLoss 0.8s ease !important; }
 
-/* Skill Level & Custom Glow Accents */
+/* Refined Esports Accent Tokens */
 .aw-card[data-accent="lvl1"] {
-  --aw-accent: #D8DCE6; --aw-accent-soft: rgba(216,220,230,0.18); --aw-accent-line: rgba(216,220,230,0.48);
+  --aw-accent: #CBD5E1; --aw-accent-glow: rgba(203, 213, 225, 0.16); --aw-accent-border: rgba(203, 213, 225, 0.42);
 }
 .aw-card[data-accent="lvl2"],
 .aw-card[data-accent="lvl3"],
 .aw-card[data-accent="green"] {
-  --aw-accent: #28E070; --aw-accent-soft: rgba(40,224,112,0.22); --aw-accent-line: rgba(40,224,112,0.55);
+  --aw-accent: #10B981; --aw-accent-glow: rgba(16, 185, 129, 0.22); --aw-accent-border: rgba(52, 211, 153, 0.45);
 }
 .aw-card[data-accent="lvl4"],
 .aw-card[data-accent="lvl5"],
 .aw-card[data-accent="lvl6"],
 .aw-card[data-accent="lvl7"],
 .aw-card[data-accent="gold"] {
-  --aw-accent: #F5B942; --aw-accent-soft: rgba(245,185,66,0.24); --aw-accent-line: rgba(245,185,66,0.58);
+  --aw-accent: #F59E0B; --aw-accent-glow: rgba(245, 158, 11, 0.22); --aw-accent-border: rgba(251, 191, 36, 0.46);
 }
 .aw-card[data-accent="lvl8"],
 .aw-card[data-accent="lvl9"],
 .aw-card[data-accent="orange"] {
-  --aw-accent: #FF6214; --aw-accent-soft: rgba(255,98,20,0.24); --aw-accent-line: rgba(255,98,20,0.58);
+  --aw-accent: #FF5500; --aw-accent-glow: rgba(255, 85, 0, 0.24); --aw-accent-border: rgba(255, 106, 36, 0.48);
 }
 .aw-card[data-accent="lvl10"],
 .aw-card[data-accent="red"] {
-  --aw-accent: #FE2C1B; --aw-accent-soft: rgba(254,44,27,0.25); --aw-accent-line: rgba(254,44,27,0.62);
+  --aw-accent: #EF3B2D; --aw-accent-glow: rgba(239, 59, 45, 0.24); --aw-accent-border: rgba(248, 82, 68, 0.5);
 }
 .aw-card[data-accent="challenger"] {
-  --aw-accent: #FFD046; --aw-accent-soft: rgba(255,208,70,0.25); --aw-accent-line: rgba(255,208,70,0.65);
+  --aw-accent: #EAB308; --aw-accent-glow: rgba(234, 179, 8, 0.24); --aw-accent-border: rgba(250, 204, 21, 0.5);
 }
 .aw-card[data-accent="cyan"] {
-  --aw-accent: #18DCFF; --aw-accent-soft: rgba(24,220,255,0.24); --aw-accent-line: rgba(24,220,255,0.58);
+  --aw-accent: #06B6D4; --aw-accent-glow: rgba(6, 182, 212, 0.24); --aw-accent-border: rgba(34, 211, 238, 0.5);
 }
 
-/* ===== SHARED ATOMIC PRIMITIVES ===== */
+/* ===== LUXURY ATOMIC PRIMITIVES ===== */
 .aw-crest {
   width: 30px;
   height: 30px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
+  filter: drop-shadow(0 3px 10px var(--aw-accent-glow));
 }
 
 .aw-avatar {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
   display: block;
-  background: #15171E;
+  background: #14171F;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .aw-flag {
-  width: 18px;
-  height: 13px;
+  width: 17px;
+  height: 12px;
   border-radius: 2.5px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
   display: inline-block;
   flex-shrink: 0;
 }
 
 .aw-nick {
   font-family: "Inter", sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: #FFFFFF;
   line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+  max-width: 175px;
 }
 
 .aw-elo-num {
   font-family: "Inter", sans-serif;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: #FFFFFF;
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+/* Color-Graded K/D Value */
+.aw-kd-hi { color: #34D399 !important; }
+.aw-kd-mid { color: #F8FAFC !important; }
+.aw-kd-low { color: #F87171 !important; }
+
+/* Precision Rank + Flag Badges: "#2,447 [DE]   #103,177 [EU]" */
 .aw-ranks-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.aw-rk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #E2E8F0;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aw-rk-chip i {
+  font-style: normal;
+  color: #64748B;
+  font-weight: 600;
+  margin-right: -3px;
+}
+
+/* Bare Rank Pair (compact inline variant) */
+.aw-ranks-inline {
   display: inline-flex;
   align-items: center;
   gap: 11px;
   flex-shrink: 0;
   white-space: nowrap;
 }
-.aw-rk-item {
+.aw-rk-bare {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: #F2F4F8;
+  color: #E2E8F0;
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
 }
-
-/* Raw Glowing W W L W L Letters */
-.aw-wl-letters {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-  white-space: nowrap;
-  font-family: "Inter", sans-serif;
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1;
+.aw-rk-bare i {
+  font-style: normal;
+  color: #64748B;
+  font-weight: 600;
+  margin-right: -3px;
 }
-.aw-wl-letters .w { color: #24F05A; text-shadow: 0 0 9px rgba(36, 240, 90, 0.34); }
-.aw-wl-letters .l { color: #FF3838; text-shadow: 0 0 9px rgba(255, 56, 56, 0.34); }
 
-/* Square/Pill W/L Chips */
-.aw-wl-pills {
+/* Illuminated Micro-LED Match Badges (W / L) */
+.aw-wl-leds {
   display: inline-flex;
   align-items: center;
-  gap: 3.5px;
+  gap: 4px;
   flex-shrink: 0;
   white-space: nowrap;
 }
-.aw-wl-pills span {
+.aw-wl-leds span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 4.5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
   font-size: 10.5px;
   font-weight: 800;
   line-height: 1;
 }
-.aw-wl-pills .w {
-  background: rgba(36, 240, 90, 0.17);
-  border: 1px solid rgba(36, 240, 90, 0.5);
-  color: #3DF76E;
+.aw-wl-leds .w {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #34D399;
 }
-.aw-wl-pills .l {
-  background: rgba(255, 59, 59, 0.17);
-  border: 1px solid rgba(255, 59, 59, 0.5);
-  color: #FF5959;
+.aw-wl-leds .l {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+  color: #F87171;
+}
+
+/* Clean Minimal W W L W W Letters */
+.aw-wl-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.aw-wl-clean .w { color: #34D399; }
+.aw-wl-clean .l { color: #F87171; }
+
+/* Today Session Delta Tag ("+38 ELO") */
+.aw-delta-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 7px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aw-delta-pos {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #34D399;
+}
+.aw-delta-neg {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: #F87171;
 }
 
 .aw-stat-lbl {
   display: block;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #9AA0AF;
+  letter-spacing: 0.09em;
+  color: #7E8698;
   text-transform: uppercase;
   line-height: 1.1;
-  margin-bottom: 3px;
+  margin-bottom: 3.5px;
   white-space: nowrap;
 }
 .aw-stat-val {
   display: block;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.01em;
-  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  color: #F8FAFC;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   1. PROBOX (Mirage) — Pure Frameless Matte Pro Box (-HHH- 4083 Classic)
-   No inner boxes, zero visual noise, crisp naked numbers on smoke-black glass
+   MODEL 1 (Mirage): APEX CARBON PRO — Compact Avatar-Free Pro Corner HUD
    ========================================================================== */
 .aw-m-probox {
-  min-width: 332px;
+  min-width: 348px;
   width: max-content;
-  padding: 12px 16px 11px;
-  border-radius: 6px;
-  background: rgba(12, 13, 16, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.aw-pb-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.aw-pb-head .aw-nick { font-size: 20px; }
-.aw-pb-elo-box {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
-}
-.aw-pb-elo-box .aw-elo-num { font-size: 26px; }
-.aw-pb-naked-cols {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(66px, 1fr));
-  gap: 8px;
-  text-align: center;
-  padding: 2px 0;
-}
-.aw-pb-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-/* ==========================================================================
-   2. TICKER (Inferno) — Ultra-Sleek 46px Stadium Capsule Broadcast Ribbon
-   Solid accent left power-cap + single-line inline "AVG 19.37" + LED dots
-   ========================================================================== */
-.aw-m-ticker {
-  width: max-content;
-  height: 48px;
-  padding-right: 16px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(12, 13, 18, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.76), 0 0 22px var(--aw-accent-soft);
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-}
-.aw-tk-cap {
-  height: 100%;
-  padding: 0 18px 0 13px;
-  background: linear-gradient(135deg, var(--aw-accent) 0%, rgba(255, 85, 0, 0.78) 100%);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-.aw-card[data-accent="lvl2"] .aw-tk-cap,
-.aw-card[data-accent="lvl3"] .aw-tk-cap,
-.aw-card[data-accent="green"] .aw-tk-cap {
-  background: linear-gradient(135deg, #1FB95C 0%, #128741 100%);
-}
-.aw-card[data-accent="lvl4"] .aw-tk-cap,
-.aw-card[data-accent="lvl5"] .aw-tk-cap,
-.aw-card[data-accent="lvl6"] .aw-tk-cap,
-.aw-card[data-accent="lvl7"] .aw-tk-cap,
-.aw-card[data-accent="gold"] .aw-tk-cap,
-.aw-card[data-accent="challenger"] .aw-tk-cap {
-  background: linear-gradient(135deg, #E2A229 0%, #9E6C0B 100%);
-}
-.aw-card[data-accent="lvl10"] .aw-tk-cap,
-.aw-card[data-accent="red"] .aw-tk-cap {
-  background: linear-gradient(135deg, #E02014 0%, #921109 100%);
-}
-.aw-card[data-accent="cyan"] .aw-tk-cap {
-  background: linear-gradient(135deg, #0CA8C7 0%, #086D84 100%);
-}
-.aw-tk-cap .aw-crest {
-  width: 26px;
-  height: 26px;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
-}
-.aw-tk-cap .aw-elo-num {
-  font-size: 18px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-}
-.aw-tk-nick {
-  font-size: 15.5px;
-  font-weight: 800;
-  color: #FFFFFF;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 145px;
-  flex-shrink: 0;
-}
-.aw-tk-dot-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.24);
-  flex-shrink: 0;
-}
-.aw-tk-inline-stats {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-.aw-tk-pair {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.aw-tk-pair span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #969DAC;
-}
-.aw-tk-pair b {
-  font-size: 14px;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-
-/* ==========================================================================
-   3. RADIAL (Dust2) — Oversized Protruding Tachometer Dial + Gauge Wing
-   Big 114px circular speedometer pod docked to a curved stat-bar wing!
-   ========================================================================== */
-.aw-m-radial {
-  display: inline-flex;
-  align-items: center;
-  width: max-content;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.78));
-}
-.aw-dial-pod {
-  position: relative;
-  z-index: 3;
-  width: 114px;
-  height: 114px;
-  border-radius: 50%;
+  padding: 13px 16px 12px;
+  border-radius: 12px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(36, 40, 52, 0.98), #0C0E13 76%);
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 26px var(--aw-accent-soft);
+    radial-gradient(180px 65px at 50% 0%, var(--aw-accent-glow), transparent 80%),
+    linear-gradient(170deg, rgba(22, 24, 31, 0.96) 0%, rgba(10, 11, 15, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 24px 50px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 10px;
 }
-.aw-dial-pod svg {
+.aw-m-probox::before {
+  content: "";
   position: absolute;
-  inset: 5px;
-  width: 100px;
-  height: 100px;
-  transform: rotate(135deg);
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--aw-accent), transparent);
 }
-.aw-dial-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
-  stroke-width: 5.5;
-  stroke-linecap: round;
-}
-.aw-dial-arc {
-  fill: none;
-  stroke: var(--aw-accent);
-  stroke-width: 5.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px var(--aw-accent));
-}
-.aw-dial-pod .aw-crest {
-  width: 30px;
-  height: 30px;
-  position: relative;
-  z-index: 2;
-}
-.aw-dial-pod .aw-elo-num {
-  position: relative;
-  z-index: 2;
-  font-size: 19px;
-  margin-top: 3px;
-}
-.aw-dial-pod small {
-  position: relative;
-  z-index: 2;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--aw-accent);
-  margin-top: 1px;
-}
-.aw-dial-wing {
-  position: relative;
-  z-index: 2;
-  margin-left: -22px;
-  padding: 12px 18px 12px 34px;
-  border-radius: 0 18px 18px 0;
-  background: linear-gradient(90deg, rgba(16, 18, 24, 0.96), rgba(12, 13, 18, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.aw-wing-top {
+.aw-pb-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
 }
-.aw-wing-top .aw-nick { font-size: 17.5px; }
-.aw-wing-gauges {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(68px, 1fr));
-  gap: 10px;
+.aw-pb-titles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
-.aw-wg-item {
+.aw-pb-titles .aw-nick { font-size: 19px; }
+.aw-pb-elo-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.aw-pb-elo-cluster .aw-elo-num { font-size: 26px; }
+.aw-pb-elo-cluster .aw-crest { width: 31px; height: 31px; }
+.aw-pb-tray {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(72px, 1fr));
+  background: rgba(5, 6, 9, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 9px;
+  padding: 8px 4px;
+}
+.aw-pb-cell {
+  text-align: center;
+  padding: 0 8px;
+}
+.aw-pb-cell + .aw-pb-cell {
+  border-left: 1px solid rgba(255, 255, 255, 0.065);
+}
+.aw-pb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   MODEL 2 (Inferno): BLAST BROADCAST BAR — Tournament Lower-Third Strip
+   ========================================================================== */
+.aw-m-ticker {
+  width: max-content;
+  height: 56px;
+  padding: 0 16px 0 13px;
+  border-radius: 12px;
+  background:
+    radial-gradient(140px 60px at 0% 50%, var(--aw-accent-glow), transparent 85%),
+    linear-gradient(90deg, rgba(21, 23, 30, 0.97) 0%, rgba(11, 12, 16, 0.97) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 3px 0 0 var(--aw-accent),
+    0 20px 44px rgba(0, 0, 0, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+}
+.aw-tk-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.aw-tk-id .aw-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.aw-tk-name-col {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
 }
-.aw-wg-row {
+.aw-tk-name-col .aw-nick { font-size: 15px; max-width: 145px; }
+.aw-tk-name-col small {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7E8698;
+  text-transform: uppercase;
+}
+.aw-tk-elo-well {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.aw-tk-elo-well .aw-crest { width: 24px; height: 24px; }
+.aw-tk-elo-well .aw-elo-num { font-size: 18px; }
+.aw-tk-sep {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.085);
+  flex-shrink: 0;
+}
+.aw-tk-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.aw-tk-col {
+  text-align: center;
+  min-width: 42px;
+  flex-shrink: 0;
+}
+.aw-tk-col .aw-stat-lbl { font-size: 9px; margin-bottom: 2px; }
+.aw-tk-col .aw-stat-val { font-size: 14px; }
+
+/* ==========================================================================
+   MODEL 3 (Dust2): CHRONO GAUGE POD — Dual-Ring Bezel + 2x2 Micro-Meters
+   ========================================================================== */
+.aw-m-radial {
+  min-width: 432px;
+  width: max-content;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background:
+    radial-gradient(170px 140px at 14% 50%, var(--aw-accent-glow), transparent 80%),
+    linear-gradient(165deg, rgba(22, 24, 31, 0.97) 0%, rgba(10, 11, 15, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 52px rgba(0, 0, 0, 0.85);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.aw-chrono-well {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #1A1D26, #0A0B0F 78%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.aw-chrono-well svg {
+  position: absolute;
+  inset: 4px;
+  width: 88px;
+  height: 88px;
+  transform: rotate(135deg);
+}
+.aw-ch-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.aw-ch-fg {
+  fill: none;
+  stroke: var(--aw-accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--aw-accent));
+}
+.aw-chrono-well .aw-crest {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  z-index: 2;
+}
+.aw-chrono-well .aw-elo-num {
+  position: relative;
+  z-index: 2;
+  font-size: 17.5px;
+  margin-top: 3px;
+}
+.aw-chrono-well small {
+  position: relative;
+  z-index: 2;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #848D9F;
+  margin-top: 1px;
+}
+.aw-chrono-deck {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.aw-chrono-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.aw-chrono-top .aw-nick { font-size: 17px; }
+.aw-chrono-meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 7px;
+}
+.aw-meter-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(6, 7, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 8px;
+  padding: 6px 10px 8px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 5px;
+  gap: 10px;
 }
-.aw-wg-row span {
-  font-size: 9.5px;
-  font-weight: 800;
-  color: #9399A8;
-  letter-spacing: 0.06em;
+.aw-meter-card .aw-stat-lbl { margin-bottom: 0; }
+.aw-meter-card .aw-stat-val { font-size: 14px; }
+.aw-meter-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.06);
 }
-.aw-wg-row b {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-.aw-wg-bar {
-  height: 3.5px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.09);
-  overflow: hidden;
-}
-.aw-wg-bar i {
+.aw-meter-bar i {
   display: block;
   height: 100%;
-  border-radius: 99px;
   background: var(--aw-accent);
 }
+.aw-chrono-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
 /* ==========================================================================
-   4. CYBER (Nuke) — Detached Multi-Module Floating Slanted CS2 HUD
-   Open transparent space between separate -11deg skewed parallelogram tiles!
+   MODEL 4 (Nuke): PILLAR & TELEMETRY RACK — Left Monumental ELO Pillar +
+   Right 4 Stacked Horizontal Performance Bar Meters!
    ========================================================================== */
 .aw-m-cyber {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 4px 10px;
   width: max-content;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 7px;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78));
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(21, 24, 31, 0.97), rgba(10, 11, 15, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 52px rgba(0, 0, 0, 0.86);
+  display: inline-grid;
+  grid-template-columns: minmax(172px, max-content) minmax(248px, max-content);
 }
-.aw-skew-top-row {
+.aw-pil-left {
+  padding: 14px 16px;
+  background:
+    radial-gradient(160px 130px at 0% 0%, var(--aw-accent-glow), transparent 82%),
+    rgba(6, 7, 10, 0.52);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
-.aw-skew-plate {
-  transform: skewX(-11deg);
-  background: rgba(12, 15, 21, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-left: 3.5px solid var(--aw-accent);
-  padding: 7px 15px;
+.aw-tac-live {
   display: inline-flex;
   align-items: center;
-}
-.aw-skew-unskew {
-  transform: skewX(11deg);
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  white-space: nowrap;
-}
-.aw-skew-plate .aw-nick {
-  font-family: "Chakra Petch", "Inter", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #94A3B8;
   text-transform: uppercase;
 }
-.aw-skew-plate .aw-elo-num {
-  font-size: 21px;
-  color: var(--aw-accent);
-}
-.aw-skew-tiles {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(82px, 1fr));
-  gap: 8px;
-}
-.aw-skew-tile {
-  transform: skewX(-11deg);
-  background: rgba(14, 17, 24, 0.93);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 2.5px solid var(--aw-accent);
-  padding: 7px 10px;
-  text-align: center;
-}
-.aw-skew-tile-in {
-  transform: skewX(11deg);
-}
-.aw-skew-bot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.aw-skew-tag {
-  transform: skewX(-11deg);
-  background: rgba(12, 15, 21, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  padding: 5px 13px;
-}
-
-/* ==========================================================================
-   5. SPLIT (Ancient) — Asymmetric 2-Col Frosted Bento + Horizontal Bar Chart
-   Left tall portrait card + Right stack of 4 horizontal leaderboard bar rows
-   ========================================================================== */
-.aw-m-split {
-  width: max-content;
-  padding: 10px;
-  border-radius: 20px;
-  background:
-    radial-gradient(220px 180px at 0% 100%, var(--aw-accent-soft), transparent 78%),
-    rgba(16, 20, 26, 0.88);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 20px 44px rgba(0, 0, 0, 0.76);
-  display: inline-grid;
-  grid-template-columns: 162px minmax(242px, max-content);
-  gap: 10px;
-}
-.aw-bento-left {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  padding: 12px 10px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-  gap: 7px;
-}
-.aw-bento-av {
-  position: relative;
-}
-.aw-bento-av .aw-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  border: 2px solid var(--aw-accent-line);
-}
-.aw-bento-av .aw-crest {
-  position: absolute;
-  right: -6px;
-  bottom: -5px;
-  width: 24px;
-  height: 24px;
-  background: #11141B;
+.aw-tac-dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  padding: 1px;
+  background: var(--aw-accent);
+  box-shadow: 0 0 8px var(--aw-accent);
+  animation: awPulseDot 2s infinite;
 }
-.aw-bento-left .aw-nick {
-  font-size: 15.5px;
-  max-width: 140px;
-}
-.aw-bento-left .aw-elo-num {
-  font-size: 24px;
-  color: #FFFFFF;
-}
-.aw-bento-ranks-stack {
-  width: 100%;
+.aw-pil-hero {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.aw-bento-rk-pill {
-  width: 100%;
-  padding: 3.5px 7px;
-  border-radius: 7px;
-  background: rgba(0, 0, 0, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.aw-bento-rk-pill .aw-rk-item { font-size: 12px; }
-.aw-bento-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-}
-.aw-bento-row {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 10px;
-  padding: 6px 11px;
-  display: grid;
-  grid-template-columns: 36px 1fr 48px;
   align-items: center;
   gap: 10px;
 }
-.aw-bento-row span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #9DA4B4;
-}
-.aw-bento-bar {
-  height: 5px;
+.aw-pil-hero .aw-crest { width: 36px; height: 36px; }
+.aw-pil-hero .aw-elo-num { font-size: 31px; letter-spacing: -0.03em; }
+.aw-pil-prog {
+  height: 3.5px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
-.aw-bento-bar i {
+.aw-pil-prog i {
   display: block;
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--aw-accent), #FFFFFF);
 }
-.aw-bento-row b {
-  font-size: 13.5px;
-  font-weight: 800;
-  text-align: right;
-  color: #FFFFFF;
+.aw-pil-right {
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
 }
-.aw-bento-wl {
+.aw-pil-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 4px 0;
+  gap: 14px;
 }
-.aw-bento-wl small {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #8E95A5;
-}
-
-/* ==========================================================================
-   6. ROYAL (Anubis) — Symmetric Beveled Gold Championship Shield / Emblem
-   Centered Avatar Crown + Flanking [Country] — ELO — [EU] Wings!
-   ========================================================================== */
-.aw-m-royal {
-  --bev: 20px;
-  min-width: 396px;
-  width: max-content;
-  padding: 1.5px;
-  background: linear-gradient(180deg, #FFE082 0%, #C88A1E 50%, #F5B942 100%);
-  clip-path: polygon(
-    var(--bev) 0,
-    calc(100% - var(--bev)) 0,
-    100% var(--bev),
-    100% calc(100% - var(--bev)),
-    calc(100% - 30px) 100%,
-    30px 100%,
-    0 calc(100% - var(--bev)),
-    0 var(--bev)
-  );
-  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 22px rgba(245, 185, 66, 0.18));
-}
-.aw-sh-inner {
-  padding: 13px 22px 12px;
-  background:
-    radial-gradient(220px 120px at 50% 0%, rgba(245, 185, 66, 0.24), transparent 76%),
-    linear-gradient(180deg, #19150E 0%, #0D0B08 100%);
-  clip-path: polygon(
-    calc(var(--bev) - 1px) 0,
-    calc(100% - calc(var(--bev) - 1px)) 0,
-    100% calc(var(--bev) - 1px),
-    100% calc(100% - calc(var(--bev) - 1px)),
-    calc(100% - 29px) 100%,
-    29px 100%,
-    0 calc(100% - calc(var(--bev) - 1px)),
-    0 calc(var(--bev) - 1px)
-  );
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-}
-.aw-sh-crown {
+.aw-pil-user {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
-.aw-sh-crown .aw-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.5px solid #FFD257;
-}
-.aw-sh-crown .aw-nick {
-  font-size: 17px;
-  color: #FFF6DC;
-  max-width: 175px;
-}
-.aw-sh-crown .aw-crest {
+.aw-pil-user .aw-avatar {
   width: 26px;
   height: 26px;
+  border-radius: 7px;
 }
-.aw-sh-trio {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-  padding: 5px 0;
-  border-top: 1px solid rgba(245, 185, 66, 0.22);
-  border-bottom: 1px solid rgba(245, 185, 66, 0.22);
-}
-.aw-sh-wing-l { display: flex; justify-content: flex-start; }
-.aw-sh-wing-r { display: flex; justify-content: flex-end; }
-.aw-sh-elo-center {
-  text-align: center;
-  padding: 0 12px;
-}
-.aw-sh-elo-center .aw-elo-num {
-  font-size: 27px;
-  color: #FFD666;
-  text-shadow: 0 0 16px rgba(245, 185, 66, 0.35);
-}
-.aw-sh-elo-center small {
-  display: block;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: #D7B673;
-  margin-top: 1px;
-}
-.aw-sh-stats {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(72px, 1fr));
-  gap: 8px;
-  text-align: center;
-}
-.aw-sh-stats .aw-stat-lbl { color: #CFB989; }
-.aw-sh-stats .aw-stat-val { color: #FFFDF7; }
-
-/* ==========================================================================
-   7. TOWER (Train) — Slim 1-Column Vertical Esports Scoreboard Ladder
-   Stacked full-width 1-by-1 stat stripes (AVG Kills .... 19.37) + 5-match bar
-   ========================================================================== */
-.aw-m-tower {
-  width: 224px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0E1016;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8);
+.aw-pil-user .aw-nick { font-size: 15.5px; max-width: 135px; }
+.aw-pil-bars {
   display: flex;
   flex-direction: column;
+  gap: 6.5px;
 }
-.aw-ld-banner {
-  padding: 12px 13px 11px;
-  background:
-    radial-gradient(150px 80px at 0% 0%, var(--aw-accent-soft), transparent 80%),
-    #151821;
-  border-bottom: 2px solid var(--aw-accent);
-  display: flex;
+.aw-pil-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 46px;
   align-items: center;
   gap: 10px;
 }
-.aw-ld-banner .aw-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 9px;
-  border: 1.5px solid var(--aw-accent-line);
+.aw-pil-row span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #848D9F;
 }
-.aw-ld-id {
-  min-width: 0;
-  flex: 1;
+.aw-pil-track {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.075);
+  overflow: hidden;
 }
-.aw-ld-id .aw-nick {
-  font-size: 15.5px;
-  max-width: 138px;
+.aw-pil-track i {
   display: block;
-}
-.aw-ld-elo-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 3px;
-}
-.aw-ld-elo-row .aw-crest { width: 21px; height: 21px; }
-.aw-ld-elo-row .aw-elo-num { font-size: 18px; color: #FFFFFF; }
-.aw-ld-ladder {
-  display: flex;
-  flex-direction: column;
-}
-.aw-ld-rung {
-  padding: 7.5px 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.aw-ld-rung:nth-child(even) {
-  background: rgba(255, 255, 255, 0.025);
-}
-.aw-ld-lbl {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #A0A7B8;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.aw-ld-lbl::before {
-  content: "";
-  width: 3px;
-  height: 11px;
-  border-radius: 2px;
+  height: 100%;
+  border-radius: 99px;
   background: var(--aw-accent);
 }
-.aw-ld-rung b {
-  font-size: 14px;
+.aw-pil-row b {
+  font-size: 13px;
   font-weight: 800;
-  color: #FFFFFF;
+  text-align: right;
+  color: #F8FAFC;
 }
-.aw-ld-ranks {
-  padding: 8px 12px;
+
+/* ==========================================================================
+   MODEL 5 (Ancient): TWIN FLOATING CAPSULES — 2 Detached Glass Pills!
+   Open transparent air gap between Upper Identity Pill & Lower Stats Pill
+   ========================================================================== */
+.aw-m-split {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: max-content;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.8));
+}
+.aw-pill-upper {
+  height: 54px;
+  padding: 0 16px 0 9px;
+  border-radius: 999px;
+  background:
+    radial-gradient(150px 60px at 85% 50%, var(--aw-accent-glow), transparent 85%),
+    linear-gradient(90deg, rgba(20, 23, 30, 0.96), rgba(12, 14, 19, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(0, 0, 0, 0.35);
+  gap: 20px;
 }
-.aw-ld-ranks .aw-rk-item { font-size: 12px; }
-.aw-ld-wl {
+.aw-pill-u-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+.aw-pill-u-left .aw-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--aw-accent-border);
+}
+.aw-pill-u-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.aw-pill-u-right .aw-elo-num { font-size: 22px; }
+.aw-pill-u-right .aw-crest { width: 29px; height: 29px; }
+
+.aw-pill-lower {
+  height: 44px;
+  padding: 0 12px 0 18px;
+  border-radius: 999px;
+  background: rgba(12, 14, 19, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.aw-pill-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.aw-pill-kv {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+.aw-pill-kv span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7E8698;
+}
+.aw-pill-kv b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+.aw-pill-wl-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.aw-pill-wl-dots span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.aw-pill-wl-dots .w {
+  background: rgba(16, 185, 129, 0.17);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #34D399;
+}
+.aw-pill-wl-dots .l {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  color: #F87171;
+}
+
+/* ==========================================================================
+   MODEL 6 (Anubis): SOVEREIGN MVP AWARD CARD — Centrally Symmetric Onyx & Gold
+   HLTV / PGL Major MVP Portrait Trophy Architecture (Centered Vertical Axis!)
+   ========================================================================== */
+.aw-m-royal {
+  min-width: 344px;
+  width: max-content;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(220px 140px at 50% 12%, rgba(234, 179, 8, 0.2), transparent 76%),
+    linear-gradient(180deg, #17140F 0%, #0A0907 100%);
+  border: 1px solid rgba(234, 187, 77, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 240, 188, 0.25),
+    0 24px 54px rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.aw-sov-top {
+  width: 100%;
+  padding: 8px 14px;
+  background: rgba(234, 187, 77, 0.05);
+  border-bottom: 1px solid rgba(234, 187, 77, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.aw-sov-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #E5B84B;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.aw-sov-center {
+  padding: 13px 18px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.aw-sov-portrait {
+  position: relative;
+}
+.aw-sov-portrait .aw-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(234, 187, 77, 0.8);
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.25);
+}
+.aw-sov-portrait .aw-crest {
+  position: absolute;
+  right: -6px;
+  bottom: -3px;
+  width: 23px;
+  height: 23px;
+  background: #12100C;
+  border-radius: 50%;
+  padding: 1px;
+}
+.aw-sov-center .aw-nick {
+  font-size: 18px;
+  color: #FEF9EC;
+}
+.aw-sov-elo-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(234, 187, 77, 0.16), rgba(234, 187, 77, 0.05));
+  border: 1px solid rgba(234, 187, 77, 0.38);
+}
+.aw-sov-elo-banner .aw-elo-num {
+  font-size: 22px;
+  background: linear-gradient(180deg, #FFF7D6 0%, #E5B23A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.aw-sov-elo-banner small {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #D8B467;
+}
+.aw-sov-stats {
+  width: 100%;
+  padding: 0 14px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(70px, 1fr));
+  gap: 6px;
+}
+.aw-sov-cell {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(234, 187, 77, 0.16);
+  border-top: 1.5px solid rgba(234, 187, 77, 0.44);
+  border-radius: 8px;
+  padding: 6px 6px;
+  text-align: center;
+}
+.aw-sov-cell .aw-stat-lbl { color: #B8A47A; }
+.aw-sov-foot {
+  width: 100%;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.45);
+  border-top: 1px solid rgba(234, 187, 77, 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   MODEL 7 (Train): FACECAM VERTICAL PRO — Boutique Portrait Webcam Sidebar
+   ========================================================================== */
+.aw-m-tower {
+  width: 242px;
+  padding: 14px;
+  border-radius: 15px;
+  background:
+    radial-gradient(160px 90px at 50% 0%, var(--aw-accent-glow), transparent 80%),
+    linear-gradient(175deg, rgba(22, 24, 31, 0.97) 0%, rgba(10, 11, 15, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 24px 52px rgba(0, 0, 0, 0.86);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.aw-fc-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.aw-fc-av-box {
+  position: relative;
+  flex-shrink: 0;
+}
+.aw-fc-av-box .aw-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+.aw-fc-av-box .aw-crest {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 21px;
+  height: 21px;
+  background: #0D0F14;
+  border-radius: 50%;
+  padding: 1px;
+}
+.aw-fc-user {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.aw-fc-user .aw-nick { font-size: 16px; max-width: 152px; }
+.aw-fc-user .aw-rk-bare { font-size: 11.5px; }
+.aw-fc-elo-plate {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(5, 6, 9, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.aw-fc-elo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-fc-elo-top .aw-elo-num { font-size: 23px; }
+.aw-fc-elo-top small {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7E8698;
+  margin-left: 3px;
+}
+.aw-fc-prog {
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.aw-fc-prog i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--aw-accent), #FFFFFF);
+}
+.aw-fc-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+.aw-fc-row {
+  padding: 7px 11px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.aw-fc-row + .aw-fc-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+.aw-fc-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.038);
+}
+.aw-fc-row span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8E96A8;
+}
+.aw-fc-row b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+.aw-fc-wl {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 5px;
 }
-.aw-ld-wl span {
+.aw-fc-wl span {
   height: 22px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 10.5px;
   font-weight: 800;
 }
-.aw-ld-wl span + span {
-  border-left: 1px solid rgba(255, 255, 255, 0.07);
+.aw-fc-wl .w {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #34D399;
 }
-.aw-ld-wl .w { background: rgba(36, 240, 90, 0.16); color: #3DF76E; }
-.aw-ld-wl .l { background: rgba(255, 59, 59, 0.16); color: #FF5959; }
+.aw-fc-wl .l {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+  color: #F87171;
+}
