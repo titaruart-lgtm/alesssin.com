@@ -1,0 +1,432 @@
+/* ==========================================================================
+   ALESSSIN — 6 Commercial OBS FACEIT ELO Widget Models
+   Shared by alesssin.com Studio & /widget Transparent OBS Browser Source
+   ========================================================================== */
+
+.aw-card {
+  font-family: "Play", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #FFFFFF;
+  position: relative;
+  user-select: none;
+  box-sizing: border-box;
+}
+.aw-card *, .aw-card *::before, .aw-card *::after {
+  box-sizing: border-box;
+}
+
+/* Shared Badges & Pills */
+.aw-delta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.aw-delta.pos { background: rgba(50, 211, 90, 0.16); color: #32D35A; border: 1px solid rgba(50, 211, 90, 0.28); }
+.aw-delta.neg { background: rgba(255, 75, 75, 0.16); color: #FF5E5E; border: 1px solid rgba(255, 75, 75, 0.28); }
+.aw-delta.flat { background: rgba(255, 255, 255, 0.07); color: #A1A1AA; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+.aw-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.aw-wl {
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+.aw-wl.w { background: rgba(50, 211, 90, 0.18); color: #32D35A; }
+.aw-wl.l { background: rgba(255, 75, 75, 0.18); color: #FF5E5E; }
+
+.aw-prog {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.aw-prog span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #FF5500;
+  transition: width 0.35s ease;
+}
+
+.aw-stats-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #8E8E93;
+}
+.aw-stats-row strong {
+  color: #F4F4F5;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MODEL 1: CLASSIC — FACEIT Native Bar (440 x 125)
+   ========================================================================== */
+.aw-model-classic {
+  width: 424px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #181818;
+  border: 1px solid #2A2A2A;
+  border-left: 3px solid #FF5500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aw-model-classic .aw-lvl {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.aw-model-classic .aw-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.aw-model-classic .aw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-model-classic .aw-nick {
+  font-size: 13px;
+  font-weight: 700;
+  color: #D4D4D8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-model-classic .aw-elo-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.aw-model-classic .aw-elo {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.aw-model-classic .aw-elo small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF5500;
+  margin-left: 5px;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   MODEL 2: PILL — Minimal Stream Pill (320 x 72)
+   ========================================================================== */
+.aw-model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 270px;
+  padding: 9px 16px 9px 11px;
+  border-radius: 999px;
+  background: rgba(18, 18, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.aw-model-pill .aw-lvl {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.aw-model-pill .aw-pill-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.aw-model-pill .aw-nick {
+  font-size: 11px;
+  font-weight: 700;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.aw-model-pill .aw-elo {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+.aw-model-pill .aw-elo small {
+  font-size: 11px;
+  color: #FF5500;
+  margin-left: 4px;
+}
+.aw-model-pill .aw-delta {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* ==========================================================================
+   MODEL 3: ESPORTS — Broadcast Ticker Bar (560 x 64)
+   ========================================================================== */
+.aw-model-esports {
+  width: 540px;
+  height: 52px;
+  padding: 0 16px 0 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1A1A1D 0%, #121214 100%);
+  border: 1px solid #2C2C30;
+  border-bottom: 2px solid #FF5500;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.aw-model-esports .aw-lvl {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.aw-model-esports .aw-nick {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.aw-model-esports .aw-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+.aw-model-esports .aw-elo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.aw-model-esports .aw-elo small {
+  font-size: 11px;
+  color: #FF5500;
+  margin-left: 3px;
+}
+.aw-model-esports .aw-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   MODEL 4: VERTICAL — Webcam Side Card (230 x 285)
+   ========================================================================== */
+.aw-model-vertical {
+  width: 214px;
+  padding: 16px 14px 14px;
+  border-radius: 12px;
+  background: #161618;
+  border: 1px solid #2A2A2E;
+  border-top: 3px solid #FF5500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+.aw-model-vertical .aw-lvl {
+  width: 58px;
+  height: 58px;
+}
+.aw-model-vertical .aw-nick {
+  font-size: 13px;
+  font-weight: 800;
+  color: #E4E4E7;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-model-vertical .aw-elo {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+.aw-model-vertical .aw-elo small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #FF5500;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+}
+.aw-model-vertical .aw-vgrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.aw-model-vertical .aw-vcell {
+  background: #111113;
+  border: 1px solid #242428;
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+.aw-model-vertical .aw-vcell b {
+  display: block;
+  font-size: 13px;
+  color: #FFFFFF;
+}
+.aw-model-vertical .aw-vcell span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  color: #8E8E93;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   MODEL 5: GLASS — Frosted Stealth Overlay (440 x 125)
+   ========================================================================== */
+.aw-model-glass {
+  width: 424px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(14, 14, 18, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aw-model-glass .aw-lvl {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+.aw-model-glass .aw-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.aw-model-glass .aw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-model-glass .aw-nick {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+.aw-model-glass .aw-elo-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.aw-model-glass .aw-elo {
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+}
+.aw-model-glass .aw-elo small {
+  font-size: 12px;
+  color: #FF7A33;
+  margin-left: 5px;
+}
+.aw-model-glass .aw-prog span {
+  background: linear-gradient(90deg, #FF5500, #FF9933);
+}
+
+/* ==========================================================================
+   MODEL 6: CHALLENGER — Gold Prestige Edition (440 x 128)
+   ========================================================================== */
+.aw-model-challenger {
+  width: 424px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #191610 0%, #12110E 100%);
+  border: 1px solid rgba(245, 166, 35, 0.42);
+  border-left: 3px solid #F5A623;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(245, 166, 35, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aw-model-challenger .aw-lvl {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.25));
+}
+.aw-model-challenger .aw-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.aw-model-challenger .aw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-model-challenger .aw-nick {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FDE6B8;
+  letter-spacing: 0.02em;
+}
+.aw-model-challenger .aw-elo-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.aw-model-challenger .aw-elo {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: #FFFFFF;
+}
+.aw-model-challenger .aw-elo small {
+  font-size: 12px;
+  font-weight: 800;
+  color: #F5A623;
+  margin-left: 5px;
+  letter-spacing: 0.06em;
+}
+.aw-model-challenger .aw-prog span {
+  background: linear-gradient(90deg, #D98A12, #F5C35A);
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALESSSIN — Live OBS FACEIT ELO Overlay</title>
+    <link rel="stylesheet" href="assets/widgets.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent !important;
+        overflow: hidden;
+      }
+      #overlay-root {
+        padding: 8px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="overlay-root"></div>
+    <script src="assets/widgets.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const nick = (params.get("nick") || "alesssin").trim();
+      const model = params.get("model") || "classic";
+      const showNick = params.get("nick_vis") !== "0";
+      const showForm = params.get("form") !== "0";
+      const showStats = params.get("stats") !== "0";
+      const showProg = params.get("prog") !== "0";
+
+      const root = document.getElementById("overlay-root");
+      const baseKey = `alesssin_obs_base_${nick.toLowerCase()}`;
+      let baseElo = Number(sessionStorage.getItem(baseKey) || 0);
+
+      async function refresh() {
+        try {
+          const data = await window.ALESSSIN_WIDGETS.fetchLiveElo(nick);
+          if (!baseElo && data.elo > 0) {
+            baseElo = data.elo;
+            sessionStorage.setItem(baseKey, String(baseElo));
+          }
+          root.innerHTML = window.ALESSSIN_WIDGETS.renderWidget(data, {
+            model,
+            showNick,
+            showForm,
+            showStats,
+            showProg,
+            sessionBaseElo: baseElo,
+          });
+        } catch (err) {
+          root.innerHTML = `<div class="aw-card aw-model-classic"><div class="aw-body"><div class="aw-nick">ALESSSIN ELO Widget</div><div class="aw-stats-row">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
+        }
+      }
+
+      refresh();
+      setInterval(refresh, 30000);
+    </script>
+  </body>
+</html>

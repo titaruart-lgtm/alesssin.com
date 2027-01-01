@@ -1,0 +1,239 @@
+/**
+ * ALESSSIN Live OBS FACEIT ELO Widget API — Vercel Serverless Function (0 EUR Free Tier)
+ *
+ * Set FACEIT_API_KEY in Vercel Project Settings -> Environment Variables (never commit keys!).
+ * Automatically falls back to FACEIT public endpoints if FACEIT_API_KEY is not configured.
+ */
+
+interface EloWidgetResponse {
+  nickname: string;
+  avatar: string;
+  country: string;
+  elo: number;
+  skillLevel: number;
+  kdRatio: number;
+  hsPercent: number;
+  winRate: number;
+  totalMatches: number;
+  recentResults: Array<"W" | "L">;
+  todayWins: number;
+  todayLosses: number;
+  todayEloDelta: number | null;
+  source: "v4" | "public";
+  updatedAt: number;
+}
+
+function parseNum(val: unknown, fallback = 0): number {
+  const n = typeof val === "number" ? val : Number(String(val ?? "").replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function levelFromElo(elo: number): number {
+  if (elo >= 2001) return 10;
+  if (elo >= 1751) return 9;
+  if (elo >= 1531) return 8;
+  if (elo >= 1351) return 7;
+  if (elo >= 1201) return 6;
+  if (elo >= 1051) return 5;
+  if (elo >= 901) return 4;
+  if (elo >= 751) return 3;
+  if (elo >= 501) return 2;
+  return 1;
+}
+
+export default async function handler(req: { query?: Record<string, string | string[]> }, res: {
+  status: (code: number) => { json: (body: unknown) => void };
+  setHeader: (name: string, value: string) => void;
+}): Promise<void> {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "public, s-maxage=25, stale-while-revalidate=60");
+
+  const rawNick = Array.isArray(req.query?.nick) ? req.query?.nick[0] : req.query?.nick;
+  const cleanNick = (rawNick || "").trim();
+  if (!cleanNick || cleanNick.length > 32) {
+    res.status(400).json({ error: "Missing or invalid ?nick= parameter." });
+    return;
+  }
+
+  const apiKey = (process.env.FACEIT_API_KEY || "").trim();
+
+  // 1. Official FACEIT Data API v4 (recommended when FACEIT_API_KEY is set on Vercel)
+  if (apiKey) {
+    try {
+      const headers = { Authorization: `Bearer ${apiKey}`, Accept: "application/json" };
+      let pRes = await fetch(
+        `https://open.faceit.com/data/v4/players?nickname=${encodeURIComponent(cleanNick)}`,
+        { headers }
+      );
+
+      // Case-insensitive search fallback on v4
+      if (pRes.status === 404) {
+        const sRes = await fetch(
+          `https://open.faceit.com/data/v4/search/players?nickname=${encodeURIComponent(cleanNick)}&game=cs2&limit=5`,
+          { headers }
+        );
+        if (sRes.ok) {
+          const sJson = (await sRes.json()) as { items?: Array<{ nickname?: string }> };
+          const exact =
+            sJson.items?.find((x) => (x.nickname || "").toLowerCase() === cleanNick.toLowerCase()) ??
+            sJson.items?.[0];
+          if (exact?.nickname) {
+            pRes = await fetch(
+              `https://open.faceit.com/data/v4/players?nickname=${encodeURIComponent(exact.nickname)}`,
+              { headers }
+            );
+          }
+        }
+      }
+
+      if (pRes.ok) {
+        const profile = (await pRes.json()) as {
+          player_id: string;
+          nickname: string;
+          avatar?: string;
+          country?: string;
+          games?: { cs2?: { faceit_elo?: number; skill_level?: number } };
+        };
+        const playerId = profile.player_id;
+        const elo = parseNum(profile.games?.cs2?.faceit_elo, 0);
+        const skillLevel = parseNum(profile.games?.cs2?.skill_level, levelFromElo(elo));
+
+        const [statsRes, histRes] = await Promise.all([
+          fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/stats/cs2`, { headers }),
+          fetch(
+            `https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/games/cs2/stats?limit=15`,
+            { headers }
+          ),
+        ]);
+
+        const statsJson = statsRes.ok
+          ? ((await statsRes.json()) as { lifetime?: Record<string, unknown> })
+          : { lifetime: {} };
+        const lt = statsJson.lifetime ?? {};
+
+        const rawRecent = (lt["Recent Results"] ?? []) as unknown[];
+        const recentResults: Array<"W" | "L"> = Array.isArray(rawRecent)
+          ? rawRecent.slice(0, 5).map((r) => (String(r) === "1" || String(r).toUpperCase() === "W" ? "W" : "L"))
+          : [];
+
+        let todayWins = 0;
+        let todayLosses = 0;
+        const cutoffMs = Date.now() - 18 * 60 * 60 * 1000; // last 18h active session window
+
+        if (histRes.ok) {
+          const histJson = (await histRes.json()) as {
+            items?: Array<{ stats?: Record<string, unknown> }>;
+          };
+          for (const item of histJson.items ?? []) {
+            const st = item.stats ?? {};
+            const matchFinished = parseNum(st["Match Finished At"], 0);
+            if (matchFinished > 0 && matchFinished >= cutoffMs) {
+              if (String(st["Result"] ?? "") === "1") todayWins++;
+              else todayLosses++;
+            }
+          }
+        }
+
+        const payload: EloWidgetResponse = {
+          nickname: profile.nickname || cleanNick,
+          avatar: profile.avatar || "",
+          country: (profile.country || "").toUpperCase(),
+          elo,
+          skillLevel,
+          kdRatio: Number(parseNum(lt["Average K/D Ratio"], 0).toFixed(2)),
+          hsPercent: Math.round(parseNum(lt["Average Headshots %"], 0)),
+          winRate: Math.round(parseNum(lt["Win Rate %"], 0)),
+          totalMatches: Math.round(parseNum(lt["Matches"], 0)),
+          recentResults,
+          todayWins,
+          todayLosses,
+          todayEloDelta: null,
+          source: "v4",
+          updatedAt: Date.now(),
+        };
+
+        res.status(200).json(payload);
+        return;
+      }
+    } catch {
+      // Fall through to public endpoint
+    }
+  }
+
+  // 2. Zero-config public FACEIT fallback (works without any API key!)
+  try {
+    let uRes = await fetch(
+      `https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`,
+      { headers: { Accept: "application/json" } }
+    );
+
+    if (uRes.status === 404) {
+      const sRes = await fetch(
+        `https://api.faceit.com/searcher/v1/all?limit=5&query=${encodeURIComponent(cleanNick)}`,
+        { headers: { Accept: "application/json" } }
+      );
+      if (sRes.ok) {
+        const sJson = (await sRes.json()) as {
+          players?: { results?: Array<{ nickname?: string }> };
+        };
+        const list = sJson.players?.results ?? [];
+        const exact =
+          list.find((x) => (x.nickname || "").toLowerCase() === cleanNick.toLowerCase()) ?? list[0];
+        if (exact?.nickname) {
+          uRes = await fetch(
+            `https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(exact.nickname)}`,
+            { headers: { Accept: "application/json" } }
+          );
+        }
+      }
+    }
+
+    if (!uRes.ok) {
+      res.status(404).json({ error: `Player "${cleanNick}" not found on FACEIT.` });
+      return;
+    }
+
+    const uJson = (await uRes.json()) as {
+      payload?: {
+        id: string;
+        nickname: string;
+        avatar?: string;
+        country?: string;
+        games?: { cs2?: { faceit_elo?: number; skill_level?: number } };
+      };
+    };
+
+    const p = uJson.payload;
+    if (!p?.id) {
+      res.status(404).json({ error: `Player "${cleanNick}" not found.` });
+      return;
+    }
+
+    const elo = parseNum(p.games?.cs2?.faceit_elo, 0);
+    const skillLevel = parseNum(p.games?.cs2?.skill_level, levelFromElo(elo));
+
+    const payload: EloWidgetResponse = {
+      nickname: p.nickname || cleanNick,
+      avatar: p.avatar || "",
+      country: (p.country || "").toUpperCase(),
+      elo,
+      skillLevel,
+      kdRatio: 0,
+      hsPercent: 0,
+      winRate: 0,
+      totalMatches: 0,
+      recentResults: [],
+      todayWins: 0,
+      todayLosses: 0,
+      todayEloDelta: null,
+      source: "public",
+      updatedAt: Date.now(),
+    };
+
+    res.status(200).json(payload);
+  } catch (err) {
+    res.status(502).json({
+      error: err instanceof Error ? err.message : "Failed to reach FACEIT API.",
+    });
+  }
+}
