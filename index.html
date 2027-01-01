@@ -1069,8 +1069,8 @@
       <div class="ot-inner">
         <div class="ot-top-bar">
           <div>
-            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--orange-hi);text-transform:uppercase;font-weight:700">7 CS2 MAPS · 7 ELO &amp; STATS OVERLAYS · OFFICIAL FLAGS</span>
-            <h2>CS2 MAP <span>ELO &amp; STATS THEATRE</span></h2>
+            <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--orange-hi);text-transform:uppercase;font-weight:700">7 DISTINCT HUD MODELS · 7 CS2 BACKGROUND MAPS · LIVE AVG / HS / K/D / K/R</span>
+            <h2>STREAM <span>ELO &amp; STATS MODELS</span></h2>
           </div>
 
           <div class="ot-controls-right">
@@ -1096,7 +1096,7 @@
 
           <div class="ot-export-bar">
             <div class="key-mini">
-              <input id="v4-key-inp" type="password" placeholder="Optional FACEIT API Key (K/D, ADR, HS%)" />
+              <input id="v4-key-inp" type="password" placeholder="Optional FACEIT API Key (live AVG, HS%, K/D, K/R, W/L)" />
               <button type="button" class="flag-btn" id="v4-key-save" style="padding:7px 11px">Apply Key</button>
             </div>
 
@@ -1184,8 +1184,8 @@
     <section class="faq-sec" id="faq">
       <h2>QUESTIONS &amp; ANSWERS</h2>
       <details class="faq-line" open>
-        <summary>How do the 7 CS2 Map ELO &amp; Stats Widgets work?</summary>
-        <p>Every active-duty FACEIT CS2 map (Mirage, Inferno, Dust2, Nuke, Ancient, Anubis, Train) has its own custom widget layout with embedded map artwork, official country flag, live ELO, and 4 real stat boxes.</p>
+        <summary>How do the 7 Streamer ELO &amp; CS2 Stats HUD Models work?</summary>
+        <p>Every active-duty FACEIT CS2 map (Mirage, Inferno, Dust2, Nuke, Ancient, Anubis, Train) showcases its own distinct dark-glass streamer HUD model — displaying live ELO, Level/Challenger crest, AVG, HS%, K/D, K/R, Country + EU Rank flags, and recent W/L form cleanly on OBS, Twitch, or Kick.</p>
       </details>
       <details class="faq-line">
         <summary>How do I unlock K/D Ratio, ADR, HS%, and Win Rate on the OBS widget?</summary>
@@ -1290,18 +1290,18 @@
         { id: "cyan", bg: "#18DCFF", title: "Nuke Cyan" },
       ];
 
-      let activeModel = "mirage";
+      let activeModel = "probox";
       let activeGlow = "auto";
       let activePlayer = null;
-      // Remembers chosen flag per each of the 7 CS2 maps!
+      // Remembers chosen flag per each of the 7 models!
       const flagByMap = {
-        mirage: "auto",
-        inferno: "auto",
-        dust2: "auto",
-        nuke: "auto",
-        ancient: "auto",
-        anubis: "auto",
-        train: "auto",
+        probox: "auto",
+        ticker: "auto",
+        radial: "auto",
+        cyber: "auto",
+        split: "auto",
+        royal: "auto",
+        tower: "auto",
       };
 
       const theatreSec = document.getElementById("theatre");
@@ -1334,7 +1334,7 @@
       function renderTheatreControls() {
         const playerCountry = (activePlayer?.country || "de").toLowerCase();
 
-        // 7 CS2 Map Cards — each displays its map art & active original flag!
+        // 7 Distinct Widget Model Cards — each shows its CS2 background stage map & model name!
         document.getElementById("th-rail").innerHTML = MODELS.map((m) => {
           const mapFl = flagByMap[m.id] === "auto" ? playerCountry : flagByMap[m.id];
           const flSrc = flagUrl(mapFl);
@@ -1345,7 +1345,7 @@
                 ${flSrc ? `<img class="flag-png" src="${flSrc}" alt="${mapFl}" />` : ""}
               </div>
               <div class="mmc-bot">
-                <b>${m.tag}</b>
+                <b>${m.name}</b>
                 <small>${m.width} × ${m.height}</small>
               </div>
             </button>
@@ -1364,8 +1364,9 @@
 
         // Original Flag Picker for the currently selected CS2 Map
         const curFl = currentMapFlag();
+        const curMeta = MODELS.find((x) => x.id === activeModel) || MODELS[0];
         document.getElementById("flag-picker").innerHTML =
-          `<span class="fp-lbl">Flag (${activeModel.toUpperCase()}):</span>` +
+          `<span class="fp-lbl">Flag (${curMeta.mapName}):</span>` +
           FLAG_CHOICES.map((f) => {
             const previewCode = f.code === "auto" ? playerCountry : f.code;
             const src = flagUrl(previewCode);
@@ -1402,12 +1403,20 @@
         thUrl.value = url;
         thOpen.href = url;
         if (!activePlayer) return;
-        thStage.innerHTML = renderWidget(activePlayer, {
-          model: activeModel,
-          accent: activeGlow,
-          flag: currentMapFlag(),
-          sessionBaseElo: activePlayer.elo,
-        });
+        const isSample = activePlayer.source !== "v4";
+        thStage.innerHTML =
+          `<div style="display:flex;flex-direction:column;align-items:center;gap:10px">` +
+          renderWidget(activePlayer, {
+            model: activeModel,
+            accent: activeGlow,
+            flag: currentMapFlag(),
+            previewSample: isSample,
+            sessionBaseElo: activePlayer.elo,
+          }) +
+          (isSample
+            ? `<div style="font-size:11px;color:rgba(255,255,255,0.68);background:rgba(10,11,14,0.62);padding:4px 11px;border-radius:999px;letter-spacing:0.03em">Live ELO &amp; Country/EU Ranks active · Add free FACEIT API Key below for live AVG / HS / K/D / K/R</div>`
+            : `<div style="font-size:11px;color:#41F081;background:rgba(10,11,14,0.62);padding:4px 11px;border-radius:999px;letter-spacing:0.03em">100% Live FACEIT Data API v4 Telemetry Active</div>`) +
+          `</div>`;
       }
 
       async function syncTheatrePlayer(custom) {
@@ -1420,9 +1429,10 @@
           renderTheatreWidget();
           if (n.toLowerCase() === "alesssin" || !document.getElementById("hero-wing-widget").innerHTML) {
             document.getElementById("hero-wing-widget").innerHTML = renderWidget(activePlayer, {
-              model: "dust2",
+              model: "probox",
               accent: "auto",
               flag: "auto",
+              previewSample: activePlayer.source !== "v4",
               sessionBaseElo: activePlayer.elo,
             });
           }

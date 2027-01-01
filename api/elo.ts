@@ -16,7 +16,9 @@ interface EloWidgetResponse {
   verified: boolean;
   elo: number;
   skillLevel: number;
+  avgKills: number;
   kdRatio: number;
+  krRatio: number;
   adr: number;
   hsPercent: number;
   winRate: number;
@@ -159,12 +161,33 @@ export default async function handler(
         let todayLosses = 0;
         let adrSum = 0;
         let adrCount = 0;
+        let killsSum = 0;
+        let krSum = 0;
+        let kdSum = 0;
+        let hsSum = 0;
+        let matchSample = 0;
+        const recentFromMatches: Array<"W" | "L"> = [];
         const cutoffMs = Date.now() - 18 * 60 * 60 * 1000;
 
         if (histRes.ok) {
           const histJson = (await histRes.json()) as { items?: Array<{ stats?: Record<string, unknown> }> };
-          for (const item of histJson.items ?? []) {
+          const items = histJson.items ?? [];
+          items.forEach((item, idx) => {
             const st = item.stats ?? {};
+            const kills = parseNum(st["Kills"], -1);
+            const kr = parseNum(st["K/R Ratio"], -1);
+            const kd = parseNum(st["K/D Ratio"], -1);
+            const hs = parseNum(st["Headshots %"], -1);
+            if (kills >= 0) {
+              killsSum += kills;
+              matchSample++;
+            }
+            if (kr >= 0) krSum += kr;
+            if (kd >= 0) kdSum += kd;
+            if (hs >= 0) hsSum += hs;
+            if (idx < 5) {
+              recentFromMatches.push(String(st["Result"] ?? "") === "1" ? "W" : "L");
+            }
             const adrVal = parseNum(st["ADR"], 0);
             if (adrVal > 0) {
               adrSum += adrVal;
@@ -175,11 +198,19 @@ export default async function handler(
               if (String(st["Result"] ?? "") === "1") todayWins++;
               else todayLosses++;
             }
-          }
+          });
         }
 
         const adrLifetime = parseNum(lt["ADR"], 0);
         const finalAdr = adrCount > 0 ? Number((adrSum / adrCount).toFixed(1)) : Number(adrLifetime.toFixed(1));
+        const avgKills = matchSample > 0 ? Number((killsSum / matchSample).toFixed(2)) : 0;
+        const krRatio = matchSample > 0 && krSum > 0 ? Number((krSum / matchSample).toFixed(2)) : 0;
+        const avgKd = matchSample > 0 && kdSum > 0
+          ? Number((kdSum / matchSample).toFixed(2))
+          : Number(parseNum(lt["Average K/D Ratio"], 0).toFixed(2));
+        const avgHs = matchSample > 0 && hsSum > 0
+          ? Math.round(hsSum / matchSample)
+          : Math.round(parseNum(lt["Average Headshots %"], 0));
 
         const payload: EloWidgetResponse = {
           nickname: profile.nickname || cleanNick,
@@ -191,13 +222,15 @@ export default async function handler(
           verified: Boolean(profile.verified),
           elo,
           skillLevel,
-          kdRatio: Number(parseNum(lt["Average K/D Ratio"], 0).toFixed(2)),
+          avgKills,
+          kdRatio: avgKd,
+          krRatio,
           adr: finalAdr,
-          hsPercent: Math.round(parseNum(lt["Average Headshots %"], 0)),
+          hsPercent: avgHs,
           winRate: Math.round(parseNum(lt["Win Rate %"], 0)),
           winStreak: Math.round(parseNum(lt["Current Win Streak"], 0)),
           totalMatches: Math.round(parseNum(lt["Matches"], 0)),
-          recentResults,
+          recentResults: recentFromMatches.length ? recentFromMatches : recentResults,
           todayWins,
           todayLosses,
           todayEloDelta: null,
@@ -277,7 +310,9 @@ export default async function handler(
       verified: Boolean(p.verified || (p.verification_level && p.verification_level > 0)),
       elo,
       skillLevel,
+      avgKills: 0,
       kdRatio: 0,
+      krRatio: 0,
       adr: 0,
       hsPercent: 0,
       winRate: 0,

@@ -30,7 +30,7 @@
     <script>
       const params = new URLSearchParams(window.location.search);
       const nick = (params.get("nick") || "alesssin").trim();
-      const model = params.get("model") || "mirage";
+      const model = params.get("model") || "probox";
       const accent = params.get("accent") || "auto";
       const flag = params.get("flag") || "auto";
       const key = params.get("key") || "";
@@ -68,7 +68,7 @@
             sessionBaseElo: baseElo,
           });
         } catch (err) {
-          root.innerHTML = `<div class="aw-card aw-map-mirage" data-accent="orange"><div class="aw-map-veil"></div><div class="aw-z"><strong style="font-size:14px">ALESSSIN ELO Widget</strong><div style="font-size:12px;color:#BBB;margin-top:4px">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
+          root.innerHTML = `<div class="aw-card aw-m-probox" data-accent="orange"><strong style="font-size:14px">ALESSSIN ELO Widget</strong><div style="font-size:12px;color:#BBB;margin-top:4px">${String(err.message || "Waiting for FACEIT...")}</div></div>`;
         }
       }
 
