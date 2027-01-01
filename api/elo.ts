@@ -1,8 +1,9 @@
 /**
- * ALESSSIN Live OBS FACEIT ELO Widget API — Vercel Serverless Function (0 EUR Free Tier)
+ * ALESSSIN Live OBS FACEIT ELO & CS2 Stats Widget API — Vercel Serverless Function (0 EUR)
  *
- * Fetches real CS2 ELO, Level, Avatar, Country, Live Region Rank (#EU) & Country Rank (#DE/#RO/etc.),
- * plus full K/D, HS%, Win Rate, Recent W/L & Today W-L when FACEIT_API_KEY is configured.
+ * Returns real CS2 ELO, Level, Avatar, Country, Live EU/Region Rank & Country Rank,
+ * plus K/D, ADR, HS%, Win Rate, Win Streak, Total Matches & Recent 5 W/L when FACEIT_API_KEY
+ * (env var, x-faceit-key header, or ?key= query param) is provided.
  */
 
 interface EloWidgetResponse {
@@ -16,8 +17,10 @@ interface EloWidgetResponse {
   elo: number;
   skillLevel: number;
   kdRatio: number;
+  adr: number;
   hsPercent: number;
   winRate: number;
+  winStreak: number;
   totalMatches: number;
   recentResults: Array<"W" | "L">;
   todayWins: number;
@@ -89,12 +92,12 @@ export default async function handler(
     return;
   }
 
+  const queryKey = Array.isArray(req.query?.key) ? req.query?.key[0] : req.query?.key;
   const headerKey = Array.isArray(req.headers?.["x-faceit-key"])
     ? req.headers?.["x-faceit-key"][0]
     : req.headers?.["x-faceit-key"];
-  const apiKey = (process.env.FACEIT_API_KEY || headerKey || "").trim();
+  const apiKey = (process.env.FACEIT_API_KEY || headerKey || queryKey || "").trim();
 
-  // 1. Official FACEIT Data API v4 (when FACEIT_API_KEY is configured)
   if (apiKey) {
     try {
       const headers = { Authorization: `Bearer ${apiKey}`, Accept: "application/json" };
@@ -139,7 +142,7 @@ export default async function handler(
 
         const [statsRes, histRes, ranks] = await Promise.all([
           fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/stats/cs2`, { headers }),
-          fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/games/cs2/stats?limit=15`, { headers }),
+          fetch(`https://open.faceit.com/data/v4/players/${encodeURIComponent(playerId)}/games/cs2/stats?limit=20`, { headers }),
           fetchPublicRanks(playerId, region, country),
         ]);
 
@@ -154,11 +157,19 @@ export default async function handler(
 
         let todayWins = 0;
         let todayLosses = 0;
+        let adrSum = 0;
+        let adrCount = 0;
         const cutoffMs = Date.now() - 18 * 60 * 60 * 1000;
+
         if (histRes.ok) {
           const histJson = (await histRes.json()) as { items?: Array<{ stats?: Record<string, unknown> }> };
           for (const item of histJson.items ?? []) {
             const st = item.stats ?? {};
+            const adrVal = parseNum(st["ADR"], 0);
+            if (adrVal > 0) {
+              adrSum += adrVal;
+              adrCount++;
+            }
             const matchFinished = parseNum(st["Match Finished At"], 0);
             if (matchFinished > 0 && matchFinished >= cutoffMs) {
               if (String(st["Result"] ?? "") === "1") todayWins++;
@@ -166,6 +177,9 @@ export default async function handler(
             }
           }
         }
+
+        const adrLifetime = parseNum(lt["ADR"], 0);
+        const finalAdr = adrCount > 0 ? Number((adrSum / adrCount).toFixed(1)) : Number(adrLifetime.toFixed(1));
 
         const payload: EloWidgetResponse = {
           nickname: profile.nickname || cleanNick,
@@ -178,8 +192,10 @@ export default async function handler(
           elo,
           skillLevel,
           kdRatio: Number(parseNum(lt["Average K/D Ratio"], 0).toFixed(2)),
+          adr: finalAdr,
           hsPercent: Math.round(parseNum(lt["Average Headshots %"], 0)),
           winRate: Math.round(parseNum(lt["Win Rate %"], 0)),
+          winStreak: Math.round(parseNum(lt["Current Win Streak"], 0)),
           totalMatches: Math.round(parseNum(lt["Matches"], 0)),
           recentResults,
           todayWins,
@@ -197,7 +213,6 @@ export default async function handler(
     }
   }
 
-  // 2. Zero-config public FACEIT endpoint (Live ELO + Level + EU Rank + Country Rank)
   try {
     let uRes = await fetch(
       `https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`,
@@ -236,7 +251,7 @@ export default async function handler(
         country?: string;
         verified?: boolean;
         verification_level?: number;
-        games?: { cs2?: { faceit_elo?: number; skill_level?: number; region?: string; tags?: string[] } };
+        games?: { cs2?: { faceit_elo?: number; skill_level?: number; region?: string } };
       };
     };
 
@@ -263,8 +278,10 @@ export default async function handler(
       elo,
       skillLevel,
       kdRatio: 0,
+      adr: 0,
       hsPercent: 0,
       winRate: 0,
+      winStreak: 0,
       totalMatches: 0,
       recentResults: [],
       todayWins: 0,

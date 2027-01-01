@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALESSSIN — Live OBS FACEIT ELO Overlay</title>
+    <title>ALESSSIN — Live OBS FACEIT ELO &amp; CS2 Stats Overlay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=Inter:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Oxanium:wght@600;700;800&family=Play:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/widgets.css" />
@@ -30,10 +30,11 @@
     <script>
       const params = new URLSearchParams(window.location.search);
       const nick = (params.get("nick") || "alesssin").trim();
-      const model = params.get("model") || "classic";
+      const model = params.get("model") || "mirage";
       const accent = params.get("accent") || "auto";
+      const flag = params.get("flag") || "auto";
+      const key = params.get("key") || "";
       const showNick = params.get("nick_vis") !== "0";
-      const showForm = params.get("form") !== "0";
       const showStats = params.get("stats") !== "0";
       const showProg = params.get("prog") !== "0";
       const showAvatar = params.get("avatar") !== "0";
@@ -45,7 +46,7 @@
 
       async function refresh() {
         try {
-          const data = await window.ALESSSIN_WIDGETS.fetchLiveElo(nick);
+          const data = await window.ALESSSIN_WIDGETS.fetchLiveElo(nick, key);
           if (!baseElo && data.elo > 0) {
             baseElo = data.elo;
             sessionStorage.setItem(baseKey, String(baseElo));
@@ -58,8 +59,8 @@
           root.innerHTML = window.ALESSSIN_WIDGETS.renderWidget(data, {
             model,
             accent,
+            flag,
             showNick,
-            showForm,
             showStats,
             showProg,
             showAvatar,
@@ -67,7 +68,7 @@
             sessionBaseElo: baseElo,
           });
         } catch (err) {
-          root.innerHTML = `<div class="aw-card aw-model-classic" data-accent="orange"><div class="aw-body"><div class="aw-nick">ALESSSIN ELO Widget</div><div class="aw-stats-row">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
+          root.innerHTML = `<div class="aw-card aw-map-mirage" data-accent="orange"><div class="aw-map-veil"></div><div class="aw-z"><strong style="font-size:14px">ALESSSIN ELO Widget</strong><div style="font-size:12px;color:#BBB;margin-top:4px">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
         }
       }
 

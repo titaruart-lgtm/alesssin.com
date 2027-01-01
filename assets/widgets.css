@@ -1,130 +1,157 @@
 /* ==========================================================================
-   ALESSSIN — 8 Distinct Commercial OBS FACEIT ELO Widget Architectures
-   Populated 100% with real FACEIT Data (ELO, Level, EU Rank, Country Rank, K/D)
+   ALESSSIN — 7 Signature FACEIT CS2 Map ELO & Stats Widget Models
+   1 Model per Active-Duty CS2 Map: Mirage, Inferno, Dust2, Nuke, Ancient, Anubis, Train
+   Includes: Embedded CS2 Map Art, Real Official Flag PNG, Full Live Stats Matrix
    ========================================================================== */
 
 @keyframes awEloGain {
   0% { transform: scale(1); }
-  35% { transform: scale(1.035); box-shadow: 0 0 38px rgba(46, 213, 115, 0.65); }
+  35% { transform: scale(1.035); box-shadow: 0 0 40px rgba(46, 213, 115, 0.7); }
   100% { transform: scale(1); }
 }
-
 @keyframes awEloLoss {
   0% { transform: scale(1); }
-  35% { transform: scale(0.985); box-shadow: 0 0 38px rgba(255, 71, 87, 0.65); }
+  35% { transform: scale(0.985); box-shadow: 0 0 40px rgba(255, 71, 87, 0.7); }
   100% { transform: scale(1); }
 }
 
 .aw-card {
-  --aw-accent: #FF6200;
-  --aw-glow: rgba(255, 98, 0, 0.28);
-  --aw-border: rgba(255, 98, 0, 0.48);
-  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --aw-accent: #FF5500;
+  --aw-glow: rgba(255, 85, 0, 0.32);
+  --aw-border: rgba(255, 85, 0, 0.52);
+  font-family: "Play", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   font-variant-numeric: tabular-nums;
   color: #FFFFFF;
   position: relative;
   user-select: none;
   box-sizing: border-box;
   overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 24px var(--aw-glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 26px var(--aw-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .aw-card *, .aw-card *::before, .aw-card *::after { box-sizing: border-box; }
-
 .aw-card.aw-flash-gain { animation: awEloGain 0.8s ease !important; }
 .aw-card.aw-flash-loss { animation: awEloLoss 0.8s ease !important; }
 
-/* Authentic FACEIT Skill Level Palettes */
-.aw-card[data-accent="lvl1"]       { --aw-accent: #DCDCDC; --aw-glow: rgba(220,220,220,0.2);  --aw-border: rgba(220,220,220,0.4); }
+/* Map & Level Accent Palettes */
+.aw-card[data-accent="lvl1"]       { --aw-accent: #DCDCDC; --aw-glow: rgba(220,220,220,0.22); --aw-border: rgba(220,220,220,0.42); }
 .aw-card[data-accent="lvl2"],
 .aw-card[data-accent="lvl3"],
-.aw-card[data-accent="green"]      { --aw-accent: #2ED573; --aw-glow: rgba(46,213,115,0.26);  --aw-border: rgba(46,213,115,0.5); }
+.aw-card[data-accent="green"]      { --aw-accent: #2ED573; --aw-glow: rgba(46,213,115,0.28);  --aw-border: rgba(46,213,115,0.52); }
 .aw-card[data-accent="lvl4"],
 .aw-card[data-accent="lvl5"],
 .aw-card[data-accent="lvl6"],
 .aw-card[data-accent="lvl7"],
-.aw-card[data-accent="gold"]       { --aw-accent: #FFC312; --aw-glow: rgba(255,195,18,0.26);  --aw-border: rgba(255,195,18,0.5); }
+.aw-card[data-accent="gold"]       { --aw-accent: #F5B942; --aw-glow: rgba(245,185,66,0.32);  --aw-border: rgba(245,185,66,0.58); }
 .aw-card[data-accent="lvl8"],
 .aw-card[data-accent="lvl9"],
-.aw-card[data-accent="orange"]     { --aw-accent: #FF6200; --aw-glow: rgba(255,98,0,0.28);    --aw-border: rgba(255,98,0,0.52); }
+.aw-card[data-accent="orange"]     { --aw-accent: #FF6200; --aw-glow: rgba(255,98,0,0.32);    --aw-border: rgba(255,98,0,0.55); }
 .aw-card[data-accent="lvl10"],
-.aw-card[data-accent="red"]        { --aw-accent: #FE1F00; --aw-glow: rgba(254,31,0,0.32);    --aw-border: rgba(254,31,0,0.55); }
-.aw-card[data-accent="challenger"] { --aw-accent: #F5B942; --aw-glow: rgba(245,185,66,0.34);  --aw-border: rgba(245,185,66,0.6); }
-.aw-card[data-accent="cyan"]       { --aw-accent: #18DCFF; --aw-glow: rgba(24,220,255,0.28);  --aw-border: rgba(24,220,255,0.5); }
+.aw-card[data-accent="red"]        { --aw-accent: #FF2A1A; --aw-glow: rgba(255,42,26,0.34);   --aw-border: rgba(255,42,26,0.56); }
+.aw-card[data-accent="challenger"] { --aw-accent: #FFD046; --aw-glow: rgba(255,208,70,0.36);  --aw-border: rgba(255,208,70,0.62); }
+.aw-card[data-accent="cyan"]       { --aw-accent: #18DCFF; --aw-glow: rgba(24,220,255,0.32);  --aw-border: rgba(24,220,255,0.55); }
 
-/* Shared Components */
+/* Embedded CS2 Map Backdrop Veil inside every widget */
+.aw-map-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(220px 130px at 0% 50%, var(--aw-glow), transparent 80%),
+    linear-gradient(95deg, rgba(14, 14, 18, 0.93) 0%, rgba(16, 16, 20, 0.84) 55%, rgba(14, 14, 18, 0.72) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.aw-z { position: relative; z-index: 2; }
+
+/* Real Official Country Flag Image */
+.aw-flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 2.5px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.aw-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: "Oxanium", "Play", sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aw-accent);
+}
+
 .aw-av-wrap {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
 }
 .aw-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
   object-fit: cover;
   border: 2px solid var(--aw-accent);
-  box-shadow: 0 0 14px var(--aw-glow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
 }
 .aw-av-lvl {
   position: absolute;
-  right: -5px;
-  bottom: -4px;
-  width: 24px;
-  height: 24px;
-  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.85));
+  right: -6px;
+  bottom: -5px;
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
 }
 
 .aw-delta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: "Oxanium", sans-serif;
   font-size: 10.5px;
   font-weight: 800;
   padding: 3px 9px;
-  border-radius: 999px;
-  letter-spacing: 0.03em;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
-.aw-delta.pos  { background: rgba(46, 213, 115, 0.18); color: #39F084; border: 1px solid rgba(46, 213, 115, 0.42); }
-.aw-delta.neg  { background: rgba(255, 71, 87, 0.18);  color: #FF6B79; border: 1px solid rgba(255, 71, 87, 0.42); }
-.aw-delta.flat { background: rgba(255, 255, 255, 0.08); color: #D8D8D8; border: 1px solid rgba(255, 255, 255, 0.15); }
-
-.aw-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  padding: 2px 7px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #CFCFCF;
-  white-space: nowrap;
-}
-.aw-chip b { color: #FFFFFF; font-weight: 800; }
-.aw-chip em { font-style: normal; color: var(--aw-accent); font-weight: 800; }
+.aw-delta.pos  { background: rgba(46, 213, 115, 0.2);  color: #42F58D; border: 1px solid rgba(46, 213, 115, 0.45); }
+.aw-delta.neg  { background: rgba(255, 71, 87, 0.22); color: #FF6B79; border: 1px solid rgba(255, 71, 87, 0.45); }
+.aw-delta.flat { background: rgba(0, 0, 0, 0.48);     color: #E2E4EC; border: 1px solid rgba(255, 255, 255, 0.18); }
 
 .aw-form { display: inline-flex; align-items: center; gap: 3px; }
 .aw-wl {
   width: 17px;
   height: 17px;
-  border-radius: 4px;
+  border-radius: 3.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: "Oxanium", sans-serif;
   font-size: 9.5px;
   font-weight: 800;
 }
-.aw-wl.w { background: rgba(46, 213, 115, 0.2); color: #39F084; }
-.aw-wl.l { background: rgba(255, 71, 87, 0.2); color: #FF6B79; }
+.aw-wl.w { background: rgba(46, 213, 115, 0.24); color: #42F58D; border: 1px solid rgba(46, 213, 115, 0.4); }
+.aw-wl.l { background: rgba(255, 71, 87, 0.24); color: #FF6B79; border: 1px solid rgba(255, 71, 87, 0.4); }
 
 .aw-prog {
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 .aw-prog span {
@@ -136,244 +163,229 @@
   transition: width 0.4s ease;
 }
 
-/* ==========================================================================
-   1. CLASSIC — Pro Streamer Telemetry Card (448 x 128)
-   ========================================================================== */
-.aw-model-classic {
-  width: 448px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background:
-    radial-gradient(200px 110px at 0% 50%, var(--aw-glow), transparent 78%),
-    linear-gradient(145deg, #1E1E1E 0%, #141414 100%);
-  border: 1px solid #303030;
-  border-left: 3.5px solid var(--aw-accent);
-  display: flex;
-  align-items: center;
-  gap: 14px;
+/* Labeled Stat Boxes inside widgets */
+.aw-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
 }
-.aw-model-classic .aw-lvl-big { width: 48px; height: 48px; flex-shrink: 0; filter: drop-shadow(0 0 10px var(--aw-glow)); }
-.aw-model-classic .aw-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.aw-model-classic .aw-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.aw-model-classic .aw-nick-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.aw-model-classic .aw-nick { font-size: 13.5px; font-weight: 800; color: #FFFFFF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aw-model-classic .aw-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.aw-model-classic .aw-elo { font-size: 29px; font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
-.aw-model-classic .aw-elo small { font-size: 11px; font-weight: 800; color: var(--aw-accent); margin-left: 5px; }
-.aw-model-classic .aw-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.aw-sbox {
+  background: rgba(10, 10, 14, 0.66);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+}
+.aw-sbox b {
+  font-family: "Oxanium", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.aw-sbox small {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #A8ACB8;
+}
 
 /* ==========================================================================
-   2. RADIAL — SVG Circular Ring Gauge + Rank Capsules (388 x 124)
+   MAP 1: MIRAGE — Pro Tactical Stats Card (486 x 154)
    ========================================================================== */
-.aw-model-radial {
-  width: 388px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background:
-    radial-gradient(150px 120px at 14% 50%, var(--aw-glow), transparent 80%),
-    linear-gradient(145deg, #1D1D1D 0%, #131313 100%);
-  border: 1px solid #303030;
+.aw-map-mirage {
+  width: 472px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1px solid var(--aw-border);
+  border-left: 4px solid var(--aw-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aw-mirage-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.aw-elo-main {
+  font-family: "Oxanium", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.aw-elo-main small {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--aw-accent);
+  margin-left: 4px;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   MAP 2: INFERNO — Ember Broadcast Lower-Third Strip (564 x 92)
+   ========================================================================== */
+.aw-map-inferno {
+  width: 552px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--aw-border);
+  border-bottom: 3px solid var(--aw-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.aw-inf-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.aw-inf-stats { display: flex; align-items: center; gap: 6px; }
+.aw-inf-stats .aw-sbox { min-width: 68px; text-align: center; }
+
+/* ==========================================================================
+   MAP 3: DUST2 — Radial SVG Gauge & Stats Card (464 x 148)
+   ========================================================================== */
+.aw-map-dust2 {
+  width: 454px;
+  padding: 13px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--aw-border);
   display: flex;
   align-items: center;
   gap: 15px;
 }
 .aw-ring-box {
   position: relative;
-  width: 74px;
-  height: 74px;
+  width: 82px;
+  height: 82px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.aw-ring-svg {
-  position: absolute;
-  inset: 0;
-  transform: rotate(-90deg);
-}
-.aw-ring-bg { fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 5; }
-.aw-ring-fg { fill: none; stroke: var(--aw-accent); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--aw-accent)); }
-.aw-ring-box img { width: 42px; height: 42px; position: relative; z-index: 2; }
-.aw-model-radial .aw-r-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.aw-model-radial .aw-elo { font-size: 28px; font-weight: 800; line-height: 1; }
-.aw-model-radial .aw-elo small { font-size: 11px; color: var(--aw-accent); margin-left: 4px; }
+.aw-ring-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.aw-ring-bg { fill: rgba(0,0,0,0.45); stroke: rgba(255,255,255,0.12); stroke-width: 5.5; }
+.aw-ring-fg { fill: none; stroke: var(--aw-accent); stroke-width: 5.5; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--aw-accent)); }
+.aw-ring-box img { width: 46px; height: 46px; position: relative; z-index: 2; }
 
 /* ==========================================================================
-   3. ESPORTS — ESL / BLAST Angled Broadcast Lower-Third (530 x 66)
+   MAP 4: NUKE — Reactor Cyber Clipped HUD + Sparkline (486 x 152)
    ========================================================================== */
-.aw-model-esports {
-  width: 530px;
-  height: 58px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #1E1E1E 0%, #141414 100%);
-  border: 1px solid #303030;
-  border-bottom: 2.5px solid var(--aw-accent);
-  display: flex;
-  align-items: stretch;
-}
-.aw-esp-crest {
-  background: radial-gradient(80px 50px at 50% 50%, var(--aw-glow), transparent 90%), #232323;
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-right: 1px solid rgba(255,255,255,0.1);
-}
-.aw-esp-crest img { width: 34px; height: 34px; }
-.aw-esp-main {
-  flex: 1;
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.aw-model-esports .aw-nick { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
-.aw-model-esports .aw-elo { font-size: 21px; font-weight: 800; white-space: nowrap; }
-.aw-model-esports .aw-elo small { font-size: 10px; color: var(--aw-accent); margin-left: 3px; }
-
-/* ==========================================================================
-   4. CYBER — Clipped CS2 HUD + Live SVG Sparkline Wave (448 x 130)
-   ========================================================================== */
-.aw-model-hud {
-  width: 448px;
+.aw-map-nuke {
+  width: 472px;
   padding: 13px 16px;
-  background:
-    radial-gradient(190px 100px at 0% 50%, var(--aw-glow), transparent 80%),
-    linear-gradient(135deg, #1D1D1D 0%, #121212 100%);
   border: 1px solid var(--aw-border);
   border-left: 4px solid var(--aw-accent);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 10px;
 }
 .aw-spark-bg {
   position: absolute;
   right: 0;
-  bottom: 0;
-  width: 210px;
-  height: 70px;
-  opacity: 0.26;
+  top: 8px;
+  width: 220px;
+  height: 76px;
+  opacity: 0.34;
   pointer-events: none;
+  z-index: 1;
 }
-.aw-model-hud .aw-lvl { width: 48px; height: 48px; flex-shrink: 0; position: relative; z-index: 2; }
-.aw-model-hud .aw-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 2; }
-.aw-model-hud .aw-elo { font-size: 28px; font-weight: 800; line-height: 1; }
-.aw-model-hud .aw-elo small { font-size: 11px; color: var(--aw-accent); margin-left: 4px; }
 
 /* ==========================================================================
-   5. PILL — Compact Webcam Pill with Overlapping Badge (332 x 76)
+   MAP 5: ANCIENT — Aztec Dual-Chamber 2x2 Split (504 x 128)
    ========================================================================== */
-.aw-model-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 316px;
-  padding: 9px 15px 9px 11px;
-  border-radius: 999px;
-  background: radial-gradient(130px 70px at 12% 50%, var(--aw-glow), transparent 82%), #191919;
-  border: 1px solid #323232;
+.aw-map-ancient {
+  width: 492px;
+  border-radius: 13px;
+  border: 1px solid var(--aw-border);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
 }
-.aw-model-pill .aw-pill-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.aw-model-pill .aw-nick { font-size: 11.5px; font-weight: 800; color: #D8D8D8; display: flex; align-items: center; gap: 6px; }
-.aw-model-pill .aw-elo { font-size: 22px; font-weight: 800; line-height: 1.05; }
-.aw-model-pill .aw-elo small { font-size: 10px; color: var(--aw-accent); margin-left: 4px; }
-.aw-model-pill .aw-delta { margin-left: auto; }
+.aw-anc-l {
+  padding: 13px 15px;
+  border-right: 2px solid var(--aw-accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-anc-r {
+  padding: 11px 13px;
+  background: rgba(8, 10, 12, 0.56);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-content: center;
+}
 
 /* ==========================================================================
-   6. VERTICAL — Webcam Tower with Populated 2x2 Grid (232 x 296)
+   MAP 6: ANUBIS — Pharaoh Challenger Royal Gold (486 x 154)
    ========================================================================== */
-.aw-model-vertical {
-  width: 228px;
-  padding: 16px 14px 14px;
-  border-radius: 16px;
+.aw-map-anubis {
+  width: 472px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 208, 70, 0.65);
+  border-left: 4px solid #FFD046;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aw-map-anubis .aw-map-veil {
   background:
-    radial-gradient(170px 100px at 50% 0%, var(--aw-glow), transparent 78%),
-    linear-gradient(180deg, #1F1F1F 0%, #141414 100%);
-  border: 1px solid #303030;
-  border-top: 3.5px solid var(--aw-accent);
+    radial-gradient(240px 140px at 0% 40%, rgba(255, 208, 70, 0.28), transparent 80%),
+    linear-gradient(95deg, rgba(22, 17, 11, 0.93) 0%, rgba(24, 19, 13, 0.82) 55%, rgba(18, 14, 10, 0.7) 100%);
+}
+
+/* ==========================================================================
+   MAP 7: TRAIN — Vertical Webcam Stats Tower (256 x 334)
+   ========================================================================== */
+.aw-map-train {
+  width: 244px;
+  border-radius: 16px;
+  border: 1px solid var(--aw-border);
+  background: #141519;
+  display: flex;
+  flex-direction: column;
+}
+.aw-trn-banner {
+  position: relative;
+  height: 82px;
+  background-size: cover;
+  background-position: center;
+  padding: 9px 11px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.aw-trn-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,14,0.2) 0%, #141519 100%);
+}
+.aw-trn-banner > * { position: relative; z-index: 2; }
+.aw-trn-body {
+  padding: 0 14px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 9px;
+  gap: 8px;
 }
-.aw-model-vertical .aw-nick { font-size: 14px; font-weight: 800; color: #FFFFFF; }
-.aw-model-vertical .aw-elo { font-size: 31px; font-weight: 800; line-height: 1; }
-.aw-model-vertical .aw-elo small { display: block; font-size: 10px; font-weight: 800; color: var(--aw-accent); letter-spacing: 0.08em; margin-top: 3px; }
-.aw-model-vertical .aw-vgrid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
-.aw-model-vertical .aw-vcell { background: #121212; border: 1px solid #282828; border-radius: 8px; padding: 7px 5px; }
-.aw-model-vertical .aw-vcell b { display: block; font-size: 12.5px; color: #FFFFFF; font-weight: 800; }
-.aw-model-vertical .aw-vcell span { display: block; font-size: 9px; font-weight: 700; color: #969696; text-transform: uppercase; margin-top: 1px; }
-
-/* ==========================================================================
-   7. SPLIT — Two-Tone Pro Capsule (468 x 88)
-   ========================================================================== */
-.aw-model-split {
-  display: inline-flex;
-  align-items: stretch;
-  width: 468px;
-  border-radius: 13px;
-  border: 1px solid #323232;
-  background: #151515;
+.aw-trn-av-row {
+  margin-top: -28px;
+  position: relative;
+  z-index: 3;
 }
-.aw-model-split .aw-split-l {
-  background: radial-gradient(140px 80px at 0% 50%, var(--aw-glow), transparent 85%), #1F1F1F;
-  padding: 11px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-right: 2.5px solid var(--aw-accent);
-}
-.aw-model-split .aw-nick { font-size: 12px; font-weight: 800; color: #E2E2E2; display: block; }
-.aw-model-split .aw-elo { font-size: 25px; font-weight: 800; line-height: 1.05; }
-.aw-model-split .aw-elo small { font-size: 10px; color: var(--aw-accent); margin-left: 4px; }
-.aw-model-split .aw-split-r {
-  flex: 1;
-  background: #141414;
-  padding: 10px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.aw-trn-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
-
-/* ==========================================================================
-   8. GLASS / CHALLENGER — Frosted & Molten Gold Editions (448 x 128)
-   ========================================================================== */
-.aw-model-glass {
-  width: 448px;
-  padding: 13px 16px;
-  border-radius: 15px;
-  background:
-    radial-gradient(180px 100px at 0% 50%, var(--aw-glow), transparent 80%),
-    rgba(20, 20, 20, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.aw-model-glass .aw-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.aw-model-glass .aw-elo { font-size: 29px; font-weight: 800; line-height: 1; }
-.aw-model-glass .aw-elo small { font-size: 11px; color: var(--aw-accent); margin-left: 5px; }
-
-.aw-model-challenger {
-  width: 448px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background:
-    radial-gradient(210px 110px at 0% 50%, rgba(245, 185, 66, 0.25), transparent 80%),
-    linear-gradient(145deg, #211D15 0%, #14120E 100%);
-  border: 1px solid rgba(245, 185, 66, 0.5);
-  border-left: 4px solid #F5B942;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.aw-model-challenger .aw-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.aw-model-challenger .aw-nick { font-size: 13.5px; font-weight: 800; color: #FBE8C2; }
-.aw-model-challenger .aw-elo { font-size: 29px; font-weight: 800; line-height: 1; }
-.aw-model-challenger .aw-elo small { font-size: 11px; font-weight: 800; color: #F5B942; margin-left: 5px; }
