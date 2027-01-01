@@ -325,39 +325,116 @@
       }
 
       /* =====================================================================
-         ACT II — FULL-BLEED MORPHING CS2 PANORAMA OVERLAY THEATRE
-         Zero grid of cards! The entire viewport backdrop morphs maps live!
+         ACT II — FRAMED 16:9 BROADCAST MONITOR THEATRE (ZERO MAP SEAM!)
+         Unified #121214 page canvas; CS2 map stays cleanly inside the 16:9 monitor
          ===================================================================== */
       .overlay-theatre {
         position: relative;
-        min-height: 640px;
-        padding: 110px 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background-size: cover;
-        background-position: center;
-        transition: background-image 0.4s ease;
-      }
-      .overlay-theatre::before {
-        content: "";
-        position: absolute;
-        inset: 0;
+        padding: 72px 24px 84px;
         background:
-          linear-gradient(180deg, #121214 0%, rgba(18, 18, 20, 0.32) 22%, rgba(18, 18, 20, 0.32) 78%, #121214 100%),
-          radial-gradient(circle at 50% 50%, rgba(14, 14, 18, 0.18) 0%, rgba(18, 18, 20, 0.86) 80%);
-        pointer-events: none;
+          radial-gradient(680px 340px at 50% 45%, rgba(255, 85, 0, 0.09), transparent 75%),
+          var(--bg);
       }
       .ot-inner {
         position: relative;
         z-index: 3;
-        max-width: 1180px;
+        max-width: 1160px;
         width: 100%;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 36px;
+        gap: 22px;
       }
+
+      /* Framed 16:9 Stream Monitor Viewport */
+      .stream-monitor {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 50px rgba(255, 85, 0, 0.08);
+        background: #0D0D10;
+      }
+      .sm-topbar {
+        height: 38px;
+        padding: 0 16px;
+        background: #17171C;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        color: var(--sub);
+      }
+      .sm-rec {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #FFFFFF;
+      }
+      .sm-rec i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #FF3B30;
+        box-shadow: 0 0 8px #FF3B30;
+      }
+      .sm-map-pills {
+        display: flex;
+        gap: 5px;
+      }
+      .sm-mp {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        color: #B8BAC4;
+        font-family: "Play", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .sm-mp.active {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #FFFFFF;
+      }
+
+      .ot-center-stage {
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 20px;
+        background-size: cover;
+        background-position: center;
+        transition: background-image 0.35s ease;
+        overflow-x: auto;
+      }
+      .ot-center-stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(12, 12, 15, 0.18) 0%, rgba(12, 12, 15, 0.72) 100%);
+        pointer-events: none;
+      }
+      .ot-center-stage > * { position: relative; z-index: 2; }
+      .ot-center-stage.alpha-grid {
+        background-image:
+          linear-gradient(45deg, #1A1A20 25%, transparent 25%),
+          linear-gradient(-45deg, #1A1A20 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #1A1A20 75%),
+          linear-gradient(-45deg, transparent 75%, #1A1A20 75%) !important;
+        background-size: 22px 22px !important;
+        background-position: 0 0, 0 11px, 11px -11px, -11px 0 !important;
+        background-color: #111115 !important;
+      }
+      .ot-center-stage.alpha-grid::before { display: none; }
 
       .ot-top-bar {
         display: flex;
@@ -414,15 +491,7 @@
         cursor: pointer;
       }
 
-      /* Full 1:1 Scale Centerpiece Live Widget Stage */
-      .ot-center-stage {
-        min-height: 220px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px 10px;
-        overflow-x: auto;
-      }
+      /* Full 1:1 Scale Centerpiece Live Widget Stage (styled above inside .stream-monitor) */
 
       /* Sleek Bottom Filmstrip Rail for All 8 Architectures + Instant OBS Copy */
       .ot-dock {
@@ -619,17 +688,17 @@
       }
 
       /* =====================================================================
-         ACT IV — ESPORTS TOP-3 MONOLITH PODIUM + CHALLENGER LADDER
-         Zero boring 8-rectangle grid! True tournament podium!
+         ACT IV — INTERACTIVE CHAMPION SPOTLIGHT + COMPACT TOP-10 SPEED BOARD
+         Replaces the 3 empty vertical podium boxes with a high-density esports board!
          ===================================================================== */
       .podium-sec {
-        padding: 96px 24px;
+        padding: 88px 24px;
         background:
-          radial-gradient(760px 380px at 50% 24%, rgba(245, 185, 66, 0.09), transparent 74%),
+          radial-gradient(760px 380px at 30% 35%, rgba(245, 185, 66, 0.07), transparent 74%),
           var(--bg);
       }
       .pod-wrap {
-        max-width: 1120px;
+        max-width: 1160px;
         margin: 0 auto;
       }
       .pod-top {
@@ -638,7 +707,7 @@
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 20px;
-        margin-bottom: 46px;
+        margin-bottom: 28px;
       }
       .pod-top h2 {
         font-size: clamp(28px, 3.8vw, 44px);
@@ -647,112 +716,12 @@
       }
       .pod-top h2 span { color: var(--gold); }
 
-      /* 3 Asymmetric Height Esports Monoliths (#2 Left, #1 Tallest Center, #3 Right) */
-      .podium-stage {
-        display: grid;
-        grid-template-columns: 1fr 1.14fr 1fr;
-        gap: 20px;
-        align-items: end;
-        margin-bottom: 26px;
-      }
-      @media (max-width: 860px) { .podium-stage { grid-template-columns: 1fr; } }
-
-      .monolith {
-        position: relative;
-        overflow: hidden;
-        padding: 28px 22px 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        background: linear-gradient(180deg, #212127 0%, #141418 100%);
-        border: 1px solid var(--line-hi);
-        clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
-        cursor: pointer;
-        transition: transform 0.2s ease;
-      }
-      .monolith:hover { transform: translateY(-6px); }
-      .monolith.rank-1 {
-        min-height: 340px;
-        background:
-          radial-gradient(240px 160px at 50% 0%, rgba(245, 185, 66, 0.26), transparent 75%),
-          linear-gradient(180deg, #26221A 0%, #141310 100%);
-        border-color: rgba(245, 185, 66, 0.55);
-      }
-      .monolith.rank-2 {
-        min-height: 296px;
-        background:
-          radial-gradient(200px 140px at 50% 0%, rgba(200, 206, 216, 0.16), transparent 75%),
-          linear-gradient(180deg, #212329 0%, #141518 100%);
-      }
-      .monolith.rank-3 {
-        min-height: 276px;
-        background:
-          radial-gradient(200px 140px at 50% 0%, rgba(217, 138, 84, 0.18), transparent 75%),
-          linear-gradient(180deg, #241E1B 0%, #141312 100%);
-      }
-
-      .mono-place {
-        font-family: "Oxanium", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        margin-bottom: 14px;
-      }
-      .rank-1 .mono-place { color: var(--gold); }
-      .rank-2 .mono-place { color: var(--silver); }
-      .rank-3 .mono-place { color: var(--bronze); }
-
-      .mono-av-box {
-        position: relative;
-        margin-bottom: 14px;
-      }
-      .mono-av {
-        width: 84px;
-        height: 84px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 3px solid var(--orange);
-      }
-      .rank-1 .mono-av { width: 98px; height: 98px; border-color: var(--gold); box-shadow: 0 0 30px rgba(245, 185, 66, 0.35); }
-      .rank-2 .mono-av { border-color: var(--silver); }
-      .rank-3 .mono-av { border-color: var(--bronze); }
-      .mono-crest {
-        position: absolute;
-        right: -6px;
-        bottom: -4px;
-        width: 34px;
-        height: 34px;
-      }
-
-      .mono-nick {
-        font-family: "Play", sans-serif;
-        font-size: 22px;
-        font-weight: 700;
-        margin-bottom: 4px;
-      }
-      .mono-elo {
-        font-family: "Oxanium", sans-serif;
-        font-size: 32px;
-        font-weight: 800;
-        line-height: 1;
-        color: #FFFFFF;
-        margin-bottom: 8px;
-      }
-      .rank-1 .mono-elo { color: var(--gold); font-size: 36px; }
-      .mono-meta {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--sub);
-        margin-top: auto;
-      }
-
       .region-pills {
         display: inline-flex;
         flex-wrap: wrap;
         gap: 6px;
         background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         padding: 4px;
         border-radius: 999px;
       }
@@ -776,23 +745,256 @@
         color: #111113;
       }
 
-      /* Sleek Line-Free Floating Rows for Top 4..10 Ladder */
-      .ladder-ribbon {
+      .challenger-board {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      @media (max-width: 960px) { .challenger-board { grid-template-columns: 1fr; } }
+
+      /* Left Featured Champion Spotlight Card */
+      .champ-spotlight {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        background:
+          radial-gradient(280px 200px at 0% 0%, rgba(245, 185, 66, 0.22), transparent 75%),
+          linear-gradient(165deg, #201E19 0%, #151518 65%, #121215 100%);
+        border: 1px solid rgba(245, 185, 66, 0.38);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        padding: 26px 24px;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .cs-watermark {
+        position: absolute;
+        right: 12px;
+        top: -10px;
+        font-family: "Oxanium", sans-serif;
+        font-size: 118px;
+        font-weight: 800;
+        line-height: 1;
+        color: rgba(245, 185, 66, 0.08);
+        pointer-events: none;
+        user-select: none;
+      }
+      .cs-tag {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(245, 185, 66, 0.16);
+        border: 1px solid rgba(245, 185, 66, 0.4);
+        color: var(--gold);
+        font-family: "Play", sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .cs-hero-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        z-index: 2;
+      }
+      .cs-av-wrap {
+        position: relative;
+        flex-shrink: 0;
+      }
+      .cs-av {
+        width: 82px;
+        height: 82px;
+        border-radius: 18px;
+        object-fit: cover;
+        border: 2.5px solid var(--gold);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      }
+      .cs-crest {
+        position: absolute;
+        right: -7px;
+        bottom: -7px;
+        width: 32px;
+        height: 32px;
+      }
+      .cs-nick {
+        font-family: "Play", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .cs-sub {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--sub);
+        margin-top: 4px;
+      }
+      .cs-elo-box {
+        background: rgba(0, 0, 0, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .cs-elo-box b {
+        font-family: "Oxanium", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .cs-elo-box span {
+        font-family: "Play", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--sub);
+        text-transform: uppercase;
+      }
+      .cs-stats-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .cs-stat-pill {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .cs-stat-pill small {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--sub);
+      }
+      .cs-stat-pill strong {
+        font-family: "Oxanium", sans-serif;
+        font-size: 17px;
+        color: #FFFFFF;
+      }
+      .cs-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .cs-actions > * { flex: 1; text-align: center; justify-content: center; display: inline-flex; align-items: center; }
+
+      /* Right High-Density Top 10 Live Speed List */
+      .top10-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        align-content: start;
+      }
+      @media (max-width: 720px) { .top10-stack { grid-template-columns: 1fr; } }
+
+      .t10-item {
+        background: #18181C;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 11px;
+        padding: 10px 13px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .t10-item:hover {
+        background: #202026;
+        border-color: rgba(255, 255, 255, 0.18);
+        transform: translateY(-1px);
+      }
+      .t10-item.selected {
+        background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), rgba(24, 24, 28, 0.95));
+        border-color: rgba(245, 185, 66, 0.55);
+      }
+      .t10-medal {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        font-family: "Oxanium", sans-serif;
+        font-size: 12.5px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--sub);
+        flex-shrink: 0;
+      }
+      .t10-item[data-pos="1"] .t10-medal { background: rgba(245, 185, 66, 0.22); color: var(--gold); border: 1px solid rgba(245, 185, 66, 0.5); }
+      .t10-item[data-pos="2"] .t10-medal { background: rgba(200, 206, 216, 0.18); color: var(--silver); border: 1px solid rgba(200, 206, 216, 0.4); }
+      .t10-item[data-pos="3"] .t10-medal { background: rgba(217, 138, 84, 0.2); color: var(--bronze); border: 1px solid rgba(217, 138, 84, 0.45); }
+
+      .t10-av {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #111;
+      }
+      .t10-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .t10-name-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+      .t10-nick {
+        font-family: "Play", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #FFFFFF;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .t10-elo {
+        font-family: "Oxanium", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+      .t10-bar-wrap {
+        display: flex;
+        align-items: center;
         gap: 8px;
       }
-      .lr-row {
-        display: grid;
-        grid-template-columns: 48px 52px 1.4fr 1fr 130px 120px;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 18px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.028);
-        transition: background 0.15s ease, transform 0.15s ease;
+      .t10-bar {
+        flex: 1;
+        height: 3.5px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
       }
-      .lr-row:hover { background: rgba(255, 255, 255, 0.06); transform: translateX(3px); }
+      .t10-bar span {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--orange), var(--gold));
+      }
+      .t10-cty {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--sub);
+        flex-shrink: 0;
+      }
       @media (max-width: 760px) {
         .lr-row { grid-template-columns: 36px 44px 1fr 100px; }
         .lr-hide-sm { display: none; }
@@ -989,14 +1191,14 @@
     </section>
 
     <!-- =====================================================================
-         ACT II — FULL-BLEED MORPHING CS2 PANORAMA OVERLAY THEATRE
+         ACT II — FRAMED 16:9 BROADCAST MONITOR THEATRE (ZERO MAP SEAM!)
          ===================================================================== -->
-    <section class="overlay-theatre" id="theatre" style="background-image:url('maps/de_mirage.png')">
+    <section class="overlay-theatre" id="theatre">
       <div class="ot-inner">
         <div class="ot-top-bar">
           <div>
             <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--orange-hi);text-transform:uppercase;font-weight:700">OBS · STREAMLABS · TWITCH · KICK</span>
-            <h2>LIVE STREAM <span>OVERLAY THEATRE</span></h2>
+            <h2>LIVE STREAM <span>OVERLAY STUDIO</span></h2>
           </div>
 
           <div class="ot-nick-pill">
@@ -1006,8 +1208,17 @@
           </div>
         </div>
 
-        <!-- 1:1 Full-Size Live Rendered Overlay Floating Over Full-Screen CS2 Map -->
-        <div class="ot-center-stage" id="th-stage">Loading live FACEIT ELO...</div>
+        <!-- Framed 16:9 Stream Monitor -->
+        <div class="stream-monitor">
+          <div class="sm-topbar">
+            <span class="sm-rec"><i></i> OBS STREAM PREVIEW · 1080p60</span>
+            <div class="sm-map-pills" id="sm-map-pills"></div>
+          </div>
+
+          <div class="ot-center-stage" id="th-stage" style="background-image:url('maps/de_mirage.png')">
+            Loading live FACEIT ELO...
+          </div>
+        </div>
 
         <!-- Filmstrip Rail + Instant OBS URL Export -->
         <div class="ot-dock">
@@ -1070,7 +1281,7 @@
         <div class="pod-top">
           <div>
             <span class="play" style="font-size:11.5px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;font-weight:700" id="pod-live-stamp">LIVE FACEIT TOP 10 · AUTO-SYNC 45s</span>
-            <h2>LIVE CS2 <span>CHALLENGER PODIUM</span></h2>
+            <h2>LIVE CS2 <span>CHALLENGER STANDINGS</span></h2>
           </div>
           <div class="region-pills" id="region-pills">
             <button type="button" class="reg-btn active" data-reg="EU" data-cty="">EU Top 10</button>
@@ -1080,11 +1291,13 @@
           </div>
         </div>
 
-        <!-- Asymmetric #2 / #1 / #3 Podium Monoliths -->
-        <div class="podium-stage" id="podium-stage"></div>
-
-        <!-- Runners-Up & Creator Seamless Ribbon -->
-        <div class="ladder-ribbon" id="ladder-ribbon"></div>
+        <!-- Split Champion Spotlight + Compact 2x5 Live Top 10 Board -->
+        <div class="challenger-board">
+          <div class="champ-spotlight" id="champ-spotlight">
+            <span class="cs-tag">LOADING LIVE #1 LEADER...</span>
+          </div>
+          <div class="top10-stack" id="top10-stack"></div>
+        </div>
 
         <!-- Instant Any-Player Scout Strip -->
         <div class="scout-strip">
@@ -1187,17 +1400,15 @@
         stage3d.style.transform = "rotateY(0deg) rotateX(0deg)";
       });
 
-      // ===== 3. MORPHING OVERLAY THEATRE =====
-      const THEATRE_MAPS = {
-        classic: "maps/de_mirage.png",
-        radial: "maps/de_inferno.png",
-        esports: "maps/de_nuke.png",
-        hud: "maps/de_ancient.png",
-        pill: "maps/de_dust2.png",
-        vertical: "maps/de_anubis.png",
-        split: "maps/de_train.png",
-        challenger: "maps/de_mirage.png",
-      };
+      // ===== 3. FRAMED BROADCAST MONITOR STUDIO =====
+      const MONITOR_MAPS = [
+        { id: "mirage", label: "Mirage", img: "maps/de_mirage.png" },
+        { id: "inferno", label: "Inferno", img: "maps/de_inferno.png" },
+        { id: "dust2", label: "Dust2", img: "maps/de_dust2.png" },
+        { id: "nuke", label: "Nuke", img: "maps/de_nuke.png" },
+        { id: "ancient", label: "Ancient", img: "maps/de_ancient.png" },
+        { id: "alpha", label: "Transparent", img: "" },
+      ];
       const GLOW_SWATCHES = [
         { id: "auto", bg: "conic-gradient(#FE1F00, #FFC312, #2ED573, #FE1F00)", title: "Auto Skill Level Glow" },
         { id: "orange", bg: "#FF5500", title: "FACEIT Orange" },
@@ -1209,13 +1420,24 @@
 
       let activeModel = "radial";
       let activeGlow = "auto";
+      let activeMonitorMap = "mirage";
       let activePlayer = null;
 
-      const theatreSec = document.getElementById("theatre");
       const thNick = document.getElementById("th-nick");
       const thStage = document.getElementById("th-stage");
       const thUrl = document.getElementById("th-url");
       const thOpen = document.getElementById("th-open");
+
+      function applyMonitorMap() {
+        const mp = MONITOR_MAPS.find((x) => x.id === activeMonitorMap) || MONITOR_MAPS[0];
+        if (!mp.img) {
+          thStage.classList.add("alpha-grid");
+          thStage.style.backgroundImage = "";
+        } else {
+          thStage.classList.remove("alpha-grid");
+          thStage.style.backgroundImage = `url('${mp.img}')`;
+        }
+      }
 
       function buildUrl() {
         const p = new URLSearchParams();
@@ -1226,6 +1448,17 @@
       }
 
       function renderTheatreControls() {
+        document.getElementById("sm-map-pills").innerHTML = MONITOR_MAPS.map(
+          (mp) => `<button type="button" class="sm-mp ${mp.id === activeMonitorMap ? "active" : ""}" data-mmp="${mp.id}">${mp.label}</button>`
+        ).join("");
+        document.querySelectorAll("[data-mmp]").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeMonitorMap = b.getAttribute("data-mmp");
+            applyMonitorMap();
+            renderTheatreControls();
+          });
+        });
+
         document.getElementById("th-rail").innerHTML = MODELS.map(
           (m) => `
             <button type="button" class="ot-mode-btn ${m.id === activeModel ? "active" : ""}" data-tm="${m.id}">
@@ -1237,7 +1470,6 @@
         document.querySelectorAll("[data-tm]").forEach((b) => {
           b.addEventListener("click", () => {
             activeModel = b.getAttribute("data-tm");
-            theatreSec.style.backgroundImage = `url('${THEATRE_MAPS[activeModel] || "maps/de_mirage.png"}')`;
             renderTheatreControls();
             renderTheatreWidget();
           });
@@ -1329,9 +1561,91 @@
         });
       });
 
-      // ===== 5. REAL-TIME OFFICIAL FACEIT TOP 10 PODIUM & LADDER (AUTO-REFRESH 45s) =====
+      // ===== 5. REAL-TIME INTERACTIVE CHALLENGER BOARD (SPOTLIGHT + 2x5 TOP 10) =====
       let boardRegion = "EU";
       let boardCountry = "";
+      let liveTop10 = [];
+      let spotlightIdx = 0;
+
+      function renderChallengerBoard() {
+        if (!liveTop10.length) return;
+        const maxElo = Math.max(...liveTop10.map((x) => x.elo || 1), 3000);
+        const minBase = 2400;
+        const sp = liveTop10[spotlightIdx] || liveTop10[0];
+        const scopeLabel = boardCountry ? `${boardCountry.toUpperCase()} RANK #${sp.position}` : `${boardRegion} CHALLENGER #${sp.position}`;
+        const crest = sp.elo >= 3000 ? "levels/challenger_top_1000.png" : LEVEL_FILES[10];
+
+        document.getElementById("champ-spotlight").innerHTML = `
+          <div class="cs-watermark">#${String(sp.position).padStart(2, "0")}</div>
+          <span class="cs-tag">${scopeLabel}</span>
+
+          <div class="cs-hero-row">
+            <div class="cs-av-wrap">
+              <img class="cs-av" src="${sp.avatar || "assets/icon128.png"}" alt="${sp.nickname}" />
+              <img class="cs-crest" src="${crest}" alt="Challenger" />
+            </div>
+            <div style="min-width:0">
+              <div class="cs-nick">${sp.nickname}</div>
+              <div class="cs-sub">Country: <strong style="color:#FFF">${sp.country || boardRegion}</strong> · Level 10</div>
+            </div>
+          </div>
+
+          <div class="cs-elo-box">
+            <b>${Number(sp.elo).toLocaleString()}</b>
+            <span>LIVE FACEIT ELO</span>
+          </div>
+
+          <div class="cs-stats-2">
+            <div class="cs-stat-pill">
+              <small>${boardCountry ? "National Pos" : "Regional Pos"}</small>
+              <strong>#${Number(sp.position).toLocaleString()}</strong>
+            </div>
+            <div class="cs-stat-pill">
+              <small>${boardRegion} Standing</small>
+              <strong>#${Number(sp.globalPosition || sp.position).toLocaleString()}</strong>
+            </div>
+          </div>
+
+          <div class="cs-actions">
+            <button type="button" class="btn-cut primary" style="padding:10px 14px;font-size:11px" id="cs-use-ov">Preview Overlay</button>
+            <a class="btn-cut ghost" style="padding:10px 14px;font-size:11px" href="https://www.faceit.com/en/players/${encodeURIComponent(sp.nickname)}" target="_blank" rel="noopener noreferrer">FACEIT ↗</a>
+          </div>
+        `;
+
+        document.getElementById("cs-use-ov")?.addEventListener("click", () => {
+          syncTheatrePlayer(sp.nickname);
+          document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("top10-stack").innerHTML = liveTop10
+          .map((p, idx) => {
+            const pct = Math.max(22, Math.min(100, Math.round(((p.elo - minBase) / Math.max(1, maxElo - minBase)) * 100)));
+            return `
+              <div class="t10-item ${idx === spotlightIdx ? "selected" : ""}" data-pos="${p.position}" data-t10="${idx}">
+                <div class="t10-medal">${p.position}</div>
+                <img class="t10-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
+                <div class="t10-info">
+                  <div class="t10-name-row">
+                    <span class="t10-nick">${p.nickname}</span>
+                    <span class="t10-elo">${Number(p.elo).toLocaleString()}</span>
+                  </div>
+                  <div class="t10-bar-wrap">
+                    <div class="t10-bar"><span style="width:${pct}%"></span></div>
+                    <span class="t10-cty">${p.country || boardRegion}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-t10]").forEach((row) => {
+          row.addEventListener("click", () => {
+            spotlightIdx = Number(row.getAttribute("data-t10"));
+            renderChallengerBoard();
+          });
+        });
+      }
 
       async function loadPodiumAndLadder() {
         try {
@@ -1343,68 +1657,14 @@
           const fetched = Array.isArray(board.items) ? board.items : [];
           if (!fetched.length) return;
 
+          liveTop10 = fetched;
+          if (spotlightIdx >= liveTop10.length) spotlightIdx = 0;
+
           const scopeName = boardCountry ? `${boardCountry.toUpperCase()} TOP 10` : `${boardRegion} TOP 10`;
           const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           document.getElementById("pod-live-stamp").textContent = `LIVE FACEIT ${scopeName} · UPDATED ${timeStr}`;
 
-          const top3 = fetched.slice(0, 3);
-          const podiumOrder = [
-            { p: top3[1], cls: "rank-2", label: `#2 ${scopeName.replace(" TOP 10", "")}` },
-            { p: top3[0], cls: "rank-1", label: `#1 ${scopeName.replace(" TOP 10", "")} LEADER` },
-            { p: top3[2], cls: "rank-3", label: `#3 ${scopeName.replace(" TOP 10", "")}` },
-          ].filter((x) => x.p);
-
-          document.getElementById("podium-stage").innerHTML = podiumOrder
-            .map(({ p, cls, label }) => {
-              const crest = p.elo >= 3000 ? "levels/challenger_top_1000.png" : LEVEL_FILES[10];
-              const rk = [
-                p.country ? `${p.country}` : "",
-                p.globalPosition ? `${boardRegion} #${Number(p.globalPosition).toLocaleString()}` : `#${p.position}`,
-              ].filter(Boolean).join(" · ");
-              return `
-                <div class="monolith ${cls}" data-jump="${p.nickname}">
-                  <div class="mono-place">${label}</div>
-                  <div class="mono-av-box">
-                    <img class="mono-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
-                    <img class="mono-crest" src="${crest}" alt="Challenger" />
-                  </div>
-                  <div class="mono-nick">${p.nickname}</div>
-                  <div class="mono-elo">${Number(p.elo).toLocaleString()}</div>
-                  <div class="mono-meta">${rk}</div>
-                </div>
-              `;
-            })
-            .join("");
-
-          const rest = fetched.slice(3);
-          document.getElementById("ladder-ribbon").innerHTML = rest
-            .map((p) => {
-              const posStr = String(p.position).padStart(2, "0");
-              const rk = [
-                p.country ? `${p.country}` : "",
-                p.globalPosition ? `${boardRegion} #${Number(p.globalPosition).toLocaleString()}` : `Rank #${p.position}`,
-              ].filter(Boolean).join(" · ");
-              return `
-                <div class="lr-row">
-                  <span class="lr-num">${posStr}</span>
-                  <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
-                  <div class="lr-name">${p.nickname}</div>
-                  <div class="lr-ranks lr-hide-sm">${rk}</div>
-                  <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
-                  <div class="lr-hide-sm" style="text-align:right">
-                    <button type="button" class="btn-cut ghost" style="padding:7px 14px;font-size:10.5px" data-jump="${p.nickname}">Overlay</button>
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
-
-          document.querySelectorAll("[data-jump]").forEach((el) => {
-            el.addEventListener("click", () => {
-              syncTheatrePlayer(el.getAttribute("data-jump"));
-              document.getElementById("theatre").scrollIntoView({ behavior: "smooth" });
-            });
-          });
+          renderChallengerBoard();
         } catch {}
       }
 
@@ -1414,6 +1674,7 @@
           btn.classList.add("active");
           boardRegion = btn.getAttribute("data-reg") || "EU";
           boardCountry = btn.getAttribute("data-cty") || "";
+          spotlightIdx = 0;
           loadPodiumAndLadder();
         });
       });
@@ -1433,14 +1694,17 @@
             p.regionRank ? `${p.region || "EU"} ${fmtRank(p.regionRank)}` : "",
           ].filter(Boolean).join(" · ");
           scRes.innerHTML = `
-            <div class="lr-row" style="padding:12px 4px 2px;border:none">
-              <span class="lr-num">LIVE</span>
-              <img class="lr-av" src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" />
-              <div class="lr-name">${p.nickname}</div>
-              <div class="lr-ranks lr-hide-sm">${rk}</div>
-              <div class="lr-elo">${Number(p.elo).toLocaleString()}</div>
-              <div class="lr-hide-sm" style="text-align:right">
-                <button type="button" class="btn-cut primary" style="padding:7px 14px;font-size:10.5px" id="sc-load-ov">Load Overlay</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:12px 6px 2px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <img src="${p.avatar || "assets/icon128.png"}" alt="${p.nickname}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1.5px solid var(--orange)" />
+                <div>
+                  <div style="font-family:'Play',sans-serif;font-size:16px;font-weight:700">${p.nickname}</div>
+                  <div style="font-size:12px;color:var(--sub)">${rk || `Level ${p.skillLevel || 10}`}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px">
+                <span style="font-family:'Oxanium',sans-serif;font-size:22px;font-weight:800;color:var(--gold)">${Number(p.elo).toLocaleString()} <small style="font-size:11px;color:var(--orange-hi)">ELO</small></span>
+                <button type="button" class="btn-cut primary" style="padding:8px 16px;font-size:11px" id="sc-load-ov">Load Overlay</button>
               </div>
             </div>
           `;
