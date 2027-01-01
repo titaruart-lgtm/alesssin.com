@@ -6,7 +6,10 @@
     <title>ALESSSIN — Live OBS FACEIT ELO Overlay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=Inter:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="assets/widgets.css" />
     <style>
       html, body {
@@ -16,7 +19,7 @@
         overflow: hidden;
       }
       #overlay-root {
-        padding: 8px;
+        padding: 14px;
         display: inline-block;
       }
     </style>
@@ -28,15 +31,17 @@
       const params = new URLSearchParams(window.location.search);
       const nick = (params.get("nick") || "alesssin").trim();
       const model = params.get("model") || "classic";
-      const accent = params.get("accent") || "";
+      const accent = params.get("accent") || "auto";
       const showNick = params.get("nick_vis") !== "0";
       const showForm = params.get("form") !== "0";
       const showStats = params.get("stats") !== "0";
       const showProg = params.get("prog") !== "0";
+      const showAvatar = params.get("avatar") !== "0";
 
       const root = document.getElementById("overlay-root");
       const baseKey = `alesssin_obs_base_${nick.toLowerCase()}`;
       let baseElo = Number(sessionStorage.getItem(baseKey) || 0);
+      let prevElo = 0;
 
       async function refresh() {
         try {
@@ -45,6 +50,11 @@
             baseElo = data.elo;
             sessionStorage.setItem(baseKey, String(baseElo));
           }
+          let flash = "";
+          if (prevElo > 0 && data.elo > prevElo) flash = "gain";
+          else if (prevElo > 0 && data.elo < prevElo) flash = "loss";
+          prevElo = data.elo;
+
           root.innerHTML = window.ALESSSIN_WIDGETS.renderWidget(data, {
             model,
             accent,
@@ -52,10 +62,12 @@
             showForm,
             showStats,
             showProg,
+            showAvatar,
+            flash,
             sessionBaseElo: baseElo,
           });
         } catch (err) {
-          root.innerHTML = `<div class="aw-card aw-model-classic"><div class="aw-body"><div class="aw-nick">ALESSSIN ELO Widget</div><div class="aw-stats-row">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
+          root.innerHTML = `<div class="aw-card aw-model-classic" data-accent="orange"><div class="aw-body"><div class="aw-nick">ALESSSIN ELO Widget</div><div class="aw-stats-row">${String(err.message || "Waiting for FACEIT...")}</div></div></div>`;
         }
       }
 

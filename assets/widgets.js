@@ -1,6 +1,6 @@
 /**
- * ALESSSIN — Shared ELO Widget Engine (6 Commercial OBS Models)
- * Used by alesssin.com Studio & /widget Transparent OBS Browser Source.
+ * ALESSSIN — Shared Dynamic ELO Widget Engine (8 Animated Models)
+ * Auto Level-Color Glow + Player Avatar + Live ELO-Delta Animation
  */
 (function () {
   const LEVEL_FILES = {
@@ -29,70 +29,14 @@
   ];
 
   const WIDGET_MODELS = [
-    {
-      id: "classic",
-      name: "FACEIT Native",
-      tag: "Most Popular",
-      desc: "Authentic FACEIT dark bar with orange accent, W/L form & progress bar.",
-      width: 440,
-      height: 125,
-    },
-    {
-      id: "pill",
-      name: "Minimal Pill",
-      tag: "Ultra Clean",
-      desc: "Compact floating pill designed to sit cleanly beside your webcam.",
-      width: 320,
-      height: 76,
-    },
-    {
-      id: "esports",
-      name: "Esports Ticker",
-      tag: "Broadcast",
-      desc: "Single-line tournament-style bar for top or bottom of your stream.",
-      width: 560,
-      height: 68,
-    },
-    {
-      id: "vertical",
-      name: "Webcam Card",
-      tag: "Vertical",
-      desc: "Stacked vertical telemetry card made to align right under facecam.",
-      width: 230,
-      height: 295,
-    },
-    {
-      id: "glass",
-      name: "Frosted Glass",
-      tag: "Stealth",
-      desc: "Translucent blurred dark surface that blends cleanly over gameplay.",
-      width: 440,
-      height: 125,
-    },
-    {
-      id: "challenger",
-      name: "Challenger Gold",
-      tag: "Prestige",
-      desc: "Obsidian & gold prestige edition tailored for Level 10+ grinders.",
-      width: 440,
-      height: 128,
-    },
-    {
-      id: "hud",
-      name: "Tactical HUD",
-      tag: "CS2 Style",
-      desc: "Clipped-corner tactical HUD card engineered to match CS2's UI.",
-      width: 372,
-      height: 104,
-    },
-    {
-      id: "split",
-      name: "Broadcast Split",
-      tag: "Pro Stream",
-      desc: "Two-tone tournament capsule separating ELO crest and live delta/form.",
-      width: 480,
-      height: 82,
-    },
+    { id: "classic", name: "Level Aura Bar", tag: "Dynamic Glow", desc: "Vibrant esports bar with auto FACEIT level aura, avatar & sheen.", width: 440, height: 125 },
+    { id: "pill", name: "Luminous Pill", tag: "Stream Corner", desc: "Glowing floating pill designed to sit cleanly next to webcam.", width: 320, height: 76 },
+    { id: "esports", name: "Broadcast Ticker", tag: "Tournament", desc: "Single-line pro tournament bar with animated level glow.", width: 560, height: 68 },
+    { id: "vertical", name: "Webcam Card", tag: "Vertical", desc: "Stacked vertical telemetry card made to align under facecam.", width: 230, height: 295 },
+    { id: "glass", name: "Luminous Glass", tag: "Frosted", desc: "Translucent luminous glass surface with glowing level rim.", width: 440, height: 125 },
+    { id: "challenger", name: "Challenger Gold", tag: "Prestige", desc: "Radiant gold prestige edition for Level 10 & Challenger grinders.", width: 440, height: 128 },
+    { id: "hud", name: "Tactical HUD", tag: "CS2 Style", desc: "Clipped-corner tactical HUD card matching CS2's visual energy.", width: 372, height: 104 },
+    { id: "split", name: "Broadcast Split", tag: "Pro Stream", desc: "Two-tone tournament capsule separating ELO crest & live delta.", width: 480, height: 82 },
   ];
 
   function esc(s) {
@@ -113,6 +57,11 @@
     return 100;
   }
 
+  function autoAccentForLevel(lvl, elo) {
+    if (elo >= 3500) return "challenger";
+    return `lvl${Math.max(1, Math.min(10, lvl))}`;
+  }
+
   async function fetchLiveElo(nick) {
     const res = await fetch(`/api/elo?nick=${encodeURIComponent(nick)}`);
     const json = await res.json().catch(() => ({}));
@@ -124,28 +73,38 @@
 
   function renderWidget(data, opts) {
     const model = WIDGET_MODELS.some((m) => m.id === opts.model) ? opts.model : "classic";
-    const accent = ["orange", "gold", "red", "green", "cyan", "white"].includes(opts.accent)
-      ? opts.accent
+    const lvl = Math.max(1, Math.min(10, Number(data.skillLevel || 1)));
+    const eloNum = Number(data.elo || 0);
+    const customAccent = opts.accent && opts.accent !== "auto" ? opts.accent : "";
+    const accent = ["orange", "gold", "red", "green", "cyan", "white"].includes(customAccent)
+      ? customAccent
       : model === "challenger"
-        ? "gold"
-        : "orange";
+        ? "challenger"
+        : autoAccentForLevel(lvl, eloNum);
+
     const showNick = opts.showNick !== false;
     const showForm = opts.showForm !== false;
     const showStats = opts.showStats !== false;
     const showProg = opts.showProg !== false;
+    const showAvatar = opts.showAvatar !== false;
+    const flashCls = opts.flash === "gain" ? "aw-flash-gain" : opts.flash === "loss" ? "aw-flash-loss" : "";
     const baseElo = Number(opts.sessionBaseElo || 0);
 
-    const lvl = Math.max(1, Math.min(10, Number(data.skillLevel || 1)));
-    const iconSrc = data.elo >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
+    const iconSrc = eloNum >= 3500 ? "levels/challenger_top_1000.png" : LEVEL_FILES[lvl];
     const delta =
       typeof data.todayEloDelta === "number"
         ? data.todayEloDelta
         : baseElo > 0
-          ? data.elo - baseElo
+          ? eloNum - baseElo
           : 0;
     const deltaCls = delta > 0 ? "pos" : delta < 0 ? "neg" : "flat";
     const deltaText = delta > 0 ? `+${delta} ELO` : delta < 0 ? `${delta} ELO` : "LIVE";
-    const progPct = getLevelProgressPct(Number(data.elo || 0));
+    const progPct = getLevelProgressPct(eloNum);
+
+    const avatarHtml =
+      showAvatar && data.avatar
+        ? `<img class="aw-avatar" src="${esc(data.avatar)}" alt="${esc(data.nickname)}" />`
+        : "";
 
     const formHtml =
       showForm && Array.isArray(data.recentResults) && data.recentResults.length
@@ -167,21 +126,19 @@
     const statsHtml = statItems.length ? `<div class="aw-stats-row">${statItems.join("")}</div>` : "";
     const progHtml = showProg ? `<div class="aw-prog"><span style="width:${progPct}%"></span></div>` : "";
 
-    // MODEL 2: Minimal Pill
     if (model === "pill") {
       return `
-        <div class="aw-card aw-model-pill" data-accent="${accent}">
+        <div class="aw-card aw-model-pill ${flashCls}" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           <div class="aw-pill-info">
             ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : ""}
-            <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+            <div class="aw-elo">${eloNum.toLocaleString()}<small>ELO</small></div>
           </div>
           <span class="aw-delta ${deltaCls}">${deltaText}</span>
         </div>
       `;
     }
 
-    // MODEL 3: Esports Ticker
     if (model === "esports") {
       const compactStats = [];
       if (showStats) {
@@ -190,10 +147,10 @@
         if (data.todayWins || data.todayLosses) compactStats.push(`<span><strong>${data.todayWins}W-${data.todayLosses}L</strong></span>`);
       }
       return `
-        <div class="aw-card aw-model-esports" data-accent="${accent}">
+        <div class="aw-card aw-model-esports ${flashCls}" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span><span class="aw-sep"></span>` : ""}
-          <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+          <div class="aw-elo">${eloNum.toLocaleString()}<small>ELO</small></div>
           <span class="aw-delta ${deltaCls}">${deltaText}</span>
           <div class="aw-right">
             ${compactStats.length ? `<div class="aw-stats-row">${compactStats.join("")}</div>` : ""}
@@ -203,14 +160,16 @@
       `;
     }
 
-    // MODEL 4: Vertical Webcam Card
     if (model === "vertical") {
       const hasV4 = data.kdRatio > 0 || data.hsPercent > 0 || data.winRate > 0 || data.todayWins || data.todayLosses;
       return `
-        <div class="aw-card aw-model-vertical" data-accent="${accent}">
-          <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
+        <div class="aw-card aw-model-vertical ${flashCls}" data-accent="${accent}">
+          <div style="display:flex;align-items:center;gap:10px">
+            ${avatarHtml}
+            <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
+          </div>
           ${showNick ? `<div class="aw-nick">${esc(data.nickname)}</div>` : ""}
-          <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>FACEIT ELO</small></div>
+          <div class="aw-elo">${eloNum.toLocaleString()}<small>FACEIT ELO</small></div>
           <span class="aw-delta ${deltaCls}">${deltaText}</span>
           ${progHtml}
           ${
@@ -228,10 +187,9 @@
       `;
     }
 
-    // MODEL 7: Tactical HUD
     if (model === "hud") {
       return `
-        <div class="aw-card aw-model-hud" data-accent="${accent}">
+        <div class="aw-card aw-model-hud ${flashCls}" data-accent="${accent}">
           <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
           <div class="aw-body">
             <div class="aw-top">
@@ -239,7 +197,7 @@
               <span class="aw-delta ${deltaCls}">${deltaText}</span>
             </div>
             <div class="aw-elo-row">
-              <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+              <div class="aw-elo">${eloNum.toLocaleString()}<small>ELO</small></div>
               ${formHtml}
             </div>
             ${progHtml}
@@ -248,15 +206,14 @@
       `;
     }
 
-    // MODEL 8: Broadcast Split
     if (model === "split") {
       return `
-        <div class="aw-card aw-model-split" data-accent="${accent}">
+        <div class="aw-card aw-model-split ${flashCls}" data-accent="${accent}">
           <div class="aw-split-l">
             <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
             <div>
               ${showNick ? `<span class="aw-nick">${esc(data.nickname)}</span>` : ""}
-              <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+              <div class="aw-elo">${eloNum.toLocaleString()}<small>ELO</small></div>
             </div>
           </div>
           <div class="aw-split-r">
@@ -270,9 +227,9 @@
       `;
     }
 
-    // MODELS 1 (classic), 5 (glass), 6 (challenger)
     return `
-      <div class="aw-card aw-model-${esc(model)}" data-accent="${accent}">
+      <div class="aw-card aw-model-${esc(model)} ${flashCls}" data-accent="${accent}">
+        ${avatarHtml}
         <img class="aw-lvl" src="${iconSrc}" alt="Level ${lvl}" />
         <div class="aw-body">
           <div class="aw-top">
@@ -280,7 +237,7 @@
             <span class="aw-delta ${deltaCls}">${deltaText}</span>
           </div>
           <div class="aw-elo-row">
-            <div class="aw-elo">${Number(data.elo).toLocaleString()}<small>ELO</small></div>
+            <div class="aw-elo">${eloNum.toLocaleString()}<small>ELO</small></div>
             ${formHtml}
           </div>
           ${statsHtml}
@@ -292,7 +249,9 @@
 
   window.ALESSSIN_WIDGETS = {
     MODELS: WIDGET_MODELS,
+    LEVEL_FILES,
     fetchLiveElo,
     renderWidget,
+    getLevelProgressPct,
   };
 })();
