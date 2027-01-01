@@ -5,10 +5,16 @@
   ],
   "headers": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/(elo|leaderboard)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Cache-Control", "value": "public, s-maxage=25, stale-while-revalidate=60" }
+      ]
+    },
+    {
+      "source": "/api/auth/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
       ]
     }
   ]

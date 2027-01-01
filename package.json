@@ -1,0 +1,9 @@
+{
+  "name": "alesssin-com",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALESSSIN.COM — Competitive FACEIT CS2 Extension Hub, Live Top-10 Leaderboard & 17+ Custom OBS Streamer ELO/Stats Overlays",
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  }
+}
